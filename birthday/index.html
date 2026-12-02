@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bungee&family=Caveat:wght@500;700&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,900;1,900&family=Special+Elite&display=swap" rel="stylesheet">
 
   <!-- Bump ?v= on all of these whenever you push changes, so her phone doesn't show a cached copy. -->
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <div id="preview" class="preview" hidden></div>
@@ -37,7 +37,11 @@
     </header>
 
     <section class="field" id="field" aria-label="Notes, one for each day">
-      <svg class="trail" id="trail" aria-hidden="true"><path id="trail-path"/></svg>
+      <svg class="trail" id="trail" aria-hidden="true">
+        <defs><clipPath id="trail-clip"><rect id="trail-rect" x="-200" y="0" width="2000" height="0"/></clipPath></defs>
+        <path id="trail-path"/>
+        <path id="trail-done" class="done" clip-path="url(#trail-clip)"/>
+      </svg>
       <ol class="notes" id="notes"></ol>
     </section>
 
@@ -52,8 +56,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <canvas id="confetti" class="confetti" popover="manual" aria-hidden="true"></canvas>
 
-  <script src="content.js?v=10"></script>
-  <script src="js/decor.js?v=10"></script>
-  <script src="js/app.js?v=10"></script>
+  <script src="content.js?v=11"></script>
+  <script src="js/decor.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

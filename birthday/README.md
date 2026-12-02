@@ -18,7 +18,7 @@ birthday/
 ## Updating from the previous (tile grid) version
 
 Replace these files and **keep your own `content.js`** (its format didn't change):
-`index.html`, `css/style.css`, `js/app.js`, and add the new `js/decor.js`.
+`index.html`, `css/style.css`, `js/app.js`, `js/decor.js`.
 Then bump the `?v=` numbers (see below).
 
 ## Where content goes
@@ -41,14 +41,21 @@ Photos inside notes appear as taped-on polaroids.
 deskPhotos: ["media/photos/desk1.jpg", "media/photos/desk2.jpg", "media/photos/desk3.jpg"],
 ```
 
-## Matching the real letter
+## The look
 
-The folded notes are periwinkle paper with faint stars and a white window, to echo the letter.
-To match it exactly, edit these at the top of `css/style.css`:
-
-- `--paper`, `--paper-light`, `--paper-dark`: the paper colour
-- `--inner`: the white writing window
-- `--stars`: the star pattern (an SVG; change `stroke='%237f9ad9'` for the line colour)
+- **Folded notes** are landscape, matching the real letter: two triangles folded in from the sides,
+  top and bottom panels meeting on a centre crease, with the date on a little label. Colours are the
+  aqua of the real paper; change `--paper`, `--paper-light`, `--paper-dark` and `--inner` at the top
+  of `css/style.css` if you want to match it more closely.
+- **Stickers** are drawn in code in `js/decor.js`: cheddar jalapeño bagel, iced coffee (generic cup,
+  no branding), wand, books, open book, vinyl record, Christmas tree, maple leaf, snowflake, paper
+  plane, music notes, plus stars, tape, cake and so on. To change how often they appear, edit the
+  `PERSONAL` and `GENERIC` lists near the top of `js/app.js`. To add a new one, add an entry to
+  `KINDS` in `decor.js` and its name to `PERSONAL`.
+- **The winding path** between the notes is drawn automatically and turns darker blue as she opens
+  more notes.
+- **The open note** is nearly full-screen on a phone and up to 840px wide on a laptop, and scrolls
+  inside itself only when the message is longer than the screen.
 
 ## Testing without waiting for December
 

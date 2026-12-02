@@ -14,6 +14,7 @@
     'August', 'September', 'October', 'November', 'December'];
   const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const SEEN_KEY = 'birthdaypage:seen:v1';
+  const ASPECT = 1.63; // the folded letter is a landscape rectangle, width / height
 
   const $ = (sel) => document.querySelector(sel);
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -70,17 +71,9 @@
     return guess - tzOffsetMs(first, tz);
   }
 
-  const shortDate = (ymd) => MONTHS[ymd.m - 1].slice(0, 3) + ' ' + ymd.d;
   const longDate = (ymd) => MONTHS[ymd.m - 1] + ' ' + ymd.d;
   const weekdayDate = (ymd) =>
     WEEKDAYS[new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d)).getUTCDay()] + ', ' + longDate(ymd);
-
-  function ordinal(n) {
-    const s = ['th', 'st', 'nd', 'rd'];
-    const v = n % 100;
-    return n + (s[(v - 20) % 10] || s[v] || s[0]);
-  }
-
   const hour12 = (hr) => (hr % 12 || 12) + (hr < 12 ? ' AM' : ' PM');
 
   function rel(ms) {
@@ -150,21 +143,27 @@
 
   /* --------------------------- folded-note DOM --------------------------- */
 
-  // The folded paper: patterned frame, four flaps folded in, white window with the date.
+  const CREASES =
+    '<svg class="f-creases" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M50 3V47M50 53V97" stroke="rgba(20,100,120,.16)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>' +
+    '<path d="M0 0L27 50L0 100M100 0L73 50L100 100M27 50H73" stroke="rgba(15,95,115,.42)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>' +
+    '<path d="M0 0L27 50L0 100M100 0L73 50L100 100M27 50H73" stroke="rgba(255,255,255,.55)" stroke-width="1" transform="translate(.5 .8)" vector-effect="non-scaling-stroke"/>' +
+    '</g><path d="M23.6 47.6L27 50L23.6 52.4ZM76.4 47.6L73 50L76.4 52.4Z" fill="rgba(15,70,90,.6)"/></svg>';
+
+  // The folded paper: aqua flaps folded in like the real letter, with a date label on the crease.
   function makeFold(mon, day) {
     const f = h('div', 'fold');
-    const base = h('div', 'f-base');
-    const win = h('div', 'f-win');
-    const date = h('div', 'f-date');
-    date.append(h('span', 'f-mon', mon), h('span', 'f-day', String(day)));
-    win.append(date);
-    base.append(win);
-    f.append(base);
+    f.append(h('div', 'f-base'));
     ['top', 'left', 'right', 'bottom'].forEach((side) => {
       const fl = h('div', 'f-flap ' + side);
       fl.append(h('i', 'f-front'), h('i', 'f-back'));
       f.append(fl);
     });
+    f.insertAdjacentHTML('beforeend', CREASES);
+    const label = h('div', 'f-label');
+    label.append(h('span', 'f-mon', mon), h('span', 'f-day', String(day)));
+    f.append(label);
     return f;
   }
 
@@ -175,6 +174,12 @@
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z"/></svg>';
   const X_SVG =
     '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  /* Personalised sticker mix: the ones about her appear most. */
+  const PERSONAL = ['bagel', 'icedCoffee', 'wand', 'bookStack', 'openBook', 'vinyl', 'tree', 'mapleLeaf',
+    'snowflake', 'paperPlane', 'music'];
+  const GENERIC = ['starBlue', 'starGold', 'foilStar', 'tapeBlue', 'tapeYellow', 'tapePink', 'polaroid', 'flower',
+    'smiley', 'heart', 'cloud', 'sun', 'pencil', 'clip'];
 
   /* ------------------------------- init --------------------------------- */
 
@@ -256,12 +261,13 @@
       }
       li.append(b);
       notesEl.append(li);
-      return { li, b, size: 0, cx: 0, cy: 0 };
+      return { li, b, w: 0, h: 0, cx: 0, cy: 0 };
     });
     const buttons = slots.map((s) => s.b);
 
     /* ----------------------------- layout ----------------------------- */
     let lastW = 0;
+    let fieldH = 0;
     let io = null;
 
     function observe(el) {
@@ -273,69 +279,113 @@
       const deskW = desk.clientWidth;
       lastW = deskW;
       const fieldW = field.clientWidth;
-      const S = clamp(104, fieldW * 0.31, 152);
-      const rowH = S * 1.06;
-      const padTop = S * 0.7;
-      const xs = [0.27, 0.72];
+      const fieldLeft = (deskW - fieldW) / 2;
 
-      let maxY = 0;
+      const Wn = clamp(140, fieldW * 0.44, 236);
+      const Hn = Wn / ASPECT;
+      const xs = [0.27, 0.73];
+      const sepOK = (xs[1] - xs[0]) * fieldW >= Wn * 1.1;
+      const rowH = Hn * (sepOK ? 1.12 : 1.3);
+      const padTop = Hn * 1.0;
+
       slots.forEach((s, i) => {
         const it = items[i];
         const r = rng(7000 + i * 131);
         const fin = it.kind === 'finale';
-        const size = (fin ? S * 1.22 : S) * (0.95 + r() * 0.1);
+        const w = (fin ? Wn * 1.2 : Wn) * (0.96 + r() * 0.08);
+        const hh = w / ASPECT;
         let cx = fieldW * ((fin ? 0.5 : xs[i % 2]) + (r() - 0.5) * 0.07);
-        cx = clamp(size * 0.62, cx, fieldW - size * 0.62);
-        const cy = padTop + i * rowH + (fin ? S * 0.35 : 0) + (r() - 0.5) * S * 0.16;
-        s.size = size; s.cx = cx; s.cy = cy;
-        s.rot = (r() * 2 - 1) * (fin ? 5 : 11);
+        cx = clamp(w * 0.58, cx, fieldW - w * 0.58);
+        const cy = padTop + i * rowH + (fin ? Hn * 0.5 : 0) + (r() - 0.5) * Hn * 0.24;
+        s.w = w; s.h = hh; s.cx = cx; s.cy = cy;
+        s.rot = (r() * 2 - 1) * (fin ? 4 : 9);
         const st = s.li.style;
-        st.left = (cx - size / 2).toFixed(1) + 'px';
-        st.top = (cy - size / 2).toFixed(1) + 'px';
-        st.width = st.height = size.toFixed(1) + 'px';
-        st.setProperty('--s', size.toFixed(1) + 'px');
+        st.left = (cx - w / 2).toFixed(1) + 'px';
+        st.top = (cy - hh / 2).toFixed(1) + 'px';
+        st.width = w.toFixed(1) + 'px';
+        st.height = hh.toFixed(1) + 'px';
+        st.setProperty('--s', w.toFixed(1) + 'px');
         st.setProperty('--r', s.rot.toFixed(1) + 'deg');
-        maxY = Math.max(maxY, cy + size / 2);
       });
 
       const fin = slots[slots.length - 1];
-      const cakeW = clamp(150, S * 1.35, 200);
+      const cakeW = clamp(150, Wn * 0.95, 210);
       const cakeH = cakeW * 0.94;
-      const fieldH = Math.ceil(fin.cy + fin.size / 2 + cakeH * 0.9 + 20);
+      fieldH = Math.ceil(fin.cy + fin.h / 2 + cakeH * 0.9 + 20);
       field.style.height = fieldH + 'px';
 
-      // the dotted trail connecting the notes in order
+      buildTrail(fieldW);
+      slots.forEach((s) => observe(s.li));
+      placeDecor(deskW, fieldW, fieldLeft, cakeW);
+      updateTrailProgress();
+    }
+
+    /* A winding path through the notes: waypoints that swing out to the sides,
+       joined by a smooth (Catmull-Rom) curve. */
+    function buildTrail(fieldW) {
+      const r = rng(555);
+      const pts = [];
+      slots.forEach((a, i) => {
+        pts.push({ x: a.cx, y: a.cy });
+        const b = slots[i + 1];
+        if (!b) return;
+        const dx = b.cx - a.cx, dy = b.cy - a.cy;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const dir = (i % 2 ? 1 : -1) * (r() < 0.25 ? -1 : 1);
+        const k = r() < 0.4 ? 2 : 1;
+        for (let j = 1; j <= k; j++) {
+          const t = j / (k + 1) + (r() - 0.5) * 0.16;
+          const amp = (0.3 + r() * 0.75) * a.w * (j % 2 ? 1 : -0.7) * dir;
+          pts.push({
+            x: clamp(12, a.cx + dx * t + nx * amp, fieldW - 12),
+            y: a.cy + dy * t + ny * amp * 0.6,
+          });
+        }
+      });
+      let d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+        const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) +
+          ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      }
       const trail = $('#trail');
       trail.setAttribute('width', fieldW);
       trail.setAttribute('height', fieldH);
       trail.setAttribute('viewBox', '0 0 ' + fieldW + ' ' + fieldH);
-      let d = 'M' + slots[0].cx.toFixed(1) + ' ' + slots[0].cy.toFixed(1);
-      for (let i = 1; i < slots.length; i++) {
-        const a = slots[i - 1], b = slots[i];
-        const k = (b.cy - a.cy) * 0.6;
-        d += ' C' + a.cx.toFixed(1) + ' ' + (a.cy + k).toFixed(1) + ' ' + b.cx.toFixed(1) + ' ' + (b.cy - k).toFixed(1) +
-          ' ' + b.cx.toFixed(1) + ' ' + b.cy.toFixed(1);
-      }
       $('#trail-path').setAttribute('d', d);
-
-      slots.forEach((s) => observe(s.li));
-      placeDecor(deskW, fieldW, S, cakeW);
+      $('#trail-done').setAttribute('d', d);
+      $('#trail-rect').setAttribute('width', fieldW + 400);
     }
 
-    function placeDecor(deskW, fieldW, S, cakeW) {
+    // colour the part of the path she has already walked
+    function updateTrailProgress() {
+      let last = -1;
+      items.forEach((it, i) => { if (it.open) last = i; });
+      let y = 0;
+      if (last >= items.length - 1) y = fieldH;
+      else if (last >= 0) y = slots[last].cy + slots[last].h * 0.2;
+      $('#trail-rect').setAttribute('height', Math.max(0, y).toFixed(1));
+    }
+
+    function placeDecor(deskW, fieldW, fieldLeft, cakeW) {
       decor.replaceChildren();
       const deskH = desk.offsetHeight;
-      const fieldLeft = (deskW - fieldW) / 2;
       const fieldTop = field.offsetTop;
       const sc = clamp(0.85, deskW / 390, 1.45);
       const r = rng(424242);
       const photos = CONFIG.deskPhotos || [];
       let polIdx = 0;
+      const placed = [];
+      const rects = slots.map((s) => ({ x: fieldLeft + s.cx, y: fieldTop + s.cy, hw: s.w / 2 + 6, hh: s.h / 2 + 6 }));
 
       function add(kind, x, y, rot, scale) {
         const spec = DECOR.kinds[kind];
         const el = h('div', 'dc rv' + (spec && spec.twinkle ? ' twinkle' : ''));
         const w = (kind === 'polaroid' ? 78 : spec.w) * sc * (scale || 1);
+        const ar = kind === 'polaroid' ? 1.18 : spec.ar || 1;
         el.style.left = x.toFixed(1) + 'px';
         el.style.top = y.toFixed(1) + 'px';
         el.style.width = w.toFixed(1) + 'px';
@@ -358,6 +408,8 @@
         }
         decor.append(el);
         observe(el);
+        placed.push({ x, y, rad: (Math.max(w, w * ar) / 2) * 0.9 });
+        return el;
       }
 
       // hero corner pieces
@@ -367,35 +419,10 @@
       add('starGold', deskW * 0.62, 26 * sc, 12, 0.8);
       add('tapeYellow', deskW * 0.5, 150 * sc, -8, 0.9);
 
-      // scatter the rest through the gaps between notes
-      const pool = ['tapeBlue', 'polaroid', 'starGold', 'pencil', 'flower', 'smiley', 'starBlue', 'clip',
-        'heart', 'tapeYellow', 'cloud', 'sun', 'foilStar', 'polaroid', 'tapePink', 'pencil', 'starGold',
-        'smiley', 'flower', 'heart', 'polaroid', 'clip', 'cloud', 'starBlue', 'tapeBlue', 'polaroid', 'sun',
-        'tapePink', 'foilStar', 'pencil'];
-      const fin = slots[slots.length - 1];
-      const startY = fieldTop + 60;
-      const endY = fieldTop + fin.cy - fin.size * 0.7;
-      const gap = 150 * clamp(0.9, sc, 1.2);
-      let k = 0;
-      for (let y = startY; y < endY; y += gap * (0.75 + r() * 0.5)) {
-        const kind = pool[k++ % pool.length];
-        let best = null, bestD = -1e9;
-        for (let t = 0; t < 10; t++) {
-          const x = deskW * (0.05 + r() * 0.9);
-          const yy = y + (r() - 0.5) * gap * 0.7;
-          let dmin = 1e9;
-          slots.forEach((s) => {
-            const dx = x - (fieldLeft + s.cx), dy = yy - (fieldTop + s.cy);
-            dmin = Math.min(dmin, Math.hypot(dx, dy) - s.size * 0.62);
-          });
-          if (dmin > bestD) { bestD = dmin; best = { x, yy }; }
-        }
-        add(kind, best.x, best.yy, (r() * 2 - 1) * 38, 0.9 + r() * 0.25);
-      }
-
       // the cake, tucked under the birthday note
+      const fin = slots[slots.length - 1];
       const cakeX = fieldLeft + fin.cx;
-      const cakeY = fieldTop + fin.cy + fin.size / 2 + cakeW * 0.94 * 0.42;
+      const cakeY = fieldTop + fin.cy + fin.h / 2 + cakeW * 0.94 * 0.42;
       const cake = h('div', 'dc');
       cake.style.left = cakeX + 'px';
       cake.style.top = cakeY + 'px';
@@ -403,10 +430,54 @@
       cake.style.setProperty('--r', '-2deg');
       cake.innerHTML = DECOR.svg('cake');
       decor.append(cake);
+      rects.push({ x: cakeX, y: cakeY, hw: cakeW / 2, hh: cakeW * 0.47 });
+      rects.push({ x: deskW / 2, y: deskH - 40, hw: 190, hh: 40 }); // footer text
+
+      // deck of stickers: hers first and most often, with some generic ones mixed in
+      const deck = [];
+      const pr = rng(31337);
+      for (let round = 0; round < 12; round++) {
+        const bag = PERSONAL.concat(PERSONAL.slice(0, 6), GENERIC);
+        for (let k = bag.length - 1; k > 0; k--) {
+          const j = Math.floor(pr() * (k + 1));
+          const t = bag[k]; bag[k] = bag[j]; bag[j] = t;
+        }
+        bag.forEach((kind) => { if (deck[deck.length - 1] !== kind) deck.push(kind); });
+      }
+
+      const N = clamp(Math.round((deskW * deskH) / 38000), 34, 105);
+      const gap = (deskH - 90) / N;
+      const centerX = deskW / 2;
+      for (let k = 0; k < N; k++) {
+        const kind = deck[k % deck.length];
+        const spec = DECOR.kinds[kind] || { w: 78, ar: 1.18 };
+        const scale = 0.9 + r() * 0.35;
+        const w = (kind === 'polaroid' ? 78 : spec.w) * sc * scale;
+        const rad = (Math.max(w, w * (spec.ar || 1.18)) / 2) * 0.9;
+        const baseY = 40 + (k + r() * 0.8) * gap;
+        let best = null, bestScore = -1e9;
+        for (let t = 0; t < 16; t++) {
+          const x = deskW * (-0.02 + 1.04 * r());
+          const y = baseY + (r() - 0.5) * gap * 1.4;
+          if (y < fieldTop - 40 && Math.abs(x - centerX) < 250) continue; // keep the title clear
+          let m = 1e9;
+          for (let q = 0; q < rects.length; q++) {
+            const dx = Math.max(Math.abs(x - rects[q].x) - rects[q].hw, 0);
+            const dy = Math.max(Math.abs(y - rects[q].y) - rects[q].hh, 0);
+            m = Math.min(m, Math.hypot(dx, dy) - rad * 0.55);
+          }
+          for (let q = 0; q < placed.length; q++) {
+            m = Math.min(m, Math.hypot(x - placed[q].x, y - placed[q].y) - (rad + placed[q].rad) * 0.62);
+          }
+          if (m > bestScore) { bestScore = m; best = { x, y }; }
+        }
+        if (best && bestScore > -rad * 0.5) {
+          add(kind, best.x, best.y, (r() * 2 - 1) * (kind === 'tree' ? 22 : 40), scale);
+        }
+      }
+
       add('starGold', fieldLeft + fin.cx - cakeW * 0.75, cakeY + 10, -10, 0.8);
       add('foilStar', fieldLeft + fin.cx + cakeW * 0.8, cakeY - 6, 14, 0.85);
-      add('tapeBlue', fieldLeft + fin.cx + cakeW * 0.55, cakeY + cakeW * 0.5, -12, 0.9);
-      void deskH;
     }
 
     if ('IntersectionObserver' in window) {
@@ -440,6 +511,7 @@
           : what + ', opens ' + longDate(it.ymd) + '. Locked.');
       });
       renderStatus(now);
+      updateTrailProgress();
     }
 
     function renderStatus(now) {
@@ -488,7 +560,6 @@
     /* ------------------------------ viewer ------------------------------ */
     const viewer = $('#viewer');
     const stage = $('#stage');
-    let current = -1;
     let openToken = 0;
     let anims = [];
     let finalized = false;
@@ -569,10 +640,12 @@
       const fold = makeFold(MONTHS[it.ymd.m - 1].slice(0, 3).toUpperCase(), it.ymd.d);
       paper.append(fold);
       const base = fold.querySelector('.f-base');
-      const win = fold.querySelector('.f-win');
+      // the inside of the letter: starts as a full-size sheet hidden under the flaps
+      const win = h('div', 'f-win');
       const content = h('div', 'content');
       content.append(buildContent(it));
       win.append(content);
+      base.append(win);
       const band = h('div', 'band', weekdayDate(it.ymd));
       const close = h('button', 'close');
       close.type = 'button';
@@ -581,7 +654,10 @@
       base.append(band, close);
       const flaps = {};
       ['top', 'left', 'right', 'bottom'].forEach((s) => { flaps[s] = fold.querySelector('.f-flap.' + s); });
-      return { paper, fold, base, win, content, band, close, flaps, date: fold.querySelector('.f-date') };
+      return {
+        paper, fold, base, win, content, band, close, flaps,
+        label: fold.querySelector('.f-label'), creases: fold.querySelector('.f-creases'),
+      };
     }
 
     async function openNote(i, srcBtn) {
@@ -596,7 +672,6 @@
         await Promise.race([document.fonts.ready, sleep(450)]);
         if (token !== openToken) return;
       }
-      current = i;
 
       const P = buildPaper(it);
       stage.replaceChildren(P.paper);
@@ -612,17 +687,19 @@
 
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const W = Math.min(520, vw * 0.92);
-      const S = Math.min(230, vw * 0.5, vh * 0.36);
-      const pad = { l: 16, r: 16, t: 46, b: 18 };
+      // open sheet: nearly the whole screen on a phone, big on a laptop
+      const W = Math.min(840, vw * 0.97);
+      const Sw = Math.min(320, vw * 0.6, vh * 0.62);   // folded size while it unfolds
+      const Sh = Sw / ASPECT;
+      const pad = { l: 12, r: 12, t: 44, b: 12 };
 
-      P.paper.style.setProperty('--s', S + 'px');
-      P.paper.style.width = S + 'px';
-      P.paper.style.height = S + 'px';
+      P.paper.style.setProperty('--s', Sw + 'px');
+      P.paper.style.width = Sw + 'px';
+      P.paper.style.height = Sh + 'px';
       P.content.style.width = (W - pad.l - pad.r) + 'px';
       const ch = P.content.offsetHeight;
-      const Hmax = Math.max(S * 1.3, Math.min(vh * 0.84, vh - 120));
-      const H = clamp(S * 1.3, ch + pad.t + pad.b, Hmax);
+      const Hmax = Math.max(Sh * 1.6, vh * 0.94);
+      const H = clamp(Sh * 1.6, ch + pad.t + pad.b, Hmax);
 
       function finalize() {
         if (finalized || token !== openToken) return;
@@ -652,7 +729,7 @@
         const rect = srcBtn.getBoundingClientRect();
         const dx = rect.left + rect.width / 2 - vw / 2;
         const dy = rect.top + rect.height / 2 - vh / 2;
-        const sc = slot.offsetWidth / S;
+        const sc = slot.offsetWidth / Sw;
 
         // 1. the folded note flies in from where it was sitting on the desk
         A(P.paper, [
@@ -660,33 +737,35 @@
           { transform: 'translate(0,0) rotate(0deg) scale(1)' },
         ], { duration: 520, easing: 'cubic-bezier(.22,1,.36,1)' });
 
-        // 2. the four flaps open, one after another
+        // 2. the label peels off, then the four flaps open one after another
+        A(P.label, [{ opacity: 1, transform: 'translate(-50%,-50%) rotate(-3deg) scale(1)' },
+          { opacity: 0, transform: 'translate(-50%,-62%) rotate(-9deg) scale(1.15)' }], { duration: 260, delay: 420, easing: 'ease-in' });
+        A(P.creases, [{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 560 });
         const open = {
           top: 'rotateX(180deg)', bottom: 'rotateX(-180deg)', left: 'rotateY(-180deg)', right: 'rotateY(180deg)',
         };
-        const delay = { top: 480, left: 620, right: 620, bottom: 760 };
+        const delay = { top: 520, left: 660, right: 660, bottom: 800 };
         Object.keys(open).forEach((k) => {
           A(P.flaps[k], [{ transform: 'none' }, { transform: open[k] }],
             { duration: 540, delay: delay[k], easing: 'cubic-bezier(.45,.05,.3,1)' });
-          A(P.flaps[k], [{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: 1360 });
+          A(P.flaps[k], [{ opacity: 1 }, { opacity: 0 }], { duration: 240, delay: 1400 });
         });
-        A(P.date, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, delay: 1380 });
 
-        // 3. the sheet grows to full size, the white window becomes the page
-        const gDelay = 1380, gDur = 700, gEase = 'cubic-bezier(.3,.85,.25,1)';
+        // 3. the sheet grows to full size, and the paper frame appears around the page
+        const gDelay = 1420, gDur = 720, gEase = 'cubic-bezier(.3,.85,.25,1)';
         A(P.paper, [
-          { width: S + 'px', height: S + 'px' },
+          { width: Sw + 'px', height: Sh + 'px' },
           { width: W + 'px', height: H + 'px' },
         ], { duration: gDur, delay: gDelay, easing: gEase });
         A(P.win, [
-          { left: S * 0.3 + 'px', right: S * 0.3 + 'px', top: S * 0.33 + 'px', bottom: S * 0.33 + 'px' },
+          { left: '0px', right: '0px', top: '0px', bottom: '0px' },
           { left: pad.l + 'px', right: pad.r + 'px', top: pad.t + 'px', bottom: pad.b + 'px' },
         ], { duration: gDur, delay: gDelay, easing: gEase });
 
         // 4. writing and the X appear
-        A(P.content, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 1760 });
-        A(P.band, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 1800 });
-        A(P.close, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 1800 });
+        A(P.content, [{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 1800 });
+        A(P.band, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 1840 });
+        A(P.close, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 1840 });
 
         Promise.all(anims.map((a) => a.finished)).then(finalize).catch(() => { /* cancelled */ });
         // tap the paper while it's unfolding to skip ahead
@@ -717,16 +796,13 @@
       setTimeout(done, 230);
     }
 
-    grid_events();
-    function grid_events() {
-      notesEl.addEventListener('click', (e) => {
-        const b = e.target.closest('.note');
-        if (!b) return;
-        const i = +b.dataset.index;
-        if (nowMs() >= items[i].unlockAt) openNote(i, b);
-        else nudgeLocked(b, items[i]);
-      });
-    }
+    notesEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.note');
+      if (!b) return;
+      const i = +b.dataset.index;
+      if (nowMs() >= items[i].unlockAt) openNote(i, b);
+      else nudgeLocked(b, items[i]);
+    });
 
     // click on the dimmed area closes
     viewer.addEventListener('click', (e) => {
@@ -736,7 +812,6 @@
     viewer.addEventListener('close', () => {
       document.body.classList.remove('modal-open');
       stage.replaceChildren();
-      current = -1;
       closing = false;
       refresh();
     });
