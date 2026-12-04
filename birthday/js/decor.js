@@ -226,7 +226,8 @@
           candles += '<rect x="' + (x - 3) + '" y="36" width="6" height="32" rx="1.5" fill="' + cc[k] + '"/>' +
             '<path d="M' + (x - 3) + ' 44L' + (x + 3) + ' 41M' + (x - 3) + ' 53L' + (x + 3) + ' 50M' + (x - 3) + ' 62L' + (x + 3) + ' 59" stroke="#fff" stroke-width="1.6" opacity=".7"/>' +
             '<g class="flame" style="animation-delay:' + (k * 0.23).toFixed(2) + 's"><path d="M' + x + ' 22C' + (x + 5.5) + ' 28 ' + (x + 4) + ' 35 ' + x + ' 35C' + (x - 4) + ' 35 ' + (x - 5.5) + ' 28 ' + x + ' 22Z" fill="#ffb347"/>' +
-            '<path d="M' + x + ' 27C' + (x + 2.5) + ' 30 ' + (x + 2) + ' 34 ' + x + ' 34C' + (x - 2) + ' 34 ' + (x - 2.5) + ' 30 ' + x + ' 27Z" fill="#fff2a6"/></g>';
+            '<path d="M' + x + ' 27C' + (x + 2.5) + ' 30 ' + (x + 2) + ' 34 ' + x + ' 34C' + (x - 2) + ' 34 ' + (x - 2.5) + ' 30 ' + x + ' 27Z" fill="#fff2a6"/></g>' +
+            '<path class="smoke" style="animation-delay:' + (k * 0.08).toFixed(2) + 's" d="M' + x + ' 34q-4-5 0-10t0-10q-3-4 0-9" opacity="0" fill="none" stroke="#aeb8c4" stroke-width="2" stroke-linecap="round"/>';
         });
         return wrap('0 0 160 150',
           '<defs><linearGradient id="ck' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7e8"/><stop offset="1" stop-color="#f0dcc0"/></linearGradient></defs>' +
@@ -442,20 +443,179 @@
     },
   });
 
+  /* ---------------- round 3: more of her favourite things ---------------- */
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  Object.assign(KINDS, {
+    // sugar-dusted rainbow candy straps (no packaging / branding)
+    sourStraps: {
+      w: 104,
+      svg: (u) => {
+        const sets = [
+          ['#ff7a9a', '#b7e35a', '#5fd3d6', '#4b8fe0'],
+          ['#5fd3d6', '#ff7a9a', '#4b8fe0', '#b7e35a'],
+          ['#b7e35a', '#4b8fe0', '#ff7a9a', '#5fd3d6'],
+        ];
+        const pos = [[8, 20, -8], [12, 42, 4], [6, 62, -2]];
+        let body = '';
+        pos.forEach((p, i) => {
+          const x = p[0], y = p[1], rot = p[2], w = 104, h = 20;
+          const id = 'sc' + u + i;
+          let bands = '';
+          sets[i].forEach((c, k) => { bands += '<rect x="' + x + '" y="' + (y + k * 5) + '" width="' + w + '" height="5.2" fill="' + c + '"/>'; });
+          body += '<g transform="rotate(' + rot + ' ' + (x + w / 2) + ' ' + (y + h / 2) + ')">' +
+            '<clipPath id="' + id + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5"/></clipPath>' +
+            '<rect x="' + (x + 1.5) + '" y="' + (y + 2.5) + '" width="' + w + '" height="' + h + '" rx="5" fill="#1f3550" opacity=".15"/>' +
+            '<g clip-path="url(#' + id + ')">' + bands + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#sg' + u + ')"/></g>' +
+            '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g>';
+        });
+        return wrap('0 0 120 92',
+          '<defs><pattern id="sg' + u + '" width="7" height="7" patternUnits="userSpaceOnUse">' +
+          '<circle cx="1.2" cy="1.5" r=".75" fill="#fff" opacity=".9"/><circle cx="4.6" cy="3.2" r=".6" fill="#fff" opacity=".75"/>' +
+          '<circle cx="2.6" cy="5.6" r=".7" fill="#fff" opacity=".85"/><circle cx="6.2" cy="6.3" r=".45" fill="#fff" opacity=".7"/>' +
+          '<circle cx="5.8" cy=".6" r=".4" fill="#fff" opacity=".6"/></pattern></defs>' + body);
+      },
+    },
+
+    // peanut butter cups in their orange paper, one with a bite (no branding)
+    pbCups: {
+      w: 96,
+      svg: (u) => {
+        const cup = (cx, cy, r, bite) => {
+          let ridges = '';
+          for (let k = 0; k < 28; k++) {
+            const a = (k / 28) * Math.PI * 2;
+            ridges += 'M' + f1(cx + r * 0.8 * Math.cos(a)) + ' ' + f1(cy + r * 0.8 * Math.sin(a)) +
+              'L' + f1(cx + r * Math.cos(a)) + ' ' + f1(cy + r * Math.sin(a));
+          }
+          const cr = r * 0.78;
+          let inner = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#f28a2a"/>' +
+            '<path d="' + ridges + '" stroke="#d4681a" stroke-width="1.3"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + cr + '" fill="#5b351f"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + f1(cr - 1.5) + '" fill="none" stroke="#7a4a2c" stroke-width="2.4" stroke-dasharray="2.2 2.2"/>' +
+            '<circle cx="' + cx + '" cy="' + cy + '" r="' + f1(cr * 0.72) + '" fill="#66402a"/>' +
+            '<ellipse cx="' + f1(cx - cr * 0.3) + '" cy="' + f1(cy - cr * 0.35) + '" rx="' + f1(cr * 0.28) + '" ry="' + f1(cr * 0.12) + '" fill="#fff" opacity=".22" transform="rotate(-30 ' + f1(cx - cr * 0.3) + ' ' + f1(cy - cr * 0.35) + ')"/>';
+          if (!bite) return inner;
+          const bx = cx + r * 0.72, by = cy - r * 0.55;
+          const bites = [[bx, by, r * 0.36], [bx + r * 0.2, by + r * 0.34, r * 0.3], [bx - r * 0.3, by - r * 0.1, r * 0.28]];
+          let pb = '', holes = '';
+          bites.forEach((b) => {
+            pb += '<circle cx="' + f1(b[0]) + '" cy="' + f1(b[1]) + '" r="' + f1(b[2] + 4.5) + '" fill="#e2a95e"/>';
+            holes += '<circle cx="' + f1(b[0]) + '" cy="' + f1(b[1]) + '" r="' + f1(b[2]) + '" fill="#000"/>';
+          });
+          return '<mask id="bm' + u + '"><rect width="120" height="90" fill="#fff"/>' + holes + '</mask>' +
+            '<clipPath id="bk' + u + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + f1(cr) + '"/></clipPath>' +
+            '<g mask="url(#bm' + u + ')">' + inner + '<g clip-path="url(#bk' + u + ')">' + pb + '</g></g>';
+        };
+        return wrap('0 0 120 90', cup(38, 50, 32, false) + cup(84, 38, 28, true));
+      },
+    },
+
+    // a fluffy pillow on a folded knit blanket
+    pillow: {
+      w: 108,
+      svg: (u) => wrap('0 0 130 104',
+        '<defs><pattern id="kn' + u + '" width="10" height="9" patternUnits="userSpaceOnUse">' +
+        '<rect width="10" height="9" fill="#a9d3f3"/><path d="M0 1L5 6L10 1" fill="none" stroke="#8cc0e8" stroke-width="2"/></pattern></defs>' +
+        '<rect x="8" y="34" width="118" height="64" rx="8" fill="#1f3550" opacity=".14"/>' +
+        '<rect x="6" y="30" width="118" height="64" rx="8" fill="url(#kn' + u + ')"/>' +
+        '<rect x="6" y="30" width="118" height="14" rx="7" fill="#c3e3f8"/>' +
+        '<path d="M10 92h110" stroke="#fff" stroke-width="3" stroke-dasharray="2 4" stroke-linecap="round" opacity=".7"/>' +
+        '<path d="M18 10Q46 2 78 9Q86 32 78 56Q46 64 18 56Q10 32 18 10Z" fill="#fff" stroke="#d9e4ee" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M26 18Q46 14 70 18M26 48Q46 52 70 48" fill="none" stroke="#e3ebf3" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M30 30Q40 34 48 30" fill="none" stroke="#e3ebf3" stroke-width="2" stroke-linecap="round"/>' +
+        '<g fill="#6f8fb0" font-family="Caveat, \'Comic Sans MS\', cursive" font-weight="700">' +
+        '<text x="90" y="24" font-size="15">z</text><text x="100" y="15" font-size="12">z</text><text x="108" y="8" font-size="9">z</text></g>'),
+    },
+
+    // a pair of concert tickets (plain text, no official artwork)
+    tickets: {
+      w: 116,
+      svg: (u) => {
+        const ticket = (x, y, w, h, rot, c1, c2, seat) => {
+          const m = y + h / 2;
+          const d = 'M' + x + ' ' + y + 'H' + (x + w) + 'V' + (m - 6) + 'A6 6 0 0 0 ' + (x + w) + ' ' + (m + 6) +
+            'V' + (y + h) + 'H' + x + 'V' + (m + 6) + 'A6 6 0 0 0 ' + x + ' ' + (m - 6) + 'Z';
+          const gid = 'tk' + u + seat;
+          const sx = x + w - 24;
+          return '<g transform="rotate(' + rot + ' ' + (x + w / 2) + ' ' + m + ')">' +
+            '<linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
+            '<path d="' + d + '" fill="#1f3550" opacity=".15" transform="translate(1.5 2.5)"/>' +
+            '<path d="' + d + '" fill="url(#' + gid + ')"/>' +
+            '<path d="M' + sx + ' ' + (y + 4) + 'V' + (y + h - 4) + '" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 3"/>' +
+            '<text x="' + (x + 12) + '" y="' + (y + 13) + '" font-family="\'Courier New\', monospace" font-size="6.5" letter-spacing="1" fill="#4a3a7a">ADMIT ONE</text>' +
+            '<text x="' + (x + 11) + '" y="' + (y + 31) + '" font-family="\'Arial Black\', Impact, sans-serif" font-weight="900" font-size="14.5" fill="#3a2a6b">ERAS TOUR</text>' +
+            '<text x="' + (x + 12) + '" y="' + (y + 42) + '" font-family="\'Courier New\', monospace" font-size="6" letter-spacing=".8" fill="#4a3a7a">SEC 26 · ROW 1</text>' +
+            '<text transform="translate(' + (sx + 14) + ' ' + m + ') rotate(-90)" text-anchor="middle" font-family="\'Arial Black\', Impact, sans-serif" font-size="8" fill="#3a2a6b">SEAT ' + seat + '</text>' +
+            '<path d="' + star(x + w - 34, y + 10, 4, 1.8) + '" fill="#fff" opacity=".9"/></g>';
+        };
+        return wrap('0 0 140 100',
+          ticket(14, 40, 118, 50, 7, '#f6b8d1', '#c9b6f2', 14) +
+          ticket(6, 10, 118, 50, -6, '#c9b6f2', '#a9d3f3', 13));
+      },
+    },
+
+    // beaded friendship bracelet; spells CONFIG.braceletText (default "26")
+    bracelet: {
+      w: 84,
+      svg: (u, o) => {
+        const text = String((o && o.text) || '26').toUpperCase().slice(0, 9);
+        const n = 22, R = 40, cx = 60, cy = 60;
+        const step = 360 / n;
+        const start = -90 - ((text.length - 1) / 2) * step;
+        const cols = ['#f7a8c4', '#a9d3f3', '#ffe27a', '#c9b6f2', '#a6e3b4', '#ffffff', '#ffb38a'];
+        let beads = '';
+        for (let k = 0; k < n; k++) {
+          const ang = start + k * step;
+          const a = (ang * Math.PI) / 180;
+          const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+          if (k < text.length) {
+            beads += '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(ang + 90) + ')">' +
+              '<rect x="-6.5" y="-6.5" width="13" height="13" rx="2.5" fill="#fff" stroke="#cfd6de" stroke-width="1"/>' +
+              '<text y="4" text-anchor="middle" font-family="\'Arial Black\', Impact, sans-serif" font-size="10" fill="#26364d">' + esc(text[k]) + '</text></g>';
+          } else {
+            const c = cols[k % cols.length];
+            beads += '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="6" fill="' + c + '" stroke="#fff" stroke-width="1"/>' +
+              '<circle cx="' + f1(x - 2) + '" cy="' + f1(y - 2) + '" r="1.6" fill="#fff" opacity=".8"/>';
+          }
+        }
+        return wrap('0 0 120 120',
+          '<circle cx="60" cy="60" r="40" fill="none" stroke="#e7d9c7" stroke-width="1.6"/>' + beads);
+      },
+    },
+
+    // purple butterfly
+    butterfly: {
+      w: 62,
+      svg: (u) => {
+        const wings = '<path d="M50 40C40 14 14 4 8 18C2 32 22 44 48 44Z"/><path d="M50 40C60 14 86 4 92 18C98 32 78 44 52 44Z"/>' +
+          '<path d="M48 44C30 48 16 64 26 72C36 80 46 62 49 48Z"/><path d="M52 44C70 48 84 64 74 72C64 80 54 62 51 48Z"/>';
+        return wrap('0 0 100 82',
+          '<defs><linearGradient id="bf' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9a4f2"/><stop offset="1" stop-color="#7b4fc9"/></linearGradient></defs>' +
+          '<g fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round">' + wings + '</g>' +
+          '<g fill="url(#bf' + u + ')">' + wings + '</g>' +
+          '<g fill="#fff" opacity=".55"><circle cx="22" cy="20" r="4"/><circle cx="78" cy="20" r="4"/><circle cx="32" cy="62" r="3"/><circle cx="68" cy="62" r="3"/></g>' +
+          '<ellipse cx="50" cy="46" rx="3.2" ry="15" fill="#3b2a55"/>' +
+          '<path d="M49 32Q44 20 38 18M51 32Q56 20 62 18" fill="none" stroke="#3b2a55" stroke-width="1.6" stroke-linecap="round"/>');
+      },
+    },
+  });
+
   // height / width, used to space stickers out
   const AR = {
     starBlue: 1, starGold: 1, foilStar: 1, hat: 1.34, disco: 1.1, tapeBlue: 0.3, tapeYellow: 0.3, tapePink: 0.3,
     pencil: 0.173, clip: 2.25, heart: 0.92, smiley: 1, sun: 1, flower: 1, cloud: 0.62, cake: 0.94,
     bagel: 1, icedCoffee: 1.83, wand: 0.26, bookStack: 0.9, openBook: 0.77, vinyl: 0.75, tree: 1.36,
     mapleLeaf: 1, snowflake: 1, paperPlane: 0.71, music: 1.14,
+    sourStraps: 0.77, pbCups: 0.75, pillow: 0.8, tickets: 0.71, bracelet: 1, butterfly: 0.82,
   };
   Object.keys(KINDS).forEach((k) => { KINDS[k].ar = AR[k] || 1; });
 
   window.DECOR = {
     kinds: KINDS,
-    svg: function (name) {
+    svg: function (name, opts) {
       const k = KINDS[name];
-      return k ? k.svg('d' + (uid++)) : '';
+      return k ? k.svg('d' + (uid++), opts || {}) : '';
     },
   };
 })();

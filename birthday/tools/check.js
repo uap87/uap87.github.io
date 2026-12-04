@@ -22,7 +22,7 @@ const err = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
 const FIELDS = new Set(['day', 'kicker', 'title', 'reason', 'photo', 'video', 'poster',
-  'audio', 'link', 'signoff', 'teaser', 'sample']);
+  'audio', 'link', 'song', 'signoff', 'teaser', 'sample']);
 const MB = 1024 * 1024;
 
 function days(a, b) {
@@ -48,9 +48,15 @@ function checkTile(tile, label) {
   Object.keys(tile).forEach((k) => {
     if (!FIELDS.has(k)) warn(`${label}: unknown field "${k}" (typo?) — it will be ignored.`);
   });
-  if (!tile.reason && !tile.photo && !tile.audio && !tile.video) warn(`${label}: has no text or media.`);
+  if (!tile.reason && !tile.photo && !tile.audio && !tile.video && !tile.song) warn(`${label}: has no text or media.`);
   if (tile.sample) warn(`${label}: still marked sample: true.`);
   if (tile.link && !/^https?:\/\//i.test(tile.link.url || '')) err(`${label}: link.url must start with http(s)://`);
+  [].concat(tile.song || []).forEach((so) => {
+    const urls = ['apple', 'spotify', 'url'].filter((k) => so[k]);
+    if (!urls.length) err(`${label}: song needs an apple and/or spotify link.`);
+    urls.forEach((k) => { if (!/^https?:\/\//i.test(so[k])) err(`${label}: song.${k} must start with http(s)://`); });
+    if (!so.title) warn(`${label}: song has no title.`);
+  });
 
   files(tile).forEach((f) => {
     const p = path.join(root, f);

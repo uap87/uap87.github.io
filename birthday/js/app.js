@@ -76,6 +76,12 @@
     WEEKDAYS[new Date(Date.UTC(ymd.y, ymd.m - 1, ymd.d)).getUTCDay()] + ', ' + longDate(ymd);
   const hour12 = (hr) => (hr % 12 || 12) + (hr < 12 ? ' AM' : ' PM');
 
+  function ordinal(n) {
+    const s = ['th', 'st', 'nd', 'rd'];
+    const v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
   function rel(ms) {
     if (ms <= 0) return 'now';
     const mins = Math.ceil(ms / 60000);
@@ -176,10 +182,9 @@
     '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   /* Personalised sticker mix: the ones about her appear most. */
-  const PERSONAL = ['bagel', 'icedCoffee', 'wand', 'bookStack', 'openBook', 'vinyl', 'tree', 'mapleLeaf',
-    'snowflake', 'paperPlane', 'music'];
-  const GENERIC = ['starBlue', 'starGold', 'foilStar', 'tapeBlue', 'tapeYellow', 'tapePink', 'polaroid', 'flower',
-    'smiley', 'heart', 'cloud', 'sun', 'pencil', 'clip'];
+  const PERSONAL = ['bagel', 'icedCoffee', 'wand', 'bookStack', 'vinyl', 'tree', 'sourStraps', 'pbCups',
+    'pillow', 'tickets', 'bracelet', 'butterfly', 'openBook', 'mapleLeaf', 'paperPlane', 'snowflake', 'music'];
+  const GENERIC = ['starBlue', 'starGold', 'tapeBlue', 'tapePink', 'polaroid', 'flower', 'heart', 'cloud'];
 
   /* ------------------------------- init --------------------------------- */
 
@@ -404,7 +409,16 @@
           pol.append(img, h('span', 'pol-tape'));
           el.append(pol);
         } else {
-          el.innerHTML = DECOR.svg(kind);
+          el.innerHTML = DECOR.svg(kind, { text: CONFIG.braceletText || '26' });
+        }
+        const caption = stickerNotes[kind];
+        if (caption) {
+          el.classList.add('tappable');
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('aria-label', caption);
+          el.addEventListener('click', () => showCaption(el, caption));
+          el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showCaption(el, caption); } });
         }
         decor.append(el);
         observe(el);
@@ -437,7 +451,7 @@
       const deck = [];
       const pr = rng(31337);
       for (let round = 0; round < 12; round++) {
-        const bag = PERSONAL.concat(PERSONAL.slice(0, 6), GENERIC);
+        const bag = PERSONAL.concat(GENERIC.filter((g, gi) => (gi + round) % 2 === 0));
         for (let k = bag.length - 1; k > 0; k--) {
           const j = Math.floor(pr() * (k + 1));
           const t = bag[k]; bag[k] = bag[j]; bag[j] = t;
@@ -445,7 +459,7 @@
         bag.forEach((kind) => { if (deck[deck.length - 1] !== kind) deck.push(kind); });
       }
 
-      const N = clamp(Math.round((deskW * deskH) / 38000), 34, 105);
+      const N = clamp(22, Math.round((deskW * deskH) / 62000), 62);
       const gap = (deskH - 90) / N;
       const centerX = deskW / 2;
       for (let k = 0; k < N; k++) {
@@ -471,7 +485,7 @@
           }
           if (m > bestScore) { bestScore = m; best = { x, y }; }
         }
-        if (best && bestScore > -rad * 0.5) {
+        if (best && bestScore > -rad * 0.25) {
           add(kind, best.x, best.y, (r() * 2 - 1) * (kind === 'tree' ? 22 : 40), scale);
         }
       }
@@ -479,6 +493,32 @@
       add('starGold', fieldLeft + fin.cx - cakeW * 0.75, cakeY + 10, -10, 0.8);
       add('foilStar', fieldLeft + fin.cx + cakeW * 0.8, cakeY - 6, 14, 0.85);
     }
+
+    /* ---- tap-a-sticker captions (CONFIG.stickerNotes = { bagel: "...", ... }) ---- */
+    const stickerNotes = CONFIG.stickerNotes || {};
+    let bubble = null, bubbleTimer = 0;
+    function showCaption(el, text) {
+      el.classList.remove('tapped');
+      void el.offsetWidth;
+      el.classList.add('tapped');
+      if (bubble) bubble.remove();
+      bubble = h('div', 'bubble', text);
+      const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
+      const half = el.offsetHeight / 2;
+      bubble.style.left = clamp(110, x, desk.clientWidth - 110) + 'px';
+      if (y - half - 14 < 80) {
+        bubble.classList.add('below');
+        bubble.style.top = (y + half + 14) + 'px';
+      } else {
+        bubble.style.top = (y - half - 14) + 'px';
+      }
+      desk.append(bubble);
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => { if (bubble) { bubble.classList.add('gone'); } }, 3200);
+    }
+    document.addEventListener('pointerdown', (e) => {
+      if (bubble && !e.target.closest('.tappable')) bubble.classList.add('gone');
+    });
 
     if ('IntersectionObserver' in window) {
       io = new IntersectionObserver((entries) => {
@@ -618,6 +658,7 @@
       if (c.sample) {
         frag.append(h('p', 'sample-flag', 'Sample note. Replace this in content.js, then delete the line "sample: true".'));
       }
+      [].concat(c.song || []).forEach((s) => frag.append(songCard(s)));
       [].concat(c.photo || []).forEach((p) => frag.append(mediaPhoto(p)));
       if (c.video) frag.append(mediaVideo(c.video, c.poster));
       if (c.audio) frag.append(mediaAudio(c.audio));
@@ -631,8 +672,54 @@
         a.href = c.link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         frag.append(a);
       }
+      if (it.kind === 'finale') frag.append(wishCake());
       if (c.signoff) frag.append(h('p', 'signoff', c.signoff));
       return frag;
+    }
+
+    const NOTE_ICON =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M9 18.5a3 3 0 1 1-2-2.83V5l12-2.5v12a3 3 0 1 1-2-2.83V6.3L9 8z"/></svg>';
+
+    function linkBtn(label, url, cls) {
+      const a = h('a', 'song-btn ' + cls);
+      a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.innerHTML = NOTE_ICON;
+      a.append(h('span', '', label));
+      return a;
+    }
+
+    // song: { title, artist, apple, spotify }: a little record card with a button for each app
+    function songCard(s) {
+      const card = h('div', 'song');
+      const meta = h('div', 'song-meta');
+      meta.append(h('p', 'song-title', s.title || 'Our song'));
+      if (s.artist) meta.append(h('p', 'song-artist', s.artist));
+      const links = h('div', 'song-links');
+      if (isHttp(s.apple)) links.append(linkBtn('Apple Music', s.apple, 'apple'));
+      if (isHttp(s.spotify)) links.append(linkBtn('Spotify', s.spotify, 'spotify'));
+      if (isHttp(s.url)) links.append(linkBtn(s.label || 'Listen', s.url, 'other'));
+      meta.append(links);
+      card.append(h('div', 'song-disc'), meta);
+      return card;
+    }
+
+    // the birthday cake in the last note: tap the candles to blow them out
+    function wishCake() {
+      const wrap = h('div', 'wish');
+      const cake = h('button', 'wish-cake');
+      cake.type = 'button';
+      cake.setAttribute('aria-label', 'Blow out the candles');
+      cake.innerHTML = DECOR.svg('cake');
+      const hint = h('p', 'wish-hint', 'Make a wish, then tap the candles to blow them out.');
+      cake.addEventListener('click', () => {
+        if (wrap.classList.contains('out')) return;
+        wrap.classList.add('out');
+        cake.setAttribute('aria-label', 'Candles blown out');
+        hint.textContent = 'Wish made. Happy ' + ordinal(CONFIG.turning || 26) + ' birthday!';
+        launchConfetti();
+      });
+      wrap.append(cake, hint);
+      return wrap;
     }
 
     function buildPaper(it) {
@@ -775,9 +862,6 @@
       }
 
       P.close.addEventListener('click', closeNote);
-      if (it.kind === 'finale') {
-        setTimeout(() => { if (token === openToken && viewer.open) launchConfetti(); }, reduceMotion ? 0 : 1500);
-      }
     }
 
     function closeNote() {

@@ -49,208 +49,244 @@ const CONFIG = {
   // Leave "" to disable (preview then only works on localhost / file://).
   previewKey: "",
 
-  intro: "One small tile a day, all the way to your birthday. Each one represents something I love about you.",
+  intro: "One small note a day, all the way to your birthday. Each one represents something I love about you.",
+
+  // Tap a sticker on the desk to see a little caption. Only stickers listed here are tappable.
+// stickerNotes: {
+//   bagel: "your order, every single time",
+//   icedCoffee: "...",
+//   wand: "...",
+//   vinyl: "...",
+//   pillow: "...",
+//   tickets: "...",
+//   sourStraps: "...",
+//   pbCups: "...",
+// },
+
+// Letters on the friendship-bracelet sticker (up to 9)
+braceletText: "26",
+
 };
 
 
 const TILES = [
   /* ---- Days 1-5: fully written examples, so you can hear the tone ---- */
   {
+    // Dec 5th
     day: 1,
-    kicker: "Reason 1",
-    title: "Your laugh",
-    photo: { src: "media/photos/sample-1.svg", caption: "Swap this for a photo of her laughing." },
-    reason: `I love the way you laugh. It starts small and then takes over your whole face, and somehow the whole room gets lighter.
-
-Specific beats flowery every time. Mention the time it happened, what was funny, where you were.`,
-    sample: true,
+    kicker: "Day 1",
+    title: "The first time we met",
+    photo: { src: "media/photos/firstDate.jpg", caption: "the photo YOU took in times square" },
+    reason: `What better way to start off the countdown than with the first time that we met up. I remember how nervous I was the night before trying on clothes and then even driving to jersey to pick you up. I was overthinking how I was going to get out of the car and greet you but then you just ended up yelling "GET BACK IN THE CAR!!" at me LOL. The time flew those 2 days and I remember how much fun it was walking around NYC and just talking to you. You made me feel so comfortable and I felt like I could be myself around you. I remember how much fun it was to just be with you for the first time and I knew then that I couldn't wait to make more memories with you.`,
   },
   {
+    // Dec 6th
     day: 2,
-    kicker: "Reason 2",
-    title: "The small things",
-    reason: `You remember the tiny stuff. How I take my coffee, the name of my coworker I mentioned once, the song I hummed in the car three weeks ago.
-
-It makes me feel known, and that is one of the best feelings there is.`,
+    kicker: "Day 2",
+    title: "Your smile",
+    photo: { src: "media/photos/smile.jpg", caption: "What I first noticed about you" },
+    reason: `One of the first things I noticed about you was your smile. There's something radiant about it and it's one of my favorite things to witness. That little smirk that comes on your face when you're happy or think you said something clever is something that I love to see. Your name literally means "one with a beautiful smile" and I couldn't have picked a better name for you. I could be feeling down or having a bad day, but if I call you and you're smiling or giggling or just happy, all of that just washes away. Your smile lights up my day and I can't wait to see it every day.`,
     teaser: "Tomorrow: something you can listen to.",
-    sample: true,
   },
   {
+    // Dec 7th
     day: 3,
-    kicker: "A voice note",
-    title: "Press play",
-    audio: { src: "media/audio/sample.wav", label: "Sample sound. Replace with your own recording." },
-    reason: `Record yourself saying today's reason out loud. Hearing your voice is a big deal when you're far apart.
-
-iPhone Voice Memos export as .m4a, which plays fine here. Drop the file in media/audio/.`,
-    sample: true,
+    kicker: "Day 3",
+    title: "A song that reminds me of us",
+    song: {
+      title: "I feel good about this",
+      artist: "The Mowglis",
+      apple: "https://music.apple.com/us/song/i-feel-good-about-this/1882787862",     // Share > Copy Link in Apple Music
+      spotify: "https://open.spotify.com/track/7d06uajfr1DZUeKVCaE9BS?si=ab0dada395374fc4",  // Share > Copy Song Link in Spotify
+      },
+    reason: `This song reminds me of you, not just because of how hype and upbeat the song is. But it does embody the way I feel about you. Not just because of how we started getting to know each other in late july but also how we first talked 2 years ago and then went our separate ways. I was looking for someone that made me feel the way you did and was looking for love in the distance and the sidewalks of the cities I visited. Little did I know, that the person I was looking for was you all along. All I had to do was reach and I'm so glad that I (eventually) did haha. I don't know how we became so close so quickly but I feel so good about us two and I'm so excited to see you tomorrow. You make me so happy and I am so grateful to have you in my life. See you soon!!`,
   },
   {
+    // Dec 8th
     day: 4,
-    kicker: "A memory",
-    title: "The day we met",
-    photo: { src: "media/photos/sample-1.svg", caption: "Where it happened, and what she was wearing." },
-    reason: `Tell the story of the first time you saw her, in three or four sentences. What did you notice first? What did you think after?`,
-    sample: true,
+    kicker: "Day 4",
+    title: "Your obsession with coffee",
+    photo: { src: "media/photos/coffee.jpg", caption: "There's nothing that coffee can't fix!" },
+    reason: `Today's the day! You might not believe me but something that I love about you is your love of coffee. No matter the day, the weather, the moment, you always are down for some sort of coffee. It's insane how consistently you love it and can have it LOL. Now the real kicker is that being with you has introduced me to Iced Capps. So the reason for putting it on this day is that I can officially have one now that I'm back in Toronto with youu. Thank you for introducing me to it and I can't wait to have one with you again hahah and here's to many more in the future too :).`,
   },
   {
+    // Dec 9th
     day: 5,
-    kicker: "A song",
-    title: "On repeat",
-    link: { label: "Listen together", url: "https://open.spotify.com/" },
-    reason: `A song that reminds you of her, and the reason why. Link it with the button below (Spotify, YouTube, Apple Music, anything).`,
-    sample: true,
+    kicker: "Day 5",
+    title: "Your support",
+    reason: `I love how you support me in everything I do. Whether it's motivating me to study, sending me a good-luck text right before an exam, or calming my nerves in the days leading up to it, you always know what to say. Even in moments I don't think I need support, you're there for me like whenever I remember my baa, you're always open to hearing stories about her and my happy moments with her even though you never even met her. You make me feel heard and supported in ways I can't even explain. When I'm down, just calling you and hearing your voice helps to cheer me up and when I'm happy, you're one fo the first people I want to go celebrate with. Thank you for being there for me and supporting me in everything I do and experience in life. I know how much it means to me and I want to be that for you too because I will always be in your corner, whether you're feeling down, happy, angry, frustrated, or anything else.`,
   },
 
   /* ---- Days 6-26: prompts. Overwrite each `reason`; keep, change or drop the idea. ---- */
   {
+    // Dec 10th
     day: 6,
-    kicker: "Reason 6",
-    title: "How you treat people",
-    reason: `Idea: a moment you watched her be kind to someone who couldn't do anything for her. Waiters, strangers, her little cousins. Describe it.`,
-    sample: true,
+    kicker: "Day 6",
+    title: "Spending time with you",
+    photo: { src: "media/photos/spendingTime.jpg", caption: "Our first time eating dinner together at home hehe" },
+    reason: `Today's the day we're planning on going around your city and exploring and it's something I look forward to every time we see each other. I love spending time with you and doing things together, no matter what it is. Whether it's relaxing at a spa, watching a movie, eating dinner, playing games, or just talking for hours, I always enjoy being with you. I love how we can have fun and be silly together, but also have deep conversations. Spending time with you whether it be in person or over the phone is always the highlight of my day.`,
   },
   {
+    // Dec 11th
     day: 7,
-    kicker: "A little coupon",
-    title: "Good for one...",
+    kicker: "Day 7",
+    title: "A little coupon",
     reason: `Idea: a redeemable coupon for next time you're together. "Good for one dinner, cooked by me, menu chosen by you." Make it something you will actually do.`,
     sample: true,
   },
   {
+    // Dec 12th
     day: 8,
-    kicker: "Reason 8",
-    title: "Your strength",
+    kicker: "Day 8",
+    title: "Your resilience",
     reason: `Idea: a hard thing she handled well, and what it showed you about her.`,
     sample: true,
   },
   {
+    // Dec 13th
     day: 9,
-    kicker: "A memory",
+    kicker: "Day 9",
     title: "Our first adventure",
     photo: "media/photos/sample-1.svg",
     reason: `Idea: a trip, a road, a long walk. A photo plus what made it ours.`,
     sample: true,
   },
   {
+    // Dec 14th
     day: 10,
-    kicker: "Reason 10",
+    kicker: "Day 10",
     title: "Something only I know",
     reason: `Idea: a quirk nobody else sees. The face she makes when she's concentrating, the way she hums while she cooks.`,
     sample: true,
   },
   {
+    // Dec 15th
     day: 11,
-    kicker: "Travel day",
+    kicker: "Day 11",
     title: "Safe travels",
     reason: `Idea: she probably flies around today (Dec 15), so keep this one short and calm. "By the time you read this you're in the air or somewhere in the airport. Drink water. I love you. I'll be thinking of you the whole way."`,
     teaser: "Tomorrow: a little welcome to the other side of the world.",
     sample: true,
   },
   {
+    // Dec 16th
     day: 12,
-    kicker: "Reason 12",
+    kicker: "Day 12",
     title: "You make me braver",
     reason: `Idea: something you did, or tried, because of her.`,
     sample: true,
   },
   {
+    // Dec 17th
     day: 13,
-    kicker: "Reason 13",
+    kicker: "Day 13",
     title: "What you taught me",
     reason: `Idea: one thing she taught you, maybe without meaning to.`,
     sample: true,
   },
   {
+    // Dec 18th
     day: 14,
-    kicker: "Reason 14",
+    kicker: "Day 14",
     title: "Your people",
     reason: `Idea: how she loves her family. She's with them now, so say something that makes her smile at the dinner table.`,
     sample: true,
   },
   {
+    // Dec 19th
     day: 15,
-    kicker: "A favorite",
+    kicker: "Day 15",
     title: "My favorite photo of us",
     photo: "media/photos/sample-1.svg",
     reason: `Idea: the photo you'd save if you could only keep one, and what's happening just outside the frame.`,
     sample: true,
   },
   {
+    // Dec 20th
     day: 16,
-    kicker: "Reason 16",
+    kicker: "Day 16",
     title: "Your talent",
     reason: `Idea: something she's really good at that she doesn't give herself credit for.`,
     sample: true,
   },
   {
+    // Dec 21st
     day: 17,
-    kicker: "A video",
+    kicker: "Day 17",
     title: "Hello from here",
     // video: "media/video/hello.mp4",
     reason: `Idea: a 30-second selfie video. Show her what you're doing right now. Uncomment the "video:" line above and point it at your file. Keep videos small (under ~20 MB).`,
     sample: true,
   },
   {
+    // Dec 22nd
     day: 18,
-    kicker: "Reason 18",
+    kicker: "Day 18",
     title: "When I knew",
     reason: `Idea: the moment you realized this was serious. The exact moment, if you can find it.`,
     sample: true,
   },
   {
+    // Dec 23rd
     day: 19,
-    kicker: "Reason 19",
+    kicker: "Day 19",
     title: "Our inside joke",
     reason: `Idea: the one that makes zero sense to anyone else. Explain it for the record.`,
     sample: true,
   },
   {
+    // Dec 24th
     day: 20,
-    kicker: "Reason 20",
+    kicker: "Day 20",
     title: "How you go after things",
     reason: `Idea: something she's working toward, and why you believe she'll get there.`,
     sample: true,
   },
   {
+    // Dec 25th
     day: 21,
-    kicker: "A promise",
+    kicker: "Day 21",
     title: "I promise",
     reason: `Idea: three small, true promises. Not grand ones, the kind you can keep on an ordinary Tuesday.`,
     sample: true,
   },
   {
+    // Dec 26th
     day: 22,
-    kicker: "Looking ahead",
+    kicker: "Day 22",
     title: "What I'm excited for",
     reason: `Idea: concrete things you want to do together next. Places, meals, a lazy Sunday.`,
     sample: true,
   },
   {
+    // Dec 27th
     day: 23,
-    kicker: "Reason 23",
+    kicker: "Day 23",
     title: "Light blue",
     reason: `Idea: her favorite color. Tie it to a memory. The sky on a particular day, something she wore, why it will always make you think of her.`,
     sample: true,
   },
   {
+    // Dec 28th
     day: 24,
-    kicker: "Reason 24",
+    kicker: "Day 24",
     title: "Next time I see you",
     reason: `Idea: what the first ten minutes of being together again will look like.`,
     sample: true,
   },
   {
+    // Dec 29th
     day: 25,
-    kicker: "Reason 25",
+    kicker: "Day 25",
     title: "What I'm proud of you for",
     reason: `Idea: something from this past year, big or small.`,
     teaser: "Tomorrow: the last numbered one.",
     sample: true,
   },
   {
+    // Dec 30th
     day: 26,
-    kicker: "Reason 26",
+    kicker: "Day 26",
     title: "You, at 26",
     reason: `Idea: tonight is the last night of being 25. Say what you love about who she is right now, and one wish for the year ahead.`,
     teaser: "Then comes the big one.",

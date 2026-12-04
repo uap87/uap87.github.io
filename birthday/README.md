@@ -41,6 +41,49 @@ Photos inside notes appear as taped-on polaroids.
 deskPhotos: ["media/photos/desk1.jpg", "media/photos/desk2.jpg", "media/photos/desk3.jpg"],
 ```
 
+## Songs (Apple Music + Spotify)
+
+Give any note a `song` and it shows a little record card with a button for each app:
+
+```js
+song: {
+  title: "Song Title",
+  artist: "Artist",
+  apple: "https://music.apple.com/...",     // Share > Copy Link in Apple Music
+  spotify: "https://open.spotify.com/...",  // Share > Copy Song Link in Spotify
+},
+reason: `Why this one reminds me of us...`,
+```
+
+Either link can be left out. For two songs in one note, use a list: `song: [{...}, {...}]`.
+
+## Sticker captions and the bracelet (add to CONFIG in content.js)
+
+```js
+// Tap a sticker on the desk to see a little caption. Only stickers listed here are tappable.
+stickerNotes: {
+  bagel: "your order, every single time",
+  icedCoffee: "...",
+  wand: "...",
+  vinyl: "...",
+  pillow: "...",
+  tickets: "...",
+  sourStraps: "...",
+  pbCups: "...",
+},
+
+// Letters on the friendship-bracelet sticker (up to 9)
+braceletText: "26",
+```
+
+Sticker names you can caption: bagel, icedCoffee, wand, bookStack, openBook, vinyl, tree, sourStraps,
+pbCups, pillow, tickets, bracelet, butterfly, mapleLeaf, paperPlane, snowflake, music.
+
+## The birthday cake
+
+The Dec 31 note has a cake with lit candles at the bottom. She taps it to blow them out, which
+sets off the confetti. Nothing to set up.
+
 ## The look
 
 - **Folded notes** are landscape, matching the real letter: two triangles folded in from the sides,
@@ -49,7 +92,8 @@ deskPhotos: ["media/photos/desk1.jpg", "media/photos/desk2.jpg", "media/photos/d
   of `css/style.css` if you want to match it more closely.
 - **Stickers** are drawn in code in `js/decor.js`: cheddar jalapeño bagel, iced coffee (generic cup,
   no branding), wand, books, open book, vinyl record, Christmas tree, maple leaf, snowflake, paper
-  plane, music notes, plus stars, tape, cake and so on. To change how often they appear, edit the
+  plane, music notes, sour straps, peanut butter cups, a pillow and blanket, concert tickets, a
+  friendship bracelet and a butterfly, plus stars, tape, cake and so on. To change how often they appear, edit the
   `PERSONAL` and `GENERIC` lists near the top of `js/app.js`. To add a new one, add an entry to
   `KINDS` in `decor.js` and its name to `PERSONAL`.
 - **The winding path** between the notes is drawn automatically and turns darker blue as she opens
