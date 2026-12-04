@@ -310,18 +310,13 @@ const TILES = [
 ];
 
 
-/* The birthday tile. It opens on CONFIG.birthday. If the handwritten letter
-   sends her to this page, this is where she lands. */
+/* The birthday tile. It opens on CONFIG.birthday.*/
 const FINALE = {
   kicker: "The last tile",
   title: "Happy birthday",
   teaser: "The last one. Come find it on your birthday.",
   photo: { src: "media/photos/sample-1.svg", caption: "Your favorite photo of the two of you." },
-  reason: `Happy 26th birthday.
-
-If you're here, you probably found the letter. (Thank you, [sister's name], for the delivery.) I wanted to be there this morning. Since I can't, I wanted you to have something that's only yours.
-
-Write the real thing here. A few paragraphs: what this year has meant, what you hope for hers, and one thing you're looking forward to doing when you see her.`,
-  signoff: "Happy birthday, my love.",
+  reason: ``,
+  signoff: "",
   sample: true,
 };
