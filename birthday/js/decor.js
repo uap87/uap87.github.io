@@ -601,6 +601,55 @@
     },
   });
 
+  Object.assign(KINDS, {
+    // soft-serve sundae in a clear cup with fudge + a long spoon (generic, no branding)
+    sundae: {
+      w: 66,
+      svg: (u) => wrap('0 0 80 118',
+        '<defs><linearGradient id="su' + u + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#efe6d6"/></linearGradient>' +
+        '<clipPath id="suc' + u + '"><path d="M12 52H68L60 110Q40 116 20 110Z"/></clipPath></defs>' +
+        '<path d="M50 70L70 4" stroke="#fff" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M50 70L70 4" stroke="#e9eef3" stroke-width="5" stroke-linecap="round"/>' +
+        '<ellipse cx="69.5" cy="7" rx="5" ry="3" transform="rotate(-73 69.5 7)" fill="#dfe6ee"/>' +
+        '<path d="M12 52H68L60 110Q40 116 20 110Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>' +
+        '<g clip-path="url(#suc' + u + ')"><rect x="8" y="50" width="70" height="70" fill="url(#su' + u + ')"/>' +
+        '<path d="M8 66Q22 74 36 64T66 68V58H8Z" fill="#5a3320"/>' +
+        '<path d="M22 70Q24 88 20 100M44 66Q48 86 44 98" fill="none" stroke="#5a3320" stroke-width="5" stroke-linecap="round" opacity=".85"/>' +
+        '<path d="M16 58L20 108" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></g>' +
+        '<path d="M12 52H68L60 110Q40 116 20 110Z" fill="none" stroke="#cfdde8" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M16 54Q14 38 28 36Q30 24 42 24Q56 24 56 36Q68 38 64 54Z" fill="#fffaf0" stroke="#eadfcb" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M28 36Q36 34 42 40M42 24Q38 16 44 10" fill="none" stroke="#eadfcb" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<path d="M18 50Q28 44 34 52Q42 44 50 52Q58 46 64 52" fill="none" stroke="#5a3320" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="26" cy="30" r="1.4" fill="#fff"/>'),
+    },
+
+    // thick blended treat in a cup, held upside down (the classic), with a spoon (generic, no branding)
+    blizzard: {
+      w: 62,
+      svg: (u) => {
+        let bits = '';
+        const cols = ['#5a3320', '#e5484d', '#f6c94a', '#6fb6e8', '#5a3320', '#7a4a2c'];
+        for (let k = 0; k < 16; k++) {
+          const x = 18 + ((k * 23) % 44), y = 20 + ((k * 17) % 26);
+          bits += '<rect x="' + x + '" y="' + y + '" width="5" height="3.6" rx="1" fill="' + cols[k % cols.length] + '" transform="rotate(' + ((k * 41) % 180) + ' ' + x + ' ' + y + ')"/>';
+        }
+        return wrap('0 0 80 122',
+          '<defs><linearGradient id="bz' + u + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f8fc"/><stop offset="1" stop-color="#d9e6f0"/></linearGradient></defs>' +
+          '<path d="M40 12V-6" stroke="#fff" stroke-width="8" stroke-linecap="round"/>' +
+          '<path d="M40 12V-6" stroke="#e5484d" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<path d="M10 16Q8 8 18 10Q26 4 34 10Q42 4 50 10Q58 4 64 10Q74 8 70 18L68 48H12Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>' +
+          '<path d="M10 16Q8 8 18 10Q26 4 34 10Q42 4 50 10Q58 4 64 10Q74 8 70 18L68 48H12Z" fill="#fbf3e2" stroke="#eadfcb" stroke-width="1.6" stroke-linejoin="round"/>' +
+          bits +
+          '<path d="M10 48H70L64 116H16Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>' +
+          '<path d="M10 48H70L64 116H16Z" fill="url(#bz' + u + ')" stroke="#c7d6e3" stroke-width="1.6" stroke-linejoin="round"/>' +
+          '<rect x="9" y="46" width="62" height="7" rx="2" fill="#6fb6e8"/>' +
+          '<path d="M14 70H66M15 90H65" stroke="#e5484d" stroke-width="4" opacity=".85"/>' +
+          '<path d="' + star(40, 80, 7, 3) + '" fill="#f6c94a"/>' +
+          '<path d="M18 58L22 110" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>');
+      },
+    },
+  });
+
   // height / width, used to space stickers out
   const AR = {
     starBlue: 1, starGold: 1, foilStar: 1, hat: 1.34, disco: 1.1, tapeBlue: 0.3, tapeYellow: 0.3, tapePink: 0.3,
@@ -608,6 +657,7 @@
     bagel: 1, icedCoffee: 1.83, wand: 0.26, bookStack: 0.9, openBook: 0.77, vinyl: 0.75, tree: 1.36,
     mapleLeaf: 1, snowflake: 1, paperPlane: 0.71, music: 1.14,
     sourStraps: 0.77, pbCups: 0.75, pillow: 0.8, tickets: 0.71, bracelet: 1, butterfly: 0.82,
+    sundae: 1.48, blizzard: 1.53,
   };
   Object.keys(KINDS).forEach((k) => { KINDS[k].ar = AR[k] || 1; });
 

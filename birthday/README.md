@@ -77,7 +77,7 @@ braceletText: "26",
 ```
 
 Sticker names you can caption: bagel, icedCoffee, wand, bookStack, openBook, vinyl, tree, sourStraps,
-pbCups, pillow, tickets, bracelet, butterfly, mapleLeaf, paperPlane, snowflake, music.
+pbCups, sundae, blizzard, pillow, tickets, bracelet, butterfly, mapleLeaf, paperPlane, snowflake, music.
 
 ## The birthday cake
 

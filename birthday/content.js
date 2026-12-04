@@ -47,21 +47,32 @@ const CONFIG = {
   // Optional secret so you can preview future dates on the LIVE site:
   //   https://you.github.io/birthdaypage/?date=2026-12-20&key=THIS_VALUE
   // Leave "" to disable (preview then only works on localhost / file://).
-  previewKey: "",
+  previewKey: "udidit87",
 
   intro: "One small note a day, all the way to your birthday. Each one represents something I love about you.",
 
   // Tap a sticker on the desk to see a little caption. Only stickers listed here are tappable.
-// stickerNotes: {
-//   bagel: "your order, every single time",
-//   icedCoffee: "...",
-//   wand: "...",
-//   vinyl: "...",
-//   pillow: "...",
-//   tickets: "...",
-//   sourStraps: "...",
-//   pbCups: "...",
-// },
+stickerNotes: {
+  bagel: "bagels near me :)",
+  icedCoffee: "an iced capp a day, keeps the doctor away",
+  wand: "for our annual HP marathons",
+  vinyl: "buying my first record with you <3",
+  pillow: "your happy place",
+  tickets: "two tickets for the two eras tour concerts",
+  sourStraps: "your fav candy that I still need to try",
+  pbCups: "reesees",
+  bookStack: "wonder if i'll ever catch up to you",
+  openBook: "my exam that you helped me through",
+  tree: "to many more christmases together hehe",
+  bracelet: "to becoming my best friend",
+  butterfly: "to remember the olivia rodrigo concert",
+  mapleLeaf: "my favorite reason to visit canada :)",
+  paperPlane: "all the flights in our future",
+  snowflake: "the snow at the spa and the market!",
+  music: "to all the songs I will sing for you",
+  blizzard: "never too cold for a sweet treat",
+  sundae: "i scream, you scream, we all scream for ice cream"
+},
 
 // Letters on the friendship-bracelet sticker (up to 9)
 braceletText: "26",
@@ -78,6 +89,7 @@ const TILES = [
     title: "The first time we met",
     photo: { src: "media/photos/firstDate.jpg", caption: "the photo YOU took in times square" },
     reason: `What better way to start off the countdown than with the first time that we met up. I remember how nervous I was the night before trying on clothes and then even driving to jersey to pick you up. I was overthinking how I was going to get out of the car and greet you but then you just ended up yelling "GET BACK IN THE CAR!!" at me LOL. The time flew those 2 days and I remember how much fun it was walking around NYC and just talking to you. You made me feel so comfortable and I felt like I could be myself around you. I remember how much fun it was to just be with you for the first time and I knew then that I couldn't wait to make more memories with you.`,
+    teaser: "Tomorrow: what I first noticed",
   },
   {
     // Dec 6th
@@ -100,6 +112,7 @@ const TILES = [
       spotify: "https://open.spotify.com/track/7d06uajfr1DZUeKVCaE9BS?si=ab0dada395374fc4",  // Share > Copy Song Link in Spotify
       },
     reason: `This song reminds me of you, not just because of how hype and upbeat the song is. But it does embody the way I feel about you. Not just because of how we started getting to know each other in late july but also how we first talked 2 years ago and then went our separate ways. I was looking for someone that made me feel the way you did and was looking for love in the distance and the sidewalks of the cities I visited. Little did I know, that the person I was looking for was you all along. All I had to do was reach and I'm so glad that I (eventually) did haha. I don't know how we became so close so quickly but I feel so good about us two and I'm so excited to see you tomorrow. You make me so happy and I am so grateful to have you in my life. See you soon!!`,
+    teaser: "Tomorrow: something you love.",
   },
   {
     // Dec 8th
@@ -108,6 +121,7 @@ const TILES = [
     title: "Your obsession with coffee",
     photo: { src: "media/photos/coffee.jpg", caption: "There's nothing that coffee can't fix!" },
     reason: `Today's the day! You might not believe me but something that I love about you is your love of coffee. No matter the day, the weather, the moment, you always are down for some sort of coffee. It's insane how consistently you love it and can have it LOL. Now the real kicker is that being with you has introduced me to Iced Capps. So the reason for putting it on this day is that I can officially have one now that I'm back in Toronto with youu. Thank you for introducing me to it and I can't wait to have one with you again hahah and here's to many more in the future too :).`,
+    teaser: "Tomorrow: something that means a lot to me.",
   },
   {
     // Dec 9th
@@ -115,6 +129,7 @@ const TILES = [
     kicker: "Day 5",
     title: "Your support",
     reason: `I love how you support me in everything I do. Whether it's motivating me to study, sending me a good-luck text right before an exam, or calming my nerves in the days leading up to it, you always know what to say. Even in moments I don't think I need support, you're there for me like whenever I remember my baa, you're always open to hearing stories about her and my happy moments with her even though you never even met her. You make me feel heard and supported in ways I can't even explain. When I'm down, just calling you and hearing your voice helps to cheer me up and when I'm happy, you're one fo the first people I want to go celebrate with. Thank you for being there for me and supporting me in everything I do and experience in life. I know how much it means to me and I want to be that for you too because I will always be in your corner, whether you're feeling down, happy, angry, frustrated, or anything else.`,
+    teaser: "Tomorrow: something I always enjoy",
   },
 
   /* ---- Days 6-26: prompts. Overwrite each `reason`; keep, change or drop the idea. ---- */

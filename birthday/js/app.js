@@ -182,7 +182,7 @@
     '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   /* Personalised sticker mix: the ones about her appear most. */
-  const PERSONAL = ['bagel', 'icedCoffee', 'wand', 'bookStack', 'vinyl', 'tree', 'sourStraps', 'pbCups',
+  const PERSONAL = ['bagel', 'icedCoffee', 'wand', 'bookStack', 'vinyl', 'tree', 'sourStraps', 'pbCups', 'sundae', 'blizzard',
     'pillow', 'tickets', 'bracelet', 'butterfly', 'openBook', 'mapleLeaf', 'paperPlane', 'snowflake', 'music'];
   const GENERIC = ['starBlue', 'starGold', 'tapeBlue', 'tapePink', 'polaroid', 'flower', 'heart', 'cloud'];
 
@@ -459,7 +459,7 @@
         bag.forEach((kind) => { if (deck[deck.length - 1] !== kind) deck.push(kind); });
       }
 
-      const N = clamp(22, Math.round((deskW * deskH) / 62000), 62);
+      const N = clamp(26, Math.round((deskW * deskH) / 52000), 76);
       const gap = (deskH - 90) / N;
       const centerX = deskW / 2;
       for (let k = 0; k < N; k++) {
