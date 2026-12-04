@@ -87,9 +87,8 @@ const TILES = [
     day: 1,
     kicker: "Day 1",
     title: "The first time we met",
-    photo: { src: "media/photos/firstDate.jpg", caption: "the photo YOU took in times square" },
-    reason: `What better way to start off the countdown than with the first time that we met up. I remember how nervous I was the night before trying on clothes and then even driving to jersey to pick you up. I was overthinking how I was going to get out of the car and greet you but then you just ended up yelling "GET BACK IN THE CAR!!" at me LOL. The time flew those 2 days and I remember how much fun it was walking around NYC and just talking to you. You made me feel so comfortable and I felt like I could be myself around you. I remember how much fun it was to just be with you for the first time and I knew then that I couldn't wait to make more memories with you.`,
-    teaser: "Tomorrow: what I first noticed",
+    photo: { src: "media/photos/firstDate.jpg", caption: "the photo YOU took in Times Square" },
+    reason: `What better way to start off the countdown than with the first time that we met up. I remember how nervous I was the night before trying on clothes and then even driving to Jersey to pick you up. I was overthinking how I was going to get out of the car and greet you but then you just ended up yelling "GET BACK IN THE CAR!!" at me LOL. The time flew those 2 days and I remember how much fun it was walking around NYC and just talking to you. You made me feel so comfortable and I felt like I could be myself around you. I remember how much fun it was to just be with you for the first time and I knew then that I couldn't wait to make more memories with you.`,
   },
   {
     // Dec 6th
@@ -98,7 +97,7 @@ const TILES = [
     title: "Your smile",
     photo: { src: "media/photos/smile.jpg", caption: "What I first noticed about you" },
     reason: `One of the first things I noticed about you was your smile. There's something radiant about it and it's one of my favorite things to witness. That little smirk that comes on your face when you're happy or think you said something clever is something that I love to see. Your name literally means "one with a beautiful smile" and I couldn't have picked a better name for you. I could be feeling down or having a bad day, but if I call you and you're smiling or giggling or just happy, all of that just washes away. Your smile lights up my day and I can't wait to see it every day.`,
-    teaser: "Tomorrow: something you can listen to.",
+    teaser: "Tomorrow: what I first noticed.",
   },
   {
     // Dec 7th
@@ -111,8 +110,8 @@ const TILES = [
       apple: "https://music.apple.com/us/song/i-feel-good-about-this/1882787862",     // Share > Copy Link in Apple Music
       spotify: "https://open.spotify.com/track/7d06uajfr1DZUeKVCaE9BS?si=ab0dada395374fc4",  // Share > Copy Song Link in Spotify
       },
-    reason: `This song reminds me of you, not just because of how hype and upbeat the song is. But it does embody the way I feel about you. Not just because of how we started getting to know each other in late july but also how we first talked 2 years ago and then went our separate ways. I was looking for someone that made me feel the way you did and was looking for love in the distance and the sidewalks of the cities I visited. Little did I know, that the person I was looking for was you all along. All I had to do was reach and I'm so glad that I (eventually) did haha. I don't know how we became so close so quickly but I feel so good about us two and I'm so excited to see you tomorrow. You make me so happy and I am so grateful to have you in my life. See you soon!!`,
-    teaser: "Tomorrow: something you love.",
+    reason: `This song reminds me of you, not just because of how hype and upbeat the song is. But it does embody the way I feel about you. Not just because of how we started getting to know each other in late July but also how we first talked 2 years ago and then went our separate ways. I was looking for someone that made me feel the way you did and was looking for love in the distance and the sidewalks of the cities I visited. Little did I know, that the person I was looking for was you all along. All I had to do was reach and I'm so glad that I (eventually) did haha. I don't know how we became so close so quickly but I feel so good about us two and I'm so excited to see you tomorrow. You make me so happy and I am so grateful to have you in my life. See you soon!!`,
+    teaser: "Tomorrow: something you can listen to.",
   },
   {
     // Dec 8th
@@ -121,15 +120,15 @@ const TILES = [
     title: "Your obsession with coffee",
     photo: { src: "media/photos/coffee.jpg", caption: "There's nothing that coffee can't fix!" },
     reason: `Today's the day! You might not believe me but something that I love about you is your love of coffee. No matter the day, the weather, the moment, you always are down for some sort of coffee. It's insane how consistently you love it and can have it LOL. Now the real kicker is that being with you has introduced me to Iced Capps. So the reason for putting it on this day is that I can officially have one now that I'm back in Toronto with youu. Thank you for introducing me to it and I can't wait to have one with you again hahah and here's to many more in the future too :).`,
-    teaser: "Tomorrow: something that means a lot to me.",
+    teaser: "Tomorrow: something you love.",
   },
   {
     // Dec 9th
     day: 5,
     kicker: "Day 5",
     title: "Your support",
-    reason: `I love how you support me in everything I do. Whether it's motivating me to study, sending me a good-luck text right before an exam, or calming my nerves in the days leading up to it, you always know what to say. Even in moments I don't think I need support, you're there for me like whenever I remember my baa, you're always open to hearing stories about her and my happy moments with her even though you never even met her. You make me feel heard and supported in ways I can't even explain. When I'm down, just calling you and hearing your voice helps to cheer me up and when I'm happy, you're one fo the first people I want to go celebrate with. Thank you for being there for me and supporting me in everything I do and experience in life. I know how much it means to me and I want to be that for you too because I will always be in your corner, whether you're feeling down, happy, angry, frustrated, or anything else.`,
-    teaser: "Tomorrow: something I always enjoy",
+    reason: `I love how you support me in everything I do. Whether it's motivating me to study, sending me a good-luck text right before an exam, or calming my nerves in the days leading up to it, you always know what to say. Even in moments I don't think I need support, you're there for me like whenever I remember my baa, you're always open to hearing stories about her and my happy moments with her even though you never even met her. You make me feel heard and supported in ways I can't even explain. When I'm down, just calling you and hearing your voice helps to cheer me up and when I'm happy, you're one of the first people I want to go celebrate with. Thank you for being there for me and supporting me in everything I do and experience in life. I know how much it means to me and I want to be that for you too because I will always be in your corner, whether you're feeling down, happy, angry, frustrated, or anything else.`,
+    teaser: "Tomorrow: something that means a lot to me.",
   },
 
   /* ---- Days 6-26: prompts. Overwrite each `reason`; keep, change or drop the idea. ---- */
@@ -140,6 +139,7 @@ const TILES = [
     title: "Spending time with you",
     photo: { src: "media/photos/spendingTime.jpg", caption: "Our first time eating dinner together at home hehe" },
     reason: `Today's the day we're planning on going around your city and exploring and it's something I look forward to every time we see each other. I love spending time with you and doing things together, no matter what it is. Whether it's relaxing at a spa, watching a movie, eating dinner, playing games, or just talking for hours, I always enjoy being with you. I love how we can have fun and be silly together, but also have deep conversations. Spending time with you whether it be in person or over the phone is always the highlight of my day.`,
+    teaser: "Tomorrow: something I always enjoy.",
   },
   {
     // Dec 11th
