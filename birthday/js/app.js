@@ -497,11 +497,20 @@
     /* ---- tap-a-sticker captions (CONFIG.stickerNotes = { bagel: "...", ... }) ---- */
     const stickerNotes = CONFIG.stickerNotes || {};
     let bubble = null, bubbleTimer = 0;
+    function hideBubble() {
+      clearTimeout(bubbleTimer);
+      const b = bubble;
+      if (!b) return;
+      bubble = null;
+      b.style.animation = 'none';
+      b.classList.add('gone');
+      setTimeout(() => b.remove(), 260);
+    }
     function showCaption(el, text) {
       el.classList.remove('tapped');
       void el.offsetWidth;
       el.classList.add('tapped');
-      if (bubble) bubble.remove();
+      if (bubble) { bubble.remove(); bubble = null; }
       bubble = h('div', 'bubble', text);
       const x = parseFloat(el.style.left), y = parseFloat(el.style.top);
       const half = el.offsetHeight / 2;
@@ -514,10 +523,10 @@
       }
       desk.append(bubble);
       clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => { if (bubble) { bubble.classList.add('gone'); } }, 3200);
+      bubbleTimer = setTimeout(hideBubble, 3500);
     }
     document.addEventListener('pointerdown', (e) => {
-      if (bubble && !e.target.closest('.tappable')) bubble.classList.add('gone');
+      if (bubble && !e.target.closest('.tappable')) hideBubble();
     });
 
     if ('IntersectionObserver' in window) {
