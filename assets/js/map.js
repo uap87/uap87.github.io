@@ -13,7 +13,8 @@
   const list = document.getElementById("place-list");
   const loading = document.getElementById("map-loading");
   const visitedIds = new Map(S.countries.map((c) => [c.id, c]));
-  const stateNames = Object.keys(S.states);
+  const stateNames = [...S.states].sort();
+  const visitedStates = new Set(S.states);
 
   let started = false, view = "world", data = {};
 
@@ -43,10 +44,10 @@
 
   function renderList() {
     if (view === "world") {
-      const sorted = [...S.countries].sort((a, b) => a.year - b.year || a.name.localeCompare(b.name));
-      list.innerHTML = sorted.map((c) => `<li data-key="${c.id}">${c.name}<small>${c.year}</small></li>`).join("");
+      const sorted = [...S.countries].sort((a, b) => a.name.localeCompare(b.name));
+      list.innerHTML = sorted.map((c, i) => `<li style="--i:${i}" data-key="${c.id}">${c.name}</li>`).join("");
     } else {
-      list.innerHTML = stateNames.map((n) => `<li data-key="${n}">${n}</li>`).join("");
+      list.innerHTML = stateNames.map((n, i) => `<li style="--i:${i}" data-key="${n}">${n}</li>`).join("");
     }
   }
 
@@ -69,7 +70,7 @@
         .attr("data-key", (f) => String(f.id))
         .on("pointermove", function (evt, f) {
           const c = visitedIds.get(String(f.id));
-          if (c) showTip(evt, c.name, `first visit: ${c.year}${c.note ? "<br>" + c.note : ""}`);
+          if (c) showTip(evt, c.name, "✓ visited");
           else showTip(evt, f.properties.name, `<span style="color:var(--muted)">not yet… 👀</span>`);
         })
         .on("pointerleave", hideTip);
@@ -101,11 +102,11 @@
       const path = d3.geoPath(proj);
       root.append("g").selectAll("path").data(feats).join("path")
         .attr("d", path)
-        .attr("class", (f) => "land" + (S.states[f.properties.name] ? " visited" : ""))
+        .attr("class", (f) => "land" + (visitedStates.has(f.properties.name) ? " visited" : ""))
         .attr("data-key", (f) => f.properties.name)
         .on("pointermove", function (evt, f) {
-          const note = S.states[f.properties.name];
-          showTip(evt, f.properties.name, note ? note : `<span style="color:var(--muted)">not yet… 👀</span>`);
+          const been = visitedStates.has(f.properties.name);
+          showTip(evt, f.properties.name, been ? "✓ visited" : `<span style="color:var(--muted)">not yet… 👀</span>`);
         })
         .on("pointerleave", hideTip);
     }
@@ -150,6 +151,10 @@
         loading.textContent = "map couldn't load (offline?). The list below still works.";
         started = false;
       }
+    },
+    enter() {
+      if (!started) return this.init();
+      if (data[view]) draw(); // replay arcs / pins
     },
     show(v) { document.getElementById("travel").scrollIntoView(); this.init().then(() => setView(v)); }
   };

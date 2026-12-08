@@ -20,6 +20,9 @@
   let themeName = "default";
   let gravity = 0;
   let hue = 0;
+  let base = 0, lastRefill = 0;               // resting particle count for this screen size
+  const LIFE = 12000;         // clicked-in particles live this long (ms)
+  const FADE = 1600;          // ...then fade out over this long
   const mouse = { x: -9999, y: -9999 };
 
   function resize() {
@@ -27,19 +30,21 @@
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const target = Math.round(Math.min(90, Math.max(28, (W * H) / 18000)));
-    while (dots.length < target) dots.push(makeDot());
-    dots.length = target;
+    base = Math.round(Math.min(90, Math.max(28, (W * H) / 18000)));
+    dots = dots.filter((d) => d.extra || d.die);
+    let kept = 0;
+    while (kept < base) { dots.push(makeDot()); kept++; }
   }
 
-  function makeDot(x, y) {
+  function makeDot(x, y, extra = false, fadeIn = false) {
     const a = Math.random() * Math.PI * 2;
     const s = 0.25 + Math.random() * 0.55;
     return {
       x: x ?? Math.random() * W, y: y ?? Math.random() * H,
       vx: Math.cos(a) * s, vy: Math.sin(a) * s,
       r: 1 + Math.random() * 2.2,
-      c: Math.random()
+      c: Math.random(),
+      extra, born: extra || fadeIn ? performance.now() : -1e9, die: 0, a: 1
     };
   }
 
@@ -58,6 +63,20 @@
     hue = (hue + 0.6) % 360;
     const sp = theme.speed;
     const LINK = Math.min(150, W / 7);
+
+    // life cycle: fade in, clicked-in dots expire, popped dots burst and vanish
+    const now = performance.now();
+    for (const d of dots) {
+      const age = now - d.born;
+      d.a = Math.min(1, age / 500);
+      if (d.extra && age > LIFE) { d.a = Math.max(0, 1 - (age - LIFE) / FADE); if (d.a === 0) d.gone = true; }
+      if (d.die) { const t = (now - d.die) / 320; d.a = Math.max(0, 1 - t); d.r *= 1.06; if (t >= 1) d.gone = true; }
+    }
+    if (dots.some((d) => d.gone)) dots = dots.filter((d) => !d.gone);
+    // slowly refill popped resting dots
+    if (now - lastRefill > 900 && dots.filter((d) => !d.extra && !d.die).length < base) {
+      lastRefill = now; dots.push(makeDot(undefined, undefined, false, true));
+    }
 
     for (const d of dots) {
       if (gravity) {
@@ -82,7 +101,7 @@
         const dx = a.x - b.x, dy = a.y - b.y;
         const dist = Math.hypot(dx, dy);
         if (dist < LINK) {
-          ctx.strokeStyle = lineColor((1 - dist / LINK) * 0.35, a);
+          ctx.strokeStyle = lineColor((1 - dist / LINK) * 0.35 * Math.min(a.a, b.a), a);
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
@@ -91,14 +110,14 @@
       const md = Math.hypot(mdx, mdy);
       const GRAB = theme.web ? 260 : 190;
       if (md < GRAB) {
-        ctx.strokeStyle = lineColor((1 - md / GRAB) * 0.8, a);
+        ctx.strokeStyle = lineColor((1 - md / GRAB) * 0.8 * a.a, a);
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
     }
 
     for (const d of dots) {
       ctx.fillStyle = colorFor(d);
-      ctx.globalAlpha = 0.75;
+      ctx.globalAlpha = 0.75 * d.a;
       ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -132,10 +151,20 @@
   window.addEventListener("resize", () => { resize(); if (reduced) drawStatic(); });
   window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
   window.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  const isUI = (t) => t.closest("a, button, input, .terminal, .panel, svg, .topbar, .hero h1, .socials");
+  // click empty space: add a few particles (they fade out on their own after a while)
   document.addEventListener("click", (e) => {
-    if (e.target.closest("a, button, input, .terminal, .panel, svg")) return;
-    for (let i = 0; i < 4; i++) dots.push(makeDot(e.clientX + (Math.random() - 0.5) * 20, e.clientY + (Math.random() - 0.5) * 20));
-    if (dots.length > 160) dots.splice(0, dots.length - 160);
+    if (isUI(e.target)) return;
+    for (let i = 0; i < 4; i++) dots.push(makeDot(e.clientX + (Math.random() - 0.5) * 20, e.clientY + (Math.random() - 0.5) * 20, true));
+    const extras = dots.filter((d) => d.extra && !d.die);
+    if (extras.length > 60) extras.slice(0, extras.length - 60).forEach((d) => (d.die = performance.now()));
+  });
+  // right-click empty space: pop the particles near the cursor
+  document.addEventListener("contextmenu", (e) => {
+    if (isUI(e.target) || reduced) return;
+    e.preventDefault();
+    const now = performance.now();
+    for (const d of dots) if (!d.die && Math.hypot(d.x - e.clientX, d.y - e.clientY) < 110) d.die = now;
   });
 
   resize();
@@ -163,6 +192,11 @@
           size: 22 + Math.random() * 22
         });
       }
+    },
+    get count() { return dots.filter((d) => !d.die).length; },
+    reset() {
+      const now = performance.now();
+      dots.forEach((d) => { if (d.extra) d.die = now; });
     },
     skydive(ms = 4500) {
       if (reduced) return;

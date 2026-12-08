@@ -35,6 +35,7 @@
       ["travel [world|usa]", "where I've been"],
       ["contact", "ways to reach me"],
       ["ls / cat <file>", "poke around"],
+      ["particles [reset]", "count / clear the dots"],
       ["theme <name>", window.Field.themes.join(" | ")],
       ["secrets", "easter-egg progress"],
       ["clear / exit", "tidy up"]
@@ -62,9 +63,9 @@
     travel: (arg) => {
       const v = arg === "usa" || arg === "us" || arg === "states" ? "usa" : "world";
       if (window.TravelMap) window.TravelMap.show(v);
-      if (v === "usa") return `${Object.keys(S.states).length}/50 states:\n` + Object.entries(S.states).map(([k, n]) => `  ${k.padEnd(16)}<span class="dim">${esc(n)}</span>`).join("\n");
+      if (v === "usa") return `${S.states.length}/50 states:\n` + [...S.states].sort().map((n) => `  ${n}`).join("\n");
       return `${S.countries.length} countries (${((S.countries.length / 195) * 100).toFixed(1)}% of the world):\n` +
-        [...S.countries].sort((a, b) => a.year - b.year).map((c) => `  ${String(c.year)}  ${c.name}`).join("\n") +
+        [...S.countries].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `  ${c.name}`).join("\n") +
         `\n\n<span class="dim">try "travel usa" too.</span>`;
     },
 
@@ -92,6 +93,11 @@
     },
 
     secrets: () => window.Secrets.report(),
+
+    particles: (arg) => {
+      if (arg === "reset" || arg === "clear") { window.Field.reset(); return "extra particles cleared."; }
+      return `${window.Field.count} particles on screen.\nclick empty space to add, right-click to pop, or run <span class="acc">particles reset</span>.`;
+    },
 
     pizza: () => { window.Field.rain(["🍕"], 45); window.Secrets.unlock("pizza"); return "🍕🍕🍕"; },
     skydive: () => { window.Field.skydive(); window.Secrets.unlock("skydive"); return "3… 2… 1… 🪂"; },
