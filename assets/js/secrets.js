@@ -57,7 +57,14 @@
       found.has(k) ? `  <span class="acc">[x]</span> ${v.name}` : `  <span class="dim">[ ] ??? · hint: ${v.hint}</span>`
     );
     return `secrets found: ${found.size}/${n}\n` + lines.join("\n") +
-      `\n\n<span class="dim">P(stumbling onto the rest by accident) ≈ ${prob().toFixed(2)}</span>`;
+      `\n\n<span class="dim">P(stumbling onto the rest by accident) ≈ ${prob().toFixed(2)}</span>` +
+      `\n<span class="dim">progress is saved in this browser only. "secrets reset" starts over.</span>`;
+  }
+
+  function reset() {
+    found = new Set();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    renderPill();
   }
 
   pill.addEventListener("click", () => window.Terminal && window.Terminal.open("secrets"));
@@ -114,5 +121,5 @@
   };
 
   renderPill();
-  window.Secrets = { unlock, report, toast, words: Object.keys(WORDS), get count() { return found.size; } };
+  window.Secrets = { unlock, report, reset, toast, words: Object.keys(WORDS), get count() { return found.size; } };
 })();

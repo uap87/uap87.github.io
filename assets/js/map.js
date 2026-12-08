@@ -51,6 +51,19 @@
     }
   }
 
+  // animate flight paths + pins (also replayed each time the section scrolls back in)
+  function playArcs() {
+    const d3 = window.d3, root = d3.select(svg);
+    root.selectAll(".arc").interrupt().each(function (_, i) {
+      const len = this.getTotalLength();
+      d3.select(this).attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len)
+        .transition().delay(300 + i * 140).duration(1100).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0);
+    });
+    root.selectAll(".pin").interrupt().attr("r", 0).each(function (_, i) {
+      d3.select(this).transition().delay(1300 + i * 140).attr("r", 2.6);
+    });
+  }
+
   function draw() {
     const d3 = window.d3;
     const W = 960, H = view === "world" ? 500 : 560;
@@ -83,19 +96,15 @@
         const [x0, y0] = proj(home), [x1, y1] = proj([c.lon, c.lat]);
         const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dist = Math.hypot(x1 - x0, y1 - y0);
         const cx = mx, cy = my - dist * 0.35;
-        const p = arcs.append("path").attr("class", "arc").attr("d", `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`);
-        const len = p.node().getTotalLength();
-        p.attr("stroke-dasharray", `${len} ${len}`).attr("stroke-dashoffset", len)
-          .transition().delay(300 + i * 140).duration(1100).ease(d3.easeCubicOut).attr("stroke-dashoffset", 0);
-        const [x, y] = proj([c.lon, c.lat]);
-        arcs.append("circle").attr("class", "pin").attr("cx", x).attr("cy", y).attr("r", 0)
-          .transition().delay(1300 + i * 140).attr("r", 2.6);
+        arcs.append("path").attr("class", "arc").attr("d", `M${x0},${y0} Q${cx},${cy} ${x1},${y1}`);
+        arcs.append("circle").attr("class", "pin").attr("cx", x1).attr("cy", y1).attr("r", 0);
       });
       const [hx, hy] = proj(home);
       arcs.append("circle").attr("class", "home-ring").attr("cx", hx).attr("cy", hy).attr("r", 3);
       arcs.append("circle").attr("class", "home-pin").attr("cx", hx).attr("cy", hy).attr("r", 3.2)
         .on("pointermove", (evt) => showTip(evt, "Home", S.home.name + " area"))
         .on("pointerleave", hideTip);
+      playArcs();
     } else {
       const feats = topojson.feature(data.usa, data.usa.objects.states).features;
       const proj = d3.geoAlbersUsa().fitExtent([[10, 10], [W - 10, H - 10]], { type: "FeatureCollection", features: feats });
@@ -154,7 +163,7 @@
     },
     enter() {
       if (!started) return this.init();
-      if (data[view]) draw(); // replay arcs / pins
+      if (view === "world" && data.world) playArcs(); // replay only the flight paths; the map stays drawn
     },
     show(v) { document.getElementById("travel").scrollIntoView(); this.init().then(() => setView(v)); }
   };

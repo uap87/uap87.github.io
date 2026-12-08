@@ -83,7 +83,6 @@ main, .topbar, .footer { position: relative; z-index: 1; }
   -webkit-background-clip: text; background-clip: text; color: transparent;
   animation: sheen 7s ease-in-out 2.2s infinite;
 }
-.name-text .glyph { color: var(--accent); -webkit-text-fill-color: var(--accent); }
 @keyframes sheen { 0%, 70% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
 .creds { display: flex; gap: 10px; justify-content: center; margin: 16px 0 0; }
 .badge {

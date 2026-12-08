@@ -37,7 +37,7 @@
       ["ls / cat <file>", "poke around"],
       ["particles [reset]", "count / clear the dots"],
       ["theme <name>", window.Field.themes.join(" | ")],
-      ["secrets", "easter-egg progress"],
+      ["secrets [reset]", "easter-egg progress"],
       ["clear / exit", "tidy up"]
     ].map(([c, d]) => `  <span class="acc">${c.padEnd(20)}</span>${d}`).join("\n") +
       `\n\n<span class="dim">…and a few commands that aren't listed. 😉</span>`,
@@ -92,7 +92,10 @@
       close(); el.scrollIntoView({ behavior: "smooth" }); return "";
     },
 
-    secrets: () => window.Secrets.report(),
+    secrets: (arg) => {
+      if (arg === "reset") { window.Secrets.reset(); return "secrets progress cleared. happy hunting. 🔎"; }
+      return window.Secrets.report();
+    },
 
     particles: (arg) => {
       if (arg === "reset" || arg === "clear") { window.Field.reset(); return "extra particles cleared."; }

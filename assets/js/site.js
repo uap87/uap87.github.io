@@ -9,32 +9,6 @@
   if (S.photo) { $("#photo").src = S.photo; $("#photo-slot").hidden = false; }
   if (S.resumePdf) { $("#resume-pdf").href = S.resumePdf; $("#resume-actions").hidden = false; }
 
-  /* Name "decodes" from math glyphs on load and on hover */
-  (function decode() {
-    const el = $(".name-text");
-    const final = el.textContent;
-    const GLYPHS = "∑∫λΔμσπ∂≈01#%&";
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let running = false;
-    function run(delay = 0) {
-      if (running) return; running = true;
-      let frame = 0;
-      const total = final.length * 3 + 10;
-      setTimeout(function tick() {
-        frame++;
-        el.innerHTML = [...final].map((ch, i) => {
-          if (ch === " ") return " ";
-          if (frame > i * 3 + 8) return esc(ch);
-          return `<span class="glyph">${GLYPHS[Math.floor(Math.random() * GLYPHS.length)]}</span>`;
-        }).join("");
-        if (frame < total) setTimeout(tick, 38);
-        else { el.textContent = final; running = false; }
-      }, delay);
-    }
-    run(250);
-    $("#name").addEventListener("mouseenter", () => run());
-  })();
-
   /* Typed tagline */
   (function typer() {
     const el = $("#typed");
