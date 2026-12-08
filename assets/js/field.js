@@ -1,0 +1,182 @@
+/* Constellation particle field: a lightweight particles.js replacement
+   that the easter eggs can control (themes, speed, gravity, emoji rain). */
+(function () {
+  const canvas = document.getElementById("field");
+  const ctx = canvas.getContext("2d");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const THEMES = {
+    default: { colors: ["#ffffff"], line: "255,255,255", speed: 1 },
+    eagles:  { colors: ["#69be28", "#a5acaf", "#ffffff"], line: "105,190,40", speed: 1 },
+    spidey:  { colors: ["#e23636", "#4a7bd8", "#ffffff"], line: "226,54,54", speed: 1, web: true },
+    flash:   { colors: ["#ffd400", "#ff9f1c", "#e23636"], line: "255,212,0", speed: 4.5 },
+    party:   { colors: null, line: null, speed: 1.6 }
+  };
+
+  let W = 0, H = 0, DPR = 1;
+  let dots = [];
+  let emojis = [];
+  let theme = THEMES.default;
+  let themeName = "default";
+  let gravity = 0;
+  let hue = 0;
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const target = Math.round(Math.min(90, Math.max(28, (W * H) / 18000)));
+    while (dots.length < target) dots.push(makeDot());
+    dots.length = target;
+  }
+
+  function makeDot(x, y) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 0.25 + Math.random() * 0.55;
+    return {
+      x: x ?? Math.random() * W, y: y ?? Math.random() * H,
+      vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+      r: 1 + Math.random() * 2.2,
+      c: Math.random()
+    };
+  }
+
+  function colorFor(d) {
+    if (themeName === "party") return `hsl(${(hue + d.c * 360) % 360} 90% 65%)`;
+    const cs = theme.colors;
+    return cs[Math.floor(d.c * cs.length) % cs.length];
+  }
+  function lineColor(alpha, d) {
+    if (themeName === "party") return `hsla(${(hue + d.c * 360) % 360}, 90%, 65%, ${alpha})`;
+    return `rgba(${theme.line},${alpha})`;
+  }
+
+  function step() {
+    ctx.clearRect(0, 0, W, H);
+    hue = (hue + 0.6) % 360;
+    const sp = theme.speed;
+    const LINK = Math.min(150, W / 7);
+
+    for (const d of dots) {
+      if (gravity) {
+        d.vy += gravity;
+        d.x += d.vx * sp; d.y += d.vy;
+        if (d.y > H + 20) { d.y = -10 - Math.random() * H * 0.5; d.vy = 0; }
+      } else {
+        d.x += d.vx * sp; d.y += d.vy * sp;
+        if (d.x < 0 || d.x > W) d.vx *= -1;
+        if (d.y < 0 || d.y > H) d.vy *= -1;
+        d.x = Math.max(0, Math.min(W, d.x));
+        d.y = Math.max(0, Math.min(H, d.y));
+      }
+    }
+
+    // links between dots
+    ctx.lineWidth = theme.web ? 0.8 : 1;
+    for (let i = 0; i < dots.length; i++) {
+      const a = dots[i];
+      for (let j = i + 1; j < dots.length; j++) {
+        const b = dots[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < LINK) {
+          ctx.strokeStyle = lineColor((1 - dist / LINK) * 0.35, a);
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      // grab: link to cursor
+      const mdx = a.x - mouse.x, mdy = a.y - mouse.y;
+      const md = Math.hypot(mdx, mdy);
+      const GRAB = theme.web ? 260 : 190;
+      if (md < GRAB) {
+        ctx.strokeStyle = lineColor((1 - md / GRAB) * 0.8, a);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+
+    for (const d of dots) {
+      ctx.fillStyle = colorFor(d);
+      ctx.globalAlpha = 0.75;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // emoji rain
+    if (emojis.length) {
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (const e of emojis) {
+        if (e.slow) { e.vy = Math.min(e.vy + 0.03, 1.8); e.vx = Math.sin(e.y / 60) * 0.8; e.rot = e.vx * 0.12; }
+        else e.vy += 0.12;
+        e.x += e.vx; e.y += e.vy; e.rot += e.vr;
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
+        ctx.font = `${e.size}px serif`; ctx.fillText(e.ch, 0, 0); ctx.restore();
+      }
+      emojis = emojis.filter((e) => e.y < H + 60);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  function drawStatic() {
+    // reduced-motion: draw a single still frame
+    ctx.clearRect(0, 0, W, H);
+    for (const d of dots) {
+      ctx.fillStyle = colorFor(d); ctx.globalAlpha = 0.6;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  window.addEventListener("resize", () => { resize(); if (reduced) drawStatic(); });
+  window.addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("a, button, input, .terminal, .panel, svg")) return;
+    for (let i = 0; i < 4; i++) dots.push(makeDot(e.clientX + (Math.random() - 0.5) * 20, e.clientY + (Math.random() - 0.5) * 20));
+    if (dots.length > 160) dots.splice(0, dots.length - 160);
+  });
+
+  resize();
+  if (reduced) drawStatic(); else requestAnimationFrame(step);
+
+  window.Field = {
+    themes: Object.keys(THEMES),
+    get theme() { return themeName; },
+    setTheme(name) {
+      if (!THEMES[name]) return false;
+      themeName = name; theme = THEMES[name];
+      document.body.classList.remove(...Object.keys(THEMES).map((t) => "theme-" + t));
+      if (name !== "default") document.body.classList.add("theme-" + name);
+      if (reduced) drawStatic();
+      return true;
+    },
+    rain(chars, count = 40) {
+      if (reduced) return;
+      for (let i = 0; i < count; i++) {
+        emojis.push({
+          ch: chars[Math.floor(Math.random() * chars.length)],
+          x: Math.random() * W, y: -40 - Math.random() * H * 0.6,
+          vx: (Math.random() - 0.5) * 1.5, vy: Math.random() * 2,
+          rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.08,
+          size: 22 + Math.random() * 22
+        });
+      }
+    },
+    skydive(ms = 4500) {
+      if (reduced) return;
+      gravity = 0.18;
+      for (const d of dots) d.vy = Math.random() * 2;
+      emojis.push({ ch: "🪂", x: W / 2, y: -60, vx: 0, vy: 0, rot: 0, vr: 0, size: 64, slow: true });
+      setTimeout(() => {
+        gravity = 0;
+        for (const d of dots) {
+          const a = Math.random() * Math.PI * 2, s = 0.25 + Math.random() * 0.55;
+          d.vx = Math.cos(a) * s; d.vy = Math.sin(a) * s;
+          if (d.y < 0) d.y = Math.random() * H;
+        }
+      }, ms);
+    }
+  };
+})();
