@@ -19,10 +19,10 @@
   }
 
   const FILES = {
-    "about.txt": () => `Actuary by training, developer by habit.\nI build reinsurance pricing software in C# at Guy Carpenter,\nand backend actuarial tools that AI agents can call through MCP.\nNYU Math + CS. ACAS, MAAA. One exam result away from FCAS.`,
+    "about.txt": () => `Actuary by training, developer by habit.\nI build reinsurance pricing software in C# at Guy Carpenter,\nand backend actuarial tools that AI agents can call through MCP.\nNYU Math + CS. ACAS, MAAA. Working through the last exams toward FCAS.`,
     "pizza.txt": () => `🍕 pizza rankings (peer-reviewed, sample size: large)\n  1. L'Antica Pizzeria da Michele, Naples, Italy   ★★★★★\n  2. ...everything else is fighting for 2nd\n\n<span class="dim">tip: type "pizza" anywhere on the page.</span>`,
     "secrets.txt": () => window.Secrets.report(),
-    ".plan": () => `[x] ACAS\n[x] Exam 7\n[ ] Exam 8 result <span class="warn">(pending… refreshing inbox)</span>\n[ ] FCAS\n[ ] 20 countries\n[ ] skydive #2\n[ ] all 50 states`
+    ".plan": () => `[x] ACAS\n[x] Exam 7\n[ ] Exam 8 result <span class="warn">(pending… refreshing inbox)</span>\n[ ] Exam 9\n[ ] FCAS\n[ ] 20 countries\n[ ] skydive #2\n[ ] all 50 states`
   };
 
   const COMMANDS = {

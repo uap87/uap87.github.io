@@ -90,8 +90,8 @@ window.SITE = {
   },
 
   // status: "passed" | "sitting" | "awaiting" | "upcoming"
-  // When the Exam 8 result is out, change its status to "passed" and
-  // set fcas: true below. The site does the rest.
+  // When a result is out, change that exam's status to "passed".
+  // After Exam 9, also set fcas: true below. The site does the rest.
   exams: [
     { name: "Exam P",      status: "passed",   date: "May 2019" },
     { name: "Exam FM",     status: "passed",   date: "Aug 2019" },
@@ -101,7 +101,8 @@ window.SITE = {
     { name: "Exam 5",      status: "passed",   date: "Oct 2022" },
     { name: "Exam 6",      status: "passed",   date: "May 2024", milestone: "ACAS" },
     { name: "Exam 7",      status: "passed",   date: "Apr 2026" },
-    { name: "Exam 8",      status: "awaiting", date: "Oct 2026", milestone: "FCAS" }
+    { name: "Exam 8",      status: "awaiting", date: "Oct 2026" },
+    { name: "Exam 9",      status: "upcoming", date: "TBD",      milestone: "FCAS" }
   ],
   fcas: false,
 
