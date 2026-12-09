@@ -137,31 +137,39 @@ const TILES = [
     day: 6,
     kicker: "Day 6",
     title: "Spending time with you",
-    photo: { src: "media/photos/spendingTime.jpg", caption: "Our first time eating dinner together at home hehe" },
-    reason: `Today's the day we're planning on going around your city and exploring and it's something I look forward to every time we see each other. I love spending time with you and doing things together, no matter what it is. Whether it's relaxing at a spa, watching a movie, eating dinner, playing games, or just talking for hours, I always enjoy being with you. I love how we can have fun and be silly together, but also have deep conversations. Spending time with you whether it be in person or over the phone is always the highlight of my day.`,
+    photo: { src: "media/photos/spendingTime.jpg", caption: "Our first time eating dinner together at 'home' hehe" },
+    reason: `Today's the day we're planning on going around your city and exploring, and it's something I look forward to every time we see each other. I love spending time with you and doing things together, no matter what it is. Whether we're relaxing at a spa, watching a movie, eating dinner, playing games, or having deep conversations after being completely silly together, I always love being with you.
+
+What I love even more, though, is how much I enjoy doing nothing with you. Anyone can have fun doing activities together, but it takes a real bond and a different level of comfort to enjoy just doing nothing with someone. Even when we're on a seven-hour FaceTime, sitting in silence doing our own things, or just staying on call while running errands or while you're downstairs with your parents, simply being around you makes me feel calmer. Spending time with you, whether in person or over the phone, is always the highlight of my day, and just enjoying your presence like that means everything to me.`,
     teaser: "Tomorrow: something I always enjoy.",
   },
   {
     // Dec 11th
     day: 7,
     kicker: "Day 7",
-    title: "A little coupon",
-    reason: `Idea: a redeemable coupon for next time you're together. "Good for one dinner, cooked by me, menu chosen by you." Make it something you will actually do.`,
-    sample: true,
+    title: "Movie Nights!",
+    photo: { src: "media/photos/movie.jpg", caption: "that specific scene in Obsession LOL" },
+    reason: `Lights, camera, action! Forgive me for the cringy opening, LOL, but one of my favorite things about you is how much you love watching shows and movies. I know being long distance comes with its own issues when we're trying to watch things together over Discord, Zoom, or whatever else we've tested out. Still, movies and TV shows are such a large part of my life, and I promise we'll figure something out one day where we don't get annoyed by the audio hahaha. Whether it's a horror movie, a sitcom, a rom-com, reality TV, or even Dance Moms, just like life, I want to go through all of it with you <3.
+
+I already look forward to the future when we aren't long distance anymore, and we can just get cozy on our couch after work to watch TV together. That simple idea makes me so happy, and there's truly no one else I'd rather do that with. That's why I'm super excited to spend all day today doing just that as we finish up our Harry Potter marathon! Finding you and getting to share even these small, everyday moments has made me immensely happy, and I'm so grateful I get to do it with you today and hopefully infinitely more times in the future.`,
+    teaser: "Tomorrow: grab the popcorn.",
   },
+
+  // HEEEEERRRRREEEEEE
+
   {
     // Dec 12th
     day: 8,
     kicker: "Day 8",
-    title: "Your resilience",
-    reason: `Idea: a hard thing she handled well, and what it showed you about her.`,
+    title: "Your people",
+    reason: `Idea: look around you tonight`,
     sample: true,
   },
   {
     // Dec 13th
     day: 9,
     kicker: "Day 9",
-    title: "Our first adventure",
+    title: "Our virtual date",
     photo: "media/photos/sample-1.svg",
     reason: `Idea: a trip, a road, a long walk. A photo plus what made it ours.`,
     sample: true,
@@ -170,7 +178,7 @@ const TILES = [
     // Dec 14th
     day: 10,
     kicker: "Day 10",
-    title: "Something only I know",
+    title: "Your resilience",
     reason: `Idea: a quirk nobody else sees. The face she makes when she's concentrating, the way she hums while she cooks.`,
     sample: true,
   },
@@ -195,7 +203,7 @@ const TILES = [
     // Dec 17th
     day: 13,
     kicker: "Day 13",
-    title: "What you taught me",
+    title: "Your sister",
     reason: `Idea: one thing she taught you, maybe without meaning to.`,
     sample: true,
   },
@@ -261,7 +269,7 @@ const TILES = [
     // Dec 25th
     day: 21,
     kicker: "Day 21",
-    title: "I promise",
+    title: "Our love of Christmas!",
     reason: `Idea: three small, true promises. Not grand ones, the kind you can keep on an ordinary Tuesday.`,
     sample: true,
   },
@@ -293,7 +301,7 @@ const TILES = [
     // Dec 29th
     day: 25,
     kicker: "Day 25",
-    title: "What I'm proud of you for",
+    title: "My promises to you",
     reason: `Idea: something from this past year, big or small.`,
     teaser: "Tomorrow: the last numbered one.",
     sample: true,
@@ -302,7 +310,7 @@ const TILES = [
     // Dec 30th
     day: 26,
     kicker: "Day 26",
-    title: "You, at 26",
+    title: "Reflecting on the year behind us",
     reason: `Idea: tonight is the last night of being 25. Say what you love about who she is right now, and one wish for the year ahead.`,
     teaser: "Then comes the big one.",
     sample: true,
