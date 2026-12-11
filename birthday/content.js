@@ -157,12 +157,19 @@ I already look forward to the future when we aren't long distance anymore, and w
 
   // HEEEEERRRRREEEEEE
 
-  {
+    {
     // Dec 12th
     day: 8,
     kicker: "Day 8",
-    title: "Your people",
-    reason: `Idea: look around you tonight`,
+    title: "Your friends",
+    photo: { src: "media/photos/yourPeople.jpg", caption: "from the very first debrief!" },
+    reason: `We learn in satsang the concept of "sang evo rang," and honestly, it's true. Each and every one of us picks up quirks and characteristics from the people we spend the most time with. You have so many people in your life that you care for and enjoy time with, but your chosen family is truly your friends (and ofc one day your soulmate).
+
+One of the things I love about you is your friends. The amount of support, care, and concern y'all have for each other is a beautiful thing to see. Since meeting them for the first time after NAAM and playing cards, I knew they were such great people and that you all have such a close bond. I've loved getting to know each and every one of them the couple of times I've hung out with them! Whether it's something as simple as getting coffee downtown, standing in Shruti's doorway, or a game night that goes far into the night, it's always a good time, and I know they care so deeply about you and you about them.
+
+What I love most is that "sang evo rang" goes both ways, and I see you embody so many of their qualities. I see Shruti's consideration in how she makes sure I'm in the loop and is always looking my way to see how I react to things. I see Neer's humor and ability to relate to me, whether it's talking about work or NYC or just laughing along at the same jokes, and her way of being there for you whenever you need it despite usually living so far away. I see Zeel's passion for life and love of telling stories (especially about Ricky LOL). I see Sonali's care and love for you as your first boyfriend haha. I see Esha's lightheartedness and desire to make everyone feel welcome, especially when she went around the table and hugged every single person at North of Brooklyn.
+
+Every single one of your friends has such positive qualities that are reflected in you, and they also show me how good of people you all are. You come from a friend group full of love, and I couldn't be happier to witness you in it and be part of all the fun to come with them in the future.`,
     teaser: "Tomorrow: your chosen family.",
   },
   {
@@ -170,9 +177,9 @@ I already look forward to the future when we aren't long distance anymore, and w
     day: 9,
     kicker: "Day 9",
     title: "Our virtual date",
-    photo: "media/photos/sample-1.svg",
+    photo: { src: "media/photos/virtualDate.jpg", caption: "from our candlelit dinner <3" },
     reason: `Idea: a trip, a road, a long walk. A photo plus what made it ours.`,
-    sample: true,
+    teaser: "Tomorrow: our fanciest FaceTime.",
   },
   {
     // Dec 14th
