@@ -111,15 +111,27 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
 
-  /* Secret: click the name 5x quickly → Flash mode */
+  /* Secret: click the name 5x quickly (or long-press it on a phone) → Flash mode */
+  function toggleFlash() {
+    window.Field.setTheme(window.Field.theme === "flash" ? "default" : "flash");
+    window.Secrets.unlock("flash");
+  }
+  let press = null, pressed = false;
+  $("#name").addEventListener("pointerdown", (e) => {
+    pressed = false;
+    const x = e.clientX, y = e.clientY;
+    press = { x, y, t: setTimeout(() => { pressed = true; press = null; if (navigator.vibrate) navigator.vibrate(30); toggleFlash(); }, 600) };
+  });
+  const cancelPress = () => { if (press) { clearTimeout(press.t); press = null; } };
+  $("#name").addEventListener("pointerup", cancelPress);
+  $("#name").addEventListener("pointercancel", cancelPress);
+  $("#name").addEventListener("pointermove", (e) => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 12) cancelPress(); });
+  $("#name").addEventListener("contextmenu", (e) => e.preventDefault());
   let clicks = [];
   $("#name").addEventListener("click", () => {
+    if (pressed) { pressed = false; return; } // the long-press already fired
     const now = Date.now();
     clicks = clicks.filter((t) => now - t < 2000).concat(now);
-    if (clicks.length >= 5) {
-      clicks = [];
-      window.Field.setTheme(window.Field.theme === "flash" ? "default" : "flash");
-      window.Secrets.unlock("flash");
-    }
+    if (clicks.length >= 5) { clicks = []; toggleFlash(); }
   });
 })();

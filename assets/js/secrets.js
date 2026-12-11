@@ -5,10 +5,12 @@
     hireme:   { name: "sudo hire-me", hint: "ask the terminal nicely, with privileges" },
     konami:   { name: "Konami code", hint: "↑↑↓↓←→←→BA" },
     pizza:    { name: "Pizza rain", hint: "type my favorite food anywhere" },
-    skydive:  { name: "Skydive", hint: "type what I did over Las Vegas" },
+    skydive:  { name: "Skydive", hint: "type what I did over Las Vegas (or shake your phone)" },
     eagles:   { name: "Fly Eagles Fly", hint: "type my team's name" },
     spidey:   { name: "Spider-sense", hint: "type a friendly neighborhood nickname" },
-    flash:    { name: "Speed Force", hint: "click my name. fast. a lot." },
+    flash:    { name: "Speed Force", hint: "click my name. fast. a lot. (or long-press it)" },
+    thwip:    { name: "Thwip!", hint: "with spider-sense on, click the background" },
+    passport: { name: "Passport stamps", hint: "type the travel document, or stamp the country count" },
     console:  { name: "DevTools whisperer", hint: "for the ones who inspect element" }
   };
   const KEY = "uap87.secrets";
@@ -76,7 +78,8 @@
     eagles: () => { toggleTheme("eagles"); unlock("eagles"); toast("🦅 <b>E-A-G-L-E-S</b> EAGLES!"); },
     flyeaglesfly: () => WORDS.eagles(),
     spidey: () => { toggleTheme("spidey"); unlock("spidey"); },
-    spiderman: () => WORDS.spidey()
+    spiderman: () => WORDS.spidey(),
+    passport: () => window.Passport && window.Passport.stamp()
   };
   const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
   let buf = "", seq = [];
@@ -108,6 +111,37 @@
       for (const w of Object.keys(WORDS)) if (buf.endsWith(w)) { buf = ""; WORDS[w](); break; }
     }
   });
+
+  /* Phones: shake to skydive. iOS needs a tap to grant motion access,
+     so the hero hint offers a "shake your phone" button on touch devices. */
+  const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  let motionOn = false, lastShake = 0, prev = null;
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+    if (prev) {
+      const jolt = Math.abs(a.x - prev.x) + Math.abs(a.y - prev.y) + Math.abs(a.z - prev.z);
+      const now = Date.now();
+      if (jolt > 32 && now - lastShake > 5000) { lastShake = now; WORDS.skydive(); }
+    }
+    prev = { x: a.x, y: a.y, z: a.z };
+  }
+  function enableShake() {
+    if (motionOn) return Promise.resolve(true);
+    const DME = window.DeviceMotionEvent;
+    if (!DME) return Promise.resolve(false);
+    const ask = typeof DME.requestPermission === "function" ? DME.requestPermission() : Promise.resolve("granted");
+    return ask.then((r) => {
+      if (r !== "granted") return false;
+      window.addEventListener("devicemotion", onMotion); motionOn = true; return true;
+    }).catch(() => false);
+  }
+  if (isTouch && window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission !== "function") enableShake(); // Android: no prompt needed
+  const shakeBtn = document.getElementById("shake-btn");
+  if (shakeBtn && isTouch) {
+    shakeBtn.hidden = false;
+    shakeBtn.addEventListener("click", () => enableShake().then((ok) =>
+      toast(ok ? "📱 now shake your phone…" : "motion access is off. type <b>skydive</b> in the terminal instead.")));
+  }
 
   /* For the curious who open DevTools */
   const css = "color:#5eead4;font:600 14px monospace";

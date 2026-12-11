@@ -16,6 +16,8 @@
   let W = 0, H = 0, DPR = 1;
   let dots = [];
   let emojis = [];
+  let webs = [];              // spider-man web shots
+  const WEB_LIFE = 1800;
   let theme = THEMES.default;
   let themeName = "default";
   let gravity = 0;
@@ -122,6 +124,43 @@
     }
     ctx.globalAlpha = 1;
 
+    // web shots: strands to nearby dots + a little web at the impact point
+    if (webs.length) {
+      webs = webs.filter((w) => now - w.born < WEB_LIFE);
+      for (const w of webs) {
+        const t = (now - w.born) / WEB_LIFE;
+        const grow = Math.min(1, (now - w.born) / 140);
+        const alpha = t < 0.6 ? 1 : 1 - (t - 0.6) / 0.4;
+        ctx.strokeStyle = `rgba(255,255,255,${0.85 * alpha})`;
+        ctx.lineWidth = 1;
+        for (const d of w.targets) {
+          if (d.gone) continue;
+          ctx.beginPath(); ctx.moveTo(w.x, w.y);
+          ctx.lineTo(w.x + (d.x - w.x) * grow, w.y + (d.y - w.y) * grow); ctx.stroke();
+        }
+        const R = 34 * grow, SPOKES = 8;
+        ctx.beginPath();
+        for (let k = 0; k < SPOKES; k++) {
+          const ang = w.rot + (k / SPOKES) * Math.PI * 2;
+          ctx.moveTo(w.x, w.y); ctx.lineTo(w.x + Math.cos(ang) * R, w.y + Math.sin(ang) * R);
+        }
+        for (const ring of [0.35, 0.65, 1]) {
+          for (let k = 0; k <= SPOKES; k++) {
+            const ang = w.rot + (k / SPOKES) * Math.PI * 2;
+            const sag = k % 2 ? 0.9 : 1;           // slight droop between spokes
+            const px = w.x + Math.cos(ang) * R * ring * sag, py = w.y + Math.sin(ang) * R * ring * sag;
+            k ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+          }
+        }
+        ctx.stroke();
+        if (t < 0.45) {
+          ctx.fillStyle = `rgba(226,54,54,${1 - t / 0.45})`;
+          ctx.font = "600 13px JetBrains Mono, monospace"; ctx.textAlign = "center";
+          ctx.fillText("thwip!", w.x, w.y - R - 10 - t * 30);
+        }
+      }
+    }
+
     // emoji rain
     if (emojis.length) {
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -155,6 +194,16 @@
   // click empty space: add a few particles (they fade out on their own after a while)
   document.addEventListener("click", (e) => {
     if (isUI(e.target)) return;
+    if (themeName === "spidey" && !reduced) {
+      // web-shooters: strands to the nearest dots
+      const targets = dots.filter((d) => !d.die)
+        .map((d) => [d, Math.hypot(d.x - e.clientX, d.y - e.clientY)])
+        .sort((a, b) => a[1] - b[1]).slice(0, 5).map(([d]) => d);
+      webs.push({ x: e.clientX, y: e.clientY, born: performance.now(), rot: Math.random(), targets });
+      if (webs.length > 12) webs.shift();
+      if (window.Secrets) window.Secrets.unlock("thwip");
+      return;
+    }
     for (let i = 0; i < 4; i++) dots.push(makeDot(e.clientX + (Math.random() - 0.5) * 20, e.clientY + (Math.random() - 0.5) * 20, true));
     const extras = dots.filter((d) => d.extra && !d.die);
     if (extras.length > 60) extras.slice(0, extras.length - 60).forEach((d) => (d.die = performance.now()));
