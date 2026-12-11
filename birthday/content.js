@@ -163,7 +163,7 @@ I already look forward to the future when we aren't long distance anymore, and w
     kicker: "Day 8",
     title: "Your people",
     reason: `Idea: look around you tonight`,
-    sample: true,
+    teaser: "Tomorrow: your chosen family.",
   },
   {
     // Dec 13th
