@@ -28,7 +28,7 @@
   function stats() {
     const c = S.countries.length, st = stateNames.length;
     document.getElementById("travel-stats").innerHTML =
-      `<span><b>${c}</b>countries</span><span><b>${st}</b>/ 50 states</span>` +
+      `<span class="stat-countries" tabindex="0" role="button" aria-label="${c} countries"><b>${c}</b>countries</span><span><b>${st}</b>/ 50 states</span>` +
       `<span title="countries visited ÷ 195"><b>${((c / 195) * 100).toFixed(1)}%</b>world exposure</span>`;
   }
 

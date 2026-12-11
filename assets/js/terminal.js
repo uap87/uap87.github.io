@@ -102,6 +102,7 @@
       return `${window.Field.count} particles on screen.\nclick empty space to add, right-click to pop, or run <span class="acc">particles reset</span>.`;
     },
 
+    passport: () => { close(); window.Passport.stamp(); return ""; },
     pizza: () => { window.Field.rain(["🍕"], 45); window.Secrets.unlock("pizza"); return "🍕🍕🍕"; },
     skydive: () => { window.Field.skydive(); window.Secrets.unlock("skydive"); return "3… 2… 1… 🪂"; },
 

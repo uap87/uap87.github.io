@@ -108,23 +108,23 @@ window.SITE = {
 
   home: { name: "Philadelphia", lon: -75.17, lat: 39.95 },
 
-  // id = ISO 3166 numeric code (used by the world map)
+  // id = ISO 3166 numeric code (world map), cc = 2-letter code (flag on passport stamps)
   countries: [
-    { id: "840", name: "United States", lon: -98, lat: 39 },
-    { id: "826", name: "United Kingdom", lon: -0.13, lat: 51.5 },
-    { id: "250", name: "France", lon: 2.35, lat: 48.86 },
-    { id: "380", name: "Italy", lon: 14.27, lat: 40.85 },
-    { id: "724", name: "Spain", lon: -3.7, lat: 40.42 },
-    { id: "528", name: "Netherlands", lon: 4.9, lat: 52.37 },
-    { id: "040", name: "Austria", lon: 16.37, lat: 48.21 },
-    { id: "356", name: "India", lon: 72.58, lat: 23.02 },
-    { id: "360", name: "Indonesia", lon: 115.2, lat: -8.4 },
-    { id: "756", name: "Switzerland", lon: 7.45, lat: 46.95 },
-    { id: "124", name: "Canada", lon: -79.38, lat: 43.65 },
-    { id: "352", name: "Iceland", lon: -21.9, lat: 64.15 },
-    { id: "710", name: "South Africa", lon: 18.42, lat: -33.92 },
-    { id: "764", name: "Thailand", lon: 100.5, lat: 13.75 },
-    { id: "056", name: "Belgium", lon: 4.35, lat: 50.85 }
+    { id: "840", cc: "US", name: "United States", lon: -98, lat: 39 },
+    { id: "826", cc: "GB", name: "United Kingdom", lon: -0.13, lat: 51.5 },
+    { id: "250", cc: "FR", name: "France", lon: 2.35, lat: 48.86 },
+    { id: "380", cc: "IT", name: "Italy", lon: 14.27, lat: 40.85 },
+    { id: "724", cc: "ES", name: "Spain", lon: -3.7, lat: 40.42 },
+    { id: "528", cc: "NL", name: "Netherlands", lon: 4.9, lat: 52.37 },
+    { id: "040", cc: "AT", name: "Austria", lon: 16.37, lat: 48.21 },
+    { id: "356", cc: "IN", name: "India", lon: 72.58, lat: 23.02 },
+    { id: "360", cc: "ID", name: "Indonesia", lon: 115.2, lat: -8.4 },
+    { id: "756", cc: "CH", name: "Switzerland", lon: 7.45, lat: 46.95 },
+    { id: "124", cc: "CA", name: "Canada", lon: -79.38, lat: 43.65 },
+    { id: "352", cc: "IS", name: "Iceland", lon: -21.9, lat: 64.15 },
+    { id: "710", cc: "ZA", name: "South Africa", lon: 18.42, lat: -33.92 },
+    { id: "764", cc: "TH", name: "Thailand", lon: 100.5, lat: 13.75 },
+    { id: "056", cc: "BE", name: "Belgium", lon: 4.35, lat: 50.85 }
   ],
 
   states: [
