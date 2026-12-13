@@ -169,16 +169,24 @@ One of the things I love about you is your friends. The amount of support, care,
 
 What I love most is that "sang evo rang" goes both ways, and I see you embody so many of their qualities. I see Shruti's consideration in how she makes sure I'm in the loop and is always looking my way to see how I react to things. I see Neer's humor and ability to relate to me, whether it's talking about work or NYC or just laughing along at the same jokes, and her way of being there for you whenever you need it despite usually living so far away. I see Zeel's passion for life and love of telling stories (especially about Ricky LOL). I see Sonali's care and love for you as your first boyfriend haha. I see Esha's lightheartedness and desire to make everyone feel welcome, especially when she went around the table and hugged every single person at North of Brooklyn.
 
-Every single one of your friends has such positive qualities that are reflected in you, and they also show me how good of people you all are. You come from a friend group full of love, and I couldn't be happier to witness you in it and be part of all the fun to come with them in the future.`,
+Every single one of your friends has such positive qualities that are reflected in you, and they also show me how genuine and good you all are. You come from a friend group full of love, and I couldn't be happier to witness you in it and be part of all the fun to come with them in the future.`,
     teaser: "Tomorrow: your chosen family.",
   },
-  {
+   {
     // Dec 13th
     day: 9,
     kicker: "Day 9",
     title: "Our virtual date",
     photo: { src: "media/photos/virtualDate.jpg", caption: "from our candlelit dinner <3" },
-    reason: `Idea: a trip, a road, a long walk. A photo plus what made it ours.`,
+    reason: `I flew back yesterday and we're officially long distance again, which is never fun :(. So I wanted to use today's note to remind you of the good parts of the distance, starting with one of our first "proper" virtual dates.
+
+Well, "proper" might be a long stretch considering how we were both dressed and what we were eating LOL. It wasn't long or fancy or even really planned out. I did dim the lights and lit a candle though to set the mood, and you immediately called me out for being "so extra." But honestly, that's exactly why I love that night. And it was extra special because it was the night after you officially agreed to be my girlfriend (after much deliberation ofc :)).
+
+Long distance is hard, but honestly it's made us so much closer than I think we would've been otherwise. Since we couldn't just hang out all the time, all we really had was talking, and I feel like I got to know the real you so fast because of it. We can literally be on call for hours and I never get bored and would always wanna stay on call longer (just check our call logs and sleep schedules). Whether you're telling me about something crazy that happened or just cooking, getting ready, or running random errands, I love being there for all of it. Even the boring stuff, because it's your boring stuff hehe.
+
+So yeah, the distance sucks sometimes, but I wouldn't trade what it gave us <3.
+
+I love you.`,
     teaser: "Tomorrow: our fanciest FaceTime.",
   },
   {
@@ -187,7 +195,7 @@ Every single one of your friends has such positive qualities that are reflected 
     kicker: "Day 10",
     title: "Your resilience",
     reason: `Idea: a quirk nobody else sees. The face she makes when she's concentrating, the way she hums while she cooks.`,
-    sample: true,
+    teaser: "Tomorrow: something I admire about you.",
   },
   {
     // Dec 15th
