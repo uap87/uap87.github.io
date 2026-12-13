@@ -178,13 +178,13 @@ Every single one of your friends has such positive qualities that are reflected 
     kicker: "Day 9",
     title: "Our virtual date",
     photo: { src: "media/photos/virtualDate.jpg", caption: "from our candlelit dinner <3" },
-    reason: `I flew back yesterday and we're officially long distance again, which is never fun :(. So I wanted to use today's note to remind you of the good parts of the distance, starting with one of our first "proper" virtual dates.
+    reason: `I flew back yesterday and we are officially long distance again, which is never fun :(. So I wanted to use today's note to remind you of the good parts of the distance, starting with one of our first "proper" virtual dates.
 
 Well, "proper" might be a long stretch considering how we were both dressed and what we were eating LOL. It wasn't long or fancy or even really planned out. I did dim the lights and lit a candle though to set the mood, and you immediately called me out for being "so extra." But honestly, that's exactly why I love that night. And it was extra special because it was the night after you officially agreed to be my girlfriend (after much deliberation ofc :)).
 
-Long distance is hard, but honestly it's made us so much closer than I think we would've been otherwise. Since we couldn't just hang out all the time, all we really had was talking, and I feel like I got to know the real you so fast because of it. We can literally be on call for hours and I never get bored and would always wanna stay on call longer (just check our call logs and sleep schedules). Whether you're telling me about something crazy that happened or just cooking, getting ready, or running random errands, I love being there for all of it. Even the boring stuff, because it's your boring stuff hehe.
+Long distance is hard, but honestly it's made us so much closer. Since we couldn't just hang out all the time, all we really had was talking, and I feel like I got to know the real you so fast because of it. We can literally be on call for hours and I never get bored and would always wanna stay on call longer (just check our call logs and sleep schedules). Whether you're telling me about something crazy that happened or just cooking, getting ready, or running random errands, I love being there for all of it. Even the boring stuff, because it's your boring stuff hehe.
 
-So yeah, the distance sucks sometimes, but I wouldn't trade what it gave us <3.
+So yeah, the distance sucks sometimes, but I wouldn't ever want to trade what it gave us <3 and just know that one day the distance will disappear.
 
 I love you.`,
     teaser: "Tomorrow: our fanciest FaceTime.",
