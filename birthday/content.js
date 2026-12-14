@@ -205,8 +205,8 @@ So never stop being sassy, because not only do you put me in my place LOL, but y
     // Dec 15th
     day: 11,
     kicker: "Day 11",
-    title: "Safe travels",
-    reason: `Idea: she probably flies around today (Dec 15), so keep this one short and calm. "By the time you read this you're in the air or somewhere in the airport. Drink water. I love you. I'll be thinking of you the whole way."`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     teaser: "Tomorrow: safe travels!",
     sample: true,
   },
@@ -214,124 +214,120 @@ So never stop being sassy, because not only do you put me in my place LOL, but y
     // Dec 16th
     day: 12,
     kicker: "Day 12",
-    title: "You make me braver",
-    reason: `Idea: something you did, or tried, because of her.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 17th
     day: 13,
     kicker: "Day 13",
-    title: "Your sister",
-    reason: `Idea: one thing she taught you, maybe without meaning to.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 18th
     day: 14,
     kicker: "Day 14",
-    title: "Your people",
-    reason: `Idea: how she loves her family. She's with them now, so say something that makes her smile at the dinner table.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 19th
     day: 15,
     kicker: "Day 15",
-    title: "My favorite photo of us",
-    photo: "media/photos/sample-1.svg",
-    reason: `Idea: the photo you'd save if you could only keep one, and what's happening just outside the frame.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 20th
     day: 16,
     kicker: "Day 16",
-    title: "Your talent",
-    reason: `Idea: something she's really good at that she doesn't give herself credit for.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 21st
     day: 17,
     kicker: "Day 17",
-    title: "Hello from here",
-    // video: "media/video/hello.mp4",
-    reason: `Idea: a 30-second selfie video. Show her what you're doing right now. Uncomment the "video:" line above and point it at your file. Keep videos small (under ~20 MB).`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 22nd
     day: 18,
     kicker: "Day 18",
-    title: "When I knew",
-    reason: `Idea: the moment you realized this was serious. The exact moment, if you can find it.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 23rd
     day: 19,
     kicker: "Day 19",
-    title: "Our inside joke",
-    reason: `Idea: the one that makes zero sense to anyone else. Explain it for the record.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 24th
     day: 20,
     kicker: "Day 20",
-    title: "How you go after things",
-    reason: `Idea: something she's working toward, and why you believe she'll get there.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 25th
     day: 21,
     kicker: "Day 21",
-    title: "Our love of Christmas!",
-    reason: `Idea: three small, true promises. Not grand ones, the kind you can keep on an ordinary Tuesday.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 26th
     day: 22,
     kicker: "Day 22",
-    title: "What I'm excited for",
-    reason: `Idea: concrete things you want to do together next. Places, meals, a lazy Sunday.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 27th
     day: 23,
     kicker: "Day 23",
-    title: "Light blue",
-    reason: `Idea: her favorite color. Tie it to a memory. The sky on a particular day, something she wore, why it will always make you think of her.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 28th
     day: 24,
     kicker: "Day 24",
-    title: "Next time I see you",
-    reason: `Idea: what the first ten minutes of being together again will look like.`,
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 29th
     day: 25,
     kicker: "Day 25",
-    title: "My promises to you",
-    reason: `Idea: something from this past year, big or small.`,
-    teaser: "Tomorrow: the last numbered one.",
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
   {
     // Dec 30th
     day: 26,
     kicker: "Day 26",
-    title: "Reflecting on the year behind us",
-    reason: `Idea: tonight is the last night of being 25. Say what you love about who she is right now, and one wish for the year ahead.`,
-    teaser: "Then comes the big one.",
+    title: "Coming soon",
+    reason: `Coming soon...`,
     sample: true,
   },
 ];
@@ -339,11 +335,154 @@ So never stop being sassy, because not only do you put me in my place LOL, but y
 
 /* The birthday tile. It opens on CONFIG.birthday.*/
 const FINALE = {
-  kicker: "The last tile",
-  title: "Happy birthday",
-  teaser: "The last one. Come find it on your birthday.",
-  photo: { src: "media/photos/sample-1.svg", caption: "Your favorite photo of the two of you." },
-  reason: ``,
-  signoff: "",
+  kicker: "The last note",
+  title: "Coming soon",
+  reason: `Coming soon...`,
   sample: true,
 };
+//   {
+//     // Dec 15th
+//     day: 11,
+//     kicker: "Day 11",
+//     title: "Safe travels",
+//     reason: `Idea: she probably flies around today (Dec 15), so keep this one short and calm. "By the time you read this you're in the air or somewhere in the airport. Drink water. I love you. I'll be thinking of you the whole way."`,
+//     teaser: "Tomorrow: safe travels!",
+//     sample: true,
+//   },
+//   {
+//     // Dec 16th
+//     day: 12,
+//     kicker: "Day 12",
+//     title: "You make me braver",
+//     reason: `Idea: something you did, or tried, because of her.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 17th
+//     day: 13,
+//     kicker: "Day 13",
+//     title: "Your sister",
+//     reason: `Idea: one thing she taught you, maybe without meaning to.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 18th
+//     day: 14,
+//     kicker: "Day 14",
+//     title: "Your people",
+//     reason: `Idea: how she loves her family. She's with them now, so say something that makes her smile at the dinner table.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 19th
+//     day: 15,
+//     kicker: "Day 15",
+//     title: "My favorite photo of us",
+//     photo: "media/photos/sample-1.svg",
+//     reason: `Idea: the photo you'd save if you could only keep one, and what's happening just outside the frame.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 20th
+//     day: 16,
+//     kicker: "Day 16",
+//     title: "Your talent",
+//     reason: `Idea: something she's really good at that she doesn't give herself credit for.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 21st
+//     day: 17,
+//     kicker: "Day 17",
+//     title: "Hello from here",
+//     // video: "media/video/hello.mp4",
+//     reason: `Idea: a 30-second selfie video. Show her what you're doing right now. Uncomment the "video:" line above and point it at your file. Keep videos small (under ~20 MB).`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 22nd
+//     day: 18,
+//     kicker: "Day 18",
+//     title: "When I knew",
+//     reason: `Idea: the moment you realized this was serious. The exact moment, if you can find it.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 23rd
+//     day: 19,
+//     kicker: "Day 19",
+//     title: "Our inside joke",
+//     reason: `Idea: the one that makes zero sense to anyone else. Explain it for the record.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 24th
+//     day: 20,
+//     kicker: "Day 20",
+//     title: "How you go after things",
+//     reason: `Idea: something she's working toward, and why you believe she'll get there.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 25th
+//     day: 21,
+//     kicker: "Day 21",
+//     title: "Our love of Christmas!",
+//     reason: `Idea: three small, true promises. Not grand ones, the kind you can keep on an ordinary Tuesday.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 26th
+//     day: 22,
+//     kicker: "Day 22",
+//     title: "What I'm excited for",
+//     reason: `Idea: concrete things you want to do together next. Places, meals, a lazy Sunday.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 27th
+//     day: 23,
+//     kicker: "Day 23",
+//     title: "Light blue",
+//     reason: `Idea: her favorite color. Tie it to a memory. The sky on a particular day, something she wore, why it will always make you think of her.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 28th
+//     day: 24,
+//     kicker: "Day 24",
+//     title: "Next time I see you",
+//     reason: `Idea: what the first ten minutes of being together again will look like.`,
+//     sample: true,
+//   },
+//   {
+//     // Dec 29th
+//     day: 25,
+//     kicker: "Day 25",
+//     title: "My promises to you",
+//     reason: `Idea: something from this past year, big or small.`,
+//     teaser: "Tomorrow: the last numbered one.",
+//     sample: true,
+//   },
+//   {
+//     // Dec 30th
+//     day: 26,
+//     kicker: "Day 26",
+//     title: "Reflecting on the year behind us",
+//     reason: `Idea: tonight is the last night of being 25. Say what you love about who she is right now, and one wish for the year ahead.`,
+//     teaser: "Then comes the big one.",
+//     sample: true,
+//   },
+// ];
+
+
+// /* The birthday tile. It opens on CONFIG.birthday.*/
+// const FINALE = {
+//   kicker: "The last tile",
+//   title: "Happy birthday",
+//   teaser: "The last one. Come find it on your birthday.",
+//   photo: { src: "media/photos/sample-1.svg", caption: "Your favorite photo of the two of you." },
+//   reason: ``,
+//   signoff: "",
+//   sample: true,
+// };
