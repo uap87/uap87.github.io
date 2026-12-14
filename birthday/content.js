@@ -193,9 +193,13 @@ I love you.`,
     // Dec 14th
     day: 10,
     kicker: "Day 10",
-    title: "Your resilience",
-    reason: `Idea: a quirk nobody else sees. The face she makes when she's concentrating, the way she hums while she cooks.`,
-    teaser: "Tomorrow: something I admire about you.",
+    title: "Your sass and light-hearted nature",
+    reason: `One thing I love about you is how sassy you are, and with that sass comes the light-heartedness you bring to everything. I will never ever get tired of the countless eye rolls I get from you. From the first time we talked two years ago to every day pretty much since August, I love the banter we've always had and how we can joke and laugh with each other, and sometimes even at each other.
+
+Sometimes I make things bigger than they need to be and put so much weight on stuff, but you make it all feel so light, like I don't need to worry. Whether it was something like our first hug or first kiss, or something bigger like when something serious is going down at work or something emotionally taxing in my seva, you have a way of laughing things off or breaking them down until they feel pretty simple. The complex things become simpler with you, and that's one of the things I love about you.
+
+So never stop being sassy, because not only do you put me in my place LOL, but you also lift me up when I need it and give me confidence with your calm approach to things. Keep being you, because I wouldn't change it for the world. <3`,
+    teaser: "Tomorrow: cue the eye roll.",
   },
   {
     // Dec 15th
@@ -203,7 +207,7 @@ I love you.`,
     kicker: "Day 11",
     title: "Safe travels",
     reason: `Idea: she probably flies around today (Dec 15), so keep this one short and calm. "By the time you read this you're in the air or somewhere in the airport. Drink water. I love you. I'll be thinking of you the whole way."`,
-    teaser: "Tomorrow: a little welcome to the other side of the world.",
+    teaser: "Tomorrow: safe travels!",
     sample: true,
   },
   {
