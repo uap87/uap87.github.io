@@ -205,10 +205,18 @@ So never stop being sassy, because not only do you put me in my place LOL, but y
     // Dec 15th
     day: 11,
     kicker: "Day 11",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "Safe travels!",
+    photo: { src: "media/photos/flight.jpg", caption: "a view I'll be seeing a lot more of :)" },
+    reason: `You're traveling to India today!! I hope you and your family have a safe flight, and I'm so excited for you to enjoy all the weddings and the FOOD. And ofc to finally see your mom after how long it's been without her!
+
+Traveling is such a big part of my life, and there's no one I'd rather do it with than you. I know you always joke about how I've been to so many places, but trust me, I'd go back to every single one of them with you, because it's never just about the destination, it's about who you're with. And yes, that includes Hawaii. I know I technically already went in June (before we started talking, so it doesn't count LOL), but your it is 100% somewhere we'll go together one day, and it'll be a completely different and amazing trip with you there with me :). And I know I get a little crazy with the travel plans I concoct HAHA, but one day they're gonna stick and we're gonna go on so many amazing adventures together. I'm already so happy that we're booking flights and making plans to travel together.
+
+I know calling will be hard over the next couple weeks, but hey, what's another couple flights and time zones added to the distance. I'll be here and ready to talk whenever you have time, and hopefully we can text throughout the day and still call every day, even if it's just for a min :)
+
+Send me all the pictures of you, the weddings and the food so I can enjoy it all vicariously through youu. And text me your flight itinerary pls, when you get to the airport, when you land and all the fun stuff in between. Until we get to travel together, that's how I get to be by your side.
+
+Safe travels, I love you <3`,
     teaser: "Tomorrow: safe travels!",
-    sample: true,
   },
   {
     // Dec 16th
@@ -216,6 +224,7 @@ So never stop being sassy, because not only do you put me in my place LOL, but y
     kicker: "Day 12",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: something I appreciate about you.",
     sample: true,
   },
   {
