@@ -222,10 +222,19 @@ Safe travels, I love you <3`,
     // Dec 16th
     day: 12,
     kicker: "Day 12",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "All of Me",
+    song: {
+    title: "All of Me",
+    artist: "John Legend",
+    apple: "https://music.apple.com/us/song/all-of-me/679189204",     // Share > Copy Link in Apple Music
+    spotify: "https://open.spotify.com/track/3U4isOIWM3VvDubwSI3y7a?si=97cea491fd9441d5",  // Share > Copy Song Link in Spotify
+    },
+    reason: `There are so many reasons to like or even love someone, but I think one of the most important parts of a lasting relationship is loving someone despite their flaws. No one is truly perfect, but they can be perfect for you. And loving someone is a choice you make every single day, again and again, through all the ups and downs and obstacles life throws our way. I choose to love you, and I know you choose to love me.
+
+I have plenty of flaws, like my food issues, and you have never once made me feel bad about them. Instead, you're curious about the foods I avoid, you check in on how I'm feeling, and you encourage me to eat more. You've even helped me actually do it. It's something I've struggled with for so long, and having that glimmer of hope when I ate the burger, or enjoyed the mushroom gravy on the poutine, or even something as small as the sour cream on the fries at the mall, means more than you know. It might seem like nothing to you, but you encouraging me through those moments and being right there with me means the absolute world to me, and I appreciate you so much for accepting those "flaws."
+
+The same goes for things like my hair and my weight. You encourage me to take the steps to work on them, not because you'd love me any less if I didn't, but because you know they're things I want to work on for myself. I hope I can support you in your goals the same way you lift me up, because I'm so grateful for how accepting you are of ALL OF ME (even with all my curves and all my edges #fockerinlaw) hehe.`,
     teaser: "Tomorrow: something I appreciate about you.",
-    sample: true,
   },
   {
     // Dec 17th
@@ -233,6 +242,7 @@ Safe travels, I love you <3`,
     kicker: "Day 13",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: someone who knew you first.",
     sample: true,
   },
   {
