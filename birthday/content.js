@@ -236,14 +236,24 @@ I have plenty of flaws, like my food issues, and you have never once made me fee
 The same goes for things like my hair and my weight. You encourage me to take the steps to work on them, not because you'd love me any less if I didn't, but because you know they're things I want to work on for myself. I hope I can support you in your goals the same way you lift me up, because I'm so grateful for how accepting you are of ALL OF ME (even with all my curves and all my edges #fockerinlaw) hehe.`,
     teaser: "Tomorrow: something I appreciate about you.",
   },
-  {
+    {
     // Dec 17th
     day: 13,
     kicker: "Day 13",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "Juli",
+    photo: { src: "media/photos/sister.jpg", caption: "thank god we escaped in time phew" },
+    reason: `I feel like I've made it immensely clear how close I am to my sister Shreya and Jijaji Vishal, and family is such an important part of my life, just like I know it is in yours. Pretty early on, we talked about what we looked for in someone, and one thing that came up was being family-oriented. We both needed the other to get along with our siblings and parents, or else we were kinda donezo haha.
+
+Something I know is a little silly (and obviously not a dealbreaker) is that I always wanted my partner to have a younger sibling. I grew up as pretty much the youngest on both sides of my family, always seen as the littlest one, so I always wanted to know what it felt like to have a younger sibling of my own. Vishal and I have actually talked about this. He was in the same boat as the youngest of 5, and he got his younger sibling in me. I'm so happy that I get to have one in Juhi.
+
+From our very first interaction, when she came barging into the room, showed me her nails, asked if I liked them and then criticized my creativity, I knew she was funny, creative, and not afraid to make herself known. Then came the burgundy purse with the straps that were a TINYY bit too big, and her not being able to believe "the audacity that MEN have" to criticize a purse she liked. That told me she wasn't afraid to dish the jabs right back. Then she started grabbing the phone from you to quiz me on your go-to sweet treat, or to call you out for how you reacted to certain gifts I got you, and that showed me how much she cares about you and wants what's best for you. It also showed me I'm obviously not in the clear yet and have a lot of work cut out for me, but there's no one better than Juhi to be guarding the door and making sure whoever ends up with you is vetted and trusted haha.
+
+I really admire the relationship you two have: how you can openly talk, argue, grab food for each other, and just be sisters. Especially the day she kept saying "jungli" on that call and your mom kept yelling at her for it LOL. As a younger sibling myself, I know that doesn't come from nowhere. We're largely shaped by our older siblings, and I don't think Juhi would be who she is today without you as her amazing older sister. I'm sure she'd say the same.
+
+Thank you for opening up your world to me and letting me spend time with not only Juhi but also my boy Abhi (especially when we made the same joke at the exact same time LOL). She means the world to you, and I know you mean the world to her too. I hope I get to grow even closer to you both and one day get to call her my own younger sister (despite already having a sister of my own, yea yea yea).
+
+Also, apologies for getting her number behind your back (and for you finding out LOL), but it was for these letters, so I'm also not sorry. I'll tell you the whole story after your birthday, I promise :).`,
     teaser: "Tomorrow: someone who knew you first.",
-    sample: true,
   },
   {
     // Dec 18th
@@ -251,6 +261,7 @@ The same goes for things like my hair and my weight. You encourage me to take th
     kicker: "Day 14",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: something I admire about you.",
     sample: true,
   },
   {
