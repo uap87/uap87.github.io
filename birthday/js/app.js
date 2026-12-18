@@ -775,6 +775,9 @@
         viewer.showModal();
         document.body.classList.add('modal-open');
       }
+      // showModal() focuses the first link inside (e.g. a song button) and scrolls to it: undo that
+      P.close.focus({ preventScroll: true });
+      P.win.scrollTop = 0;
       viewer.setAttribute('aria-label', (it.content && it.content.title) || 'A note');
 
       seen.add(keyOf(it));
@@ -810,6 +813,7 @@
         anims.forEach((a) => { try { a.cancel(); } catch (e) { /* ignore */ } });
         anims = [];
         P.close.focus({ preventScroll: true });
+        P.win.scrollTop = 0;
       }
 
       if (reduceMotion) {
