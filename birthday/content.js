@@ -259,10 +259,15 @@ Also, apologies for getting her number behind your back (and for you finding out
     // Dec 18th
     day: 14,
     kicker: "Day 14",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "Your resilience",
+    reason: `One of the things I admire about you most is your resilience. There was a motivational video I used to love watching when I was younger, and one line from it has always stuck with me: "It doesn't matter how hard you get hit, it matters how hard you can get hit and keep moving forward."
+
+I just wanted to write a little about the strength and composure I've seen in you through the obstacles in your life, like family stuff, health stuff, and most recently the job stuff. I know you were in a rough spot when it first happened, and the emotions behind it aren't linear. But I want you to know I'm so impressed with how diligent you are in applying, how much you try, and how much effort you put into working toward it. When you get knocked down, you find some way to keep going, and I'm so proud of you.
+
+Even without having everything figured out on your end, you never let it stop you from being happy for others and being there for people when they need you, and that's such a valuable trait. And it's not just your own hardships. You pick me up too whenever I'm down about work or was stressed about exam prep. I'm right here by your side through this and any other obstacles that come our way.
+
+I admire your resilience so much, and with you in my life, I'm positive we can overcome anything that comes our way. I'm so excited to see what life has in store for us.`,
     teaser: "Tomorrow: something I admire about you.",
-    sample: true,
   },
   {
     // Dec 19th
@@ -270,6 +275,7 @@ Also, apologies for getting her number behind your back (and for you finding out
     kicker: "Day 15",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "tomorrow: keep the main thing the main thing",
     sample: true,
   },
   {
