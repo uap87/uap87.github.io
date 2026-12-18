@@ -269,14 +269,32 @@ Even without having everything figured out on your end, you never let it stop yo
 I admire your resilience so much, and with you in my life, I'm positive we can overcome anything that comes our way. I'm so excited to see what life has in store for us.`,
     teaser: "Tomorrow: something I admire about you.",
   },
-  {
+{
     // Dec 19th
     day: 15,
     kicker: "Day 15",
-    title: "Coming soon",
-    reason: `Coming soon...`,
-    teaser: "tomorrow: keep the main thing the main thing",
-    sample: true,
+    title: "I love you <3",
+    photo: { src: "media/photos/obsessed.jpg", caption: "love being with you, no matter what we're doing :)" },
+    song: {
+      title: "Guess I'm in Love",
+      artist: "Clinton Kane",
+      apple: "https://music.apple.com/us/song/i-guess-im-in-love/1576261617",
+      spotify: "https://open.spotify.com/track/1is8gU4RVcN4J8xItxWoOY?si=6d71d97be6cc43e1",
+    },
+    reason: `Okay so the song on Day 3 was the song about how I felt when we first started talking, this one is for where we are now :). You can play it while you read this if you'd likee.
+
+So the song literally starts with the words "Oh I'm obsessed" and I'm not even gonna let you ask it this time... yes, I'm obsessed with you. Doesn't matter how many times you ask me "oh so you're obsessed with me?" because the answer is always gonna be yes LOL.
+
+There's a part where he talks about her loving the things he hates about himself and that makes me think of you because that's exactly what you do. You know all the stuff I struggle with and you've never once made me feel bad about it, you just love me through all of it and I didn't really think I'd find that with someone.
+
+He also talks about overthinking the little things in his head and her helping him catch his breath and I appreciate the reassurance you give me and how you're always open to talking about my feelings. You know how much I overthink things and make it way bigger than it needs to be, and somehow you always know how to calm me down and make it feel so much lighter.
+
+And the chorus about getting nervous looking into her eyes and the butterflies is how I feel every single time I'm about to see you. Like the days leading up to seeing you I'm just so excited and counting down and then I see you and it's butterflies all over again. Not the bad nervous don't worry haha, the "I just can't wait to be with you" nervous.
+
+He says it's more than anything he's ever felt before and honestly same. I've never felt this way about anyone and I don't think it's anywhere close to slowing down. I'm so excited to keep loving you and finding even more things to love about you for the rest of our lives :)
+
+So yes, "I found the one I love" <3`,
+    teaser: "Tomorrow: headphones recommended.",
   },
   {
     // Dec 20th
@@ -284,6 +302,7 @@ I admire your resilience so much, and with you in my life, I'm positive we can o
     kicker: "Day 16",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: keep the main thing the main thing",
     sample: true,
   },
   {
