@@ -4,105 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekend Flight Finder</title>
+<meta name="theme-color" content="#0e1a33">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>✈️ Weekend Flight Finder</h1>
-  <p class="sub">Cheapest places you both can fly: PHL/EWR + YYZ/YTZ</p>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✈</span>
+      <span>Weekend Flight Finder</span>
+      <span id="mode" class="mode"></span>
+    </div>
+    <h1>Meet in the middle,<br><em>for less.</em></h1>
+    <p class="sub">Finds the weekends and places where both of your round trips together cost the least.</p>
+
+    <div class="route" aria-hidden="true">
+      <div class="route-end"><b>PHL</b><span>EWR</span></div>
+      <div class="route-line"><span class="route-dot"></span><span class="route-plane">✈</span><span class="route-dot"></span></div>
+      <div class="route-end mid"><b>?</b><span>somewhere</span></div>
+      <div class="route-line flip"><span class="route-dot"></span><span class="route-plane">✈</span><span class="route-dot"></span></div>
+      <div class="route-end"><b>YYZ</b><span>YTZ</span></div>
+    </div>
+  </div>
 </header>
 
 <main>
-  <form id="form" class="panel">
-    <div class="grid">
-      <label>Month
-        <select id="month"></select>
+  <form id="form" class="panel search" autocomplete="off">
+    <div class="travelers">
+      <fieldset class="traveler">
+        <legend><span class="who">You</span> fly from</legend>
+        <div class="pills">
+          <label class="pill"><input type="checkbox" class="his" value="PHL" checked><span>PHL<small>Philadelphia</small></span></label>
+          <label class="pill"><input type="checkbox" class="his" value="EWR" checked><span>EWR<small>Newark</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="traveler">
+        <legend><span class="who her">Her</span> flies from</legend>
+        <div class="pills">
+          <label class="pill"><input type="checkbox" class="hers" value="YYZ" checked><span>YYZ<small>Toronto Pearson</small></span></label>
+          <label class="pill"><input type="checkbox" class="hers" value="YTZ" checked><span>YTZ<small>Billy Bishop</small></span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="fields">
+      <label class="field">Starting
+        <span class="pair">
+          <select id="month" aria-label="Month"></select>
+          <select id="year" aria-label="Year"></select>
+        </span>
       </label>
-      <label>Year
-        <select id="year"></select>
+      <label class="field">Look ahead
+        <select id="months">
+          <option value="1" selected>Just that month</option>
+          <option value="2">2 months</option>
+          <option value="3">3 months</option>
+          <option value="6">6 months</option>
+        </select>
       </label>
-      <label>Leave on
+      <label class="field">Leave
         <select id="depDow">
           <option value="4">Thursday</option>
           <option value="5" selected>Friday</option>
           <option value="6">Saturday</option>
         </select>
       </label>
-      <label>Return on
+      <label class="field">Return
         <select id="retDow">
           <option value="0" selected>Sunday</option>
           <option value="1">Monday</option>
         </select>
       </label>
-      <label>Date flexibility
+      <label class="field">Flexibility
         <select id="flex">
-          <option value="0">Exact days only</option>
+          <option value="0">Exact days</option>
           <option value="1" selected>± 1 day</option>
           <option value="2">± 2 days</option>
         </select>
       </label>
     </div>
 
-    <div class="grid">
-      <fieldset>
-        <legend>Your airports</legend>
-        <label class="chk"><input type="checkbox" class="his" value="PHL" checked> PHL</label>
-        <label class="chk"><input type="checkbox" class="his" value="EWR" checked> EWR</label>
-      </fieldset>
-      <fieldset>
-        <legend>Her airports</legend>
-        <label class="chk"><input type="checkbox" class="hers" value="YYZ" checked> YYZ</label>
-        <label class="chk"><input type="checkbox" class="hers" value="YTZ" checked> YTZ</label>
-      </fieldset>
-      <fieldset>
-        <legend>Options</legend>
-        <label class="chk"><input type="checkbox" id="direct"> Nonstop only</label>
-        <label class="chk"><input type="checkbox" id="homes"> Include each other's home cities</label>
-        <label class="chk"><input type="checkbox" id="nocache"> Skip saved results (refetch)</label>
-      </fieldset>
+    <div class="search-foot">
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="direct"><span></span>Nonstop only</label>
+        <label class="toggle"><input type="checkbox" id="homes"><span></span>Include visiting each other</label>
+        <label class="toggle"><input type="checkbox" id="nocache"><span></span>Refresh saved fares</label>
+      </div>
+      <button type="submit" id="go"><span>Find weekends</span> <span aria-hidden="true">→</span></button>
     </div>
-
-    <button type="submit" id="go">Search weekends</button>
   </form>
 
-  <section id="progressBox" class="panel hidden">
+  <section id="progressBox" class="panel progress hidden" aria-live="polite">
+    <div class="progress-plane" aria-hidden="true">✈</div>
     <div class="bar"><div id="bar"></div></div>
     <div id="progressText"></div>
   </section>
 
-  <section id="filters" class="panel hidden">
-    <div class="grid">
-      <label>Sort by
+  <section id="status" class="notice hidden" role="status"></section>
+
+  <section id="summary" class="summary hidden"></section>
+
+  <section id="filters" class="toolbar hidden">
+    <div id="chips" class="chips" role="tablist" aria-label="Weekend"></div>
+    <div class="tools">
+      <label class="tool">Sort
         <select id="sort">
-          <option value="total">Lowest combined price</option>
-          <option value="balanced">Most balanced (fair split)</option>
+          <option value="total">Lowest combined</option>
+          <option value="balanced">Fairest split</option>
           <option value="his">Cheapest for me</option>
           <option value="hers">Cheapest for her</option>
         </select>
       </label>
-      <label>View
+      <label class="tool">Show
         <select id="view">
           <option value="all">Every weekend</option>
-          <option value="best">Best weekend per destination</option>
+          <option value="best">Best per place</option>
         </select>
       </label>
-      <label>Max combined ($)
-        <input type="number" id="budget" min="0" step="50" placeholder="no limit">
+      <label class="tool">Max total
+        <input type="number" id="budget" min="0" step="50" placeholder="Any" inputmode="numeric">
       </label>
-      <label>Search destination
-        <input type="text" id="q" placeholder="e.g. Miami, Mexico">
+      <label class="tool grow">Find
+        <input type="search" id="q" placeholder="Miami, Mexico, CUN…">
       </label>
     </div>
-    <div id="chips" class="chips"></div>
   </section>
 
-  <section id="status" class="notice hidden"></section>
-  <section id="results"></section>
+  <section id="results" class="results"></section>
 </main>
 
 <footer>
-  Prices come from the Travelpayouts / Aviasales Data API. They are cached fares other travelers recently searched,
-  so treat them as estimates and confirm with the Google Flights link on each result.
+  Fares come from the Travelpayouts / Aviasales Data API. They're cached prices other travelers saw recently,
+  not live quotes, so confirm on Google Flights before booking. All prices are round trip, per person.
 </footer>
 
 <script src="config.js"></script>

@@ -10,7 +10,9 @@
   const TORONTO = new Set(["YTO", "YYZ", "YTZ"]);
   const HIS_HOME = new Set(["PHL", "NYC", "EWR", "JFK", "LGA"]);
 
-  const state = { rows: [], weekends: [], wkFilter: null, limit: 60, cities: {} };
+  const state = { rows: [], weekends: [], wkFilter: null, limit: 60, cities: {}, proxy: CFG.PROXY_URL || "" };
+  const SETTINGS_KEY = "ff-settings1";
+  const FORM_IDS = ["#month", "#year", "#months", "#depDow", "#retDow", "#flex", "#direct", "#homes"];
 
   // ---------- helpers ----------
   const pad = (n) => String(n).padStart(2, "0");
@@ -21,6 +23,7 @@
   const money = (n) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: CFG.CURRENCY.toUpperCase(), maximumFractionDigits: 0 }).format(n);
   const fmtDay = (d) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const fmtDur = (min) => (min > 0 ? `${Math.floor(min / 60)}h ${pad(min % 60)}m` : "");
   function el(tag, cls, text) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -41,8 +44,7 @@
   }
 
   // ---------- weekends ----------
-  function weekendsFor(year, month, depDow, retDow) {
-    const out = [];
+  function weekendsFor(year, month, depDow, retDow, out = []) {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const gap = ((retDow - depDow + 7) % 7) || 7;
     const d = new Date(year, month, 1);
@@ -59,16 +61,18 @@
   // ---------- API ----------
   function apiUrl(path, params) {
     const url = `https://api.travelpayouts.com${path}` + (params ? `?${new URLSearchParams(params)}` : "");
-    return CFG.PROXY_URL ? `${CFG.PROXY_URL}?url=${encodeURIComponent(url)}` : url;
+    return state.proxy ? `${state.proxy}?url=${encodeURIComponent(url)}` : url;
   }
   async function getJSON(url) {
     for (let i = 0; i < 4; i++) {
-      const res = await fetch(url);
-      if (res.status === 429) { await sleep(1500 * (i + 1)); continue; }
+      let res;
+      try { res = await fetch(url); }
+      catch (err) { if (i === 3) throw err; await sleep(800 * (i + 1)); continue; } // brief network blip
+      if (res.status === 429 || res.status >= 500) { await sleep(1500 * (i + 1)); continue; }
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     }
-    throw new Error("Rate limited (HTTP 429)");
+    throw new Error("Rate limited or server error after retries");
   }
 
   async function loadCities() {
@@ -85,7 +89,7 @@
 
   // One API query. depart/ret may be a day (YYYY-MM-DD) or, for depart only, a month (YYYY-MM).
   async function queryCode(code, depart, ret, unique, direct, skipCache) {
-    const key = `pfd3:${code}:${depart}:${ret || "-"}:${unique ? 1 : 0}:${direct ? 1 : 0}:${CFG.CURRENCY}`;
+    const key = `pfd4:${code}:${depart}:${ret || "-"}:${unique ? 1 : 0}:${direct ? 1 : 0}:${CFG.CURRENCY}`;
     const hit = lsGet(key);
     if (!skipCache && hit && Date.now() - hit.t < CFG.CACHE_HOURS * 36e5) return hit.v;
 
@@ -105,6 +109,9 @@
       ret: (r.return_at || "").slice(0, 10),
       price: Number(r.price),
       airline: r.airline || "",
+      link: r.link || "",
+      durTo: Number(r.duration_to) || 0,
+      durBack: Number(r.duration_back) || 0,
       stops: r.transfers == null && r.return_transfers == null ? null : Math.max(r.transfers || 0, r.return_transfers || 0)
     })).filter((r) => r.dest && r.dep && r.ret && r.price > 0);
     lsSet(key, { t: Date.now(), v: slim });
@@ -125,9 +132,15 @@
     const hers = $$(".hers:checked").map((x) => x.value);
     if (!his.length || !hers.length) { setStatus("Pick at least one airport for each of you.", "error"); return; }
 
-    const year = +$("#year").value, month = +$("#month").value;
-    const wks = weekendsFor(year, month, +$("#depDow").value, +$("#retDow").value);
-    if (!wks.length) { setStatus("No upcoming weekends match that month and those days. Try another month.", "error"); return; }
+    saveSettings();
+    const year = +$("#year").value, month = +$("#month").value, nMonths = +$("#months").value || 1;
+    const monthKeys = [], wks = [];
+    for (let i = 0; i < nMonths; i++) {
+      const d = new Date(year, month + i, 1);
+      monthKeys.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}`);
+      weekendsFor(d.getFullYear(), d.getMonth(), +$("#depDow").value, +$("#retDow").value, wks);
+    }
+    if (!wks.length) { setStatus("No upcoming weekends match those months and days. Try a later month.", "error"); return; }
 
     const flex = +$("#flex").value;
     const direct = $("#direct").checked;
@@ -137,6 +150,7 @@
     setStatus("");
     $("#results").replaceChildren();
     $("#filters").classList.add("hidden");
+    $("#summary").classList.add("hidden");
     $("#progressBox").classList.remove("hidden");
 
     // pools: side -> Map("DEST|dep|ret" -> cheapest leg)
@@ -154,7 +168,6 @@
       }
     };
 
-    const monthKey = `${year}-${pad(month + 1)}`;
     const tasks = [];
     for (const [side, list] of [["his", his], ["hers", hers]]) {
       const codes = new Set(list);
@@ -164,7 +177,7 @@
           try { addRows(side, await queryCode(code, depart, ret, unique, direct, skipCache), list, code); }
           catch (err) { errors.push(`${code} ${depart}: ${err.message}`); if (err instanceof TypeError) corsLike++; }
         };
-        tasks.push(run(monthKey, null, false)); // whole month, many date combos
+        for (const mk of monthKeys) tasks.push(run(mk, null, false)); // whole month, many date combos
         for (const wk of wks) tasks.push(run(wk.dep, wk.ret, true)); // exact weekend, cheapest per destination
       }
     }
@@ -186,7 +199,9 @@
 
     if (errors.length === total) {
       setStatus(corsLike
-        ? "Your browser couldn't reach the Travelpayouts API (usually a CORS block). Set PROXY_URL in config.js to your free Cloudflare Worker — see README.md."
+        ? (state.proxy
+          ? `Couldn't reach the flight data through ${state.proxy}. Check your internet connection, or run it locally: python3 server.py (see README.md).`
+          : "Your browser can't call the Travelpayouts API directly (CORS). Run it locally with: python3 server.py, then open http://localhost:8787 (see README.md).")
         : `Every request failed. First error: ${errors[0]}. Check your token in config.js.`, "error");
       return;
     }
@@ -194,42 +209,85 @@
     state.weekends = wks;
     state.wkFilter = null;
     state.rows = combine(pools, wks, $("#homes").checked, flex);
+    state.ideas = !state.rows.length;
+    if (state.ideas) state.rows = ideas(pools, wks, $("#homes").checked);
     state.limit = 60;
-    $("#filters").classList.remove("hidden");
+    $("#filters").classList.toggle("hidden", !state.rows.length);
+    buildSummary();
     buildChips();
     render();
 
     const notes = [`Found ${pools.his.size} fares from your airports and ${pools.hers.size} from hers.`];
     if (errors.length) notes.push(`${errors.length} of ${total} lookups failed and were skipped.`);
-    if (!state.rows.length) notes.push("No destinations had cached fares for both of you on matching dates. Try ±2 days, a different leave/return day, a nearer month, or turn off Nonstop only. Far-future dates have the least data.");
+    if (state.ideas && state.rows.length) notes.push("No saved fares line up with your exact weekends (the free fare data is thin for specific dates). Below are the cheapest places you both have fares to on other dates in those months, as price ideas. The Google Flights links open your weekend so you can check it live.");
+    else if (!state.rows.length) notes.push("No destinations had saved fares for both of you. Try a nearer month, ±2 days, or turn off Nonstop only.");
     notes.push("Prices are cached fares from recent searches (estimates, round trip, per person). Use the Google Flights links to confirm.");
     setStatus(notes.join(" "), "");
   }
 
-  // Match each fare pair to the nearest requested weekend (within the flexibility), keep the cheapest per destination+weekend.
+  // For every weekend and destination, take each person's cheapest fare whose dates fall within the
+  // flexibility window. The two of you don't have to fly the exact same dates.
   function combine(pools, wks, homes, flex) {
-    const keys = new Set([...pools.his.keys(), ...pools.hers.keys()]);
-    const best = new Map();
-    for (const key of keys) {
-      const [dest, dep, ret] = key.split("|");
-      let a = pools.his.get(key) || null, b = pools.hers.get(key) || null, ok = false;
-      if (TORONTO.has(dest)) { if (homes && a) { b = null; ok = true; } }
-      else if (HIS_HOME.has(dest)) { if (homes && b) { a = null; ok = true; } }
-      else ok = !!(a && b);
-      if (!ok) continue;
-
-      let wk = null, off = 99;
-      for (const w of wks) {
-        const dd = Math.abs(dayDiff(dep, w.dep)), rd = Math.abs(dayDiff(ret, w.ret));
-        if (dd <= flex && rd <= flex && dd + rd < off) { wk = w; off = dd + rd; }
+    const byDest = { his: new Map(), hers: new Map() };
+    for (const side of ["his", "hers"]) {
+      for (const leg of pools[side].values()) {
+        if (!byDest[side].has(leg.dest)) byDest[side].set(leg.dest, []);
+        byDest[side].get(leg.dest).push(leg);
       }
-      if (!wk) continue;
+    }
+    const pick = (legs, w) => {
+      let best = null;
+      for (const l of legs || []) {
+        const dd = Math.abs(dayDiff(l.dep, w.dep)), rd = Math.abs(dayDiff(l.ret, w.ret));
+        if (dd > flex || rd > flex) continue;
+        // cheapest wins; on a tie prefer the dates closest to the weekend you asked for
+        if (!best || l.price < best.price || (l.price === best.price && dd + rd < best.off)) best = { ...l, off: dd + rd };
+      }
+      return best;
+    };
 
+    const rows = [];
+    const dests = new Set([...byDest.his.keys(), ...byDest.hers.keys()]);
+    for (const dest of dests) {
+      const toHer = TORONTO.has(dest), toHim = HIS_HOME.has(dest);
+      if ((toHer || toHim) && !homes) continue;
+      for (const wk of wks) {
+        const a = toHim ? null : pick(byDest.his.get(dest), wk);
+        const b = toHer ? null : pick(byDest.hers.get(dest), wk);
+        if (toHer ? !a : toHim ? !b : !(a && b)) continue;
+        const pa = a ? a.price : 0, pb = b ? b.price : 0;
+        rows.push({ dest, wk, dep: wk.dep, ret: wk.ret, his: a, hers: b, total: pa + pb, gap: a && b ? Math.abs(pa - pb) : 0 });
+      }
+    }
+    return rows;
+  }
+
+  // Fallback when no weekend lines up: the cheapest fare each of you has to the same place anywhere in the
+  // searched months. Shown as "price ideas" tied to the nearest requested weekend, so you can check that weekend live.
+  function ideas(pools, wks, homes) {
+    // cheapest fare per side, per destination, per month (so the two of you are at least in the same month)
+    const cheapest = { his: new Map(), hers: new Map() };
+    for (const side of ["his", "hers"]) {
+      for (const leg of pools[side].values()) {
+        const k = `${leg.dest}|${leg.dep.slice(0, 7)}`;
+        const c = cheapest[side].get(k);
+        if (!c || leg.price < c.price) cheapest[side].set(k, leg);
+      }
+    }
+    const nearest = (day) => wks.reduce((m, w) => (Math.abs(dayDiff(day, w.dep)) < Math.abs(dayDiff(day, m.dep)) ? w : m));
+    const best = new Map();
+    for (const k of new Set([...cheapest.his.keys(), ...cheapest.hers.keys()])) {
+      const dest = k.split("|")[0];
+      const toHer = TORONTO.has(dest), toHim = HIS_HOME.has(dest);
+      if ((toHer || toHim) && !homes) continue;
+      const a = toHim ? null : cheapest.his.get(k) || null;
+      const b = toHer ? null : cheapest.hers.get(k) || null;
+      if (toHer ? !a : toHim ? !b : !(a && b)) continue;
+      const wk = nearest((a || b).dep);
       const pa = a ? a.price : 0, pb = b ? b.price : 0;
-      const row = { dest, wk, dep, ret, his: a, hers: b, total: pa + pb, gap: a && b ? Math.abs(pa - pb) : 0 };
-      const k = `${dest}|${wk.dep}`;
-      const cur = best.get(k);
-      if (!cur || row.total < cur.total) best.set(k, row);
+      const row = { dest, wk, dep: wk.dep, ret: wk.ret, his: a, hers: b, total: pa + pb, gap: a && b ? Math.abs(pa - pb) : 0, idea: true };
+      const cur = best.get(dest);
+      if (!cur || row.total < cur.total) best.set(dest, row); // one idea per place
     }
     return [...best.values()];
   }
@@ -238,14 +296,45 @@
   function buildChips() {
     const box = $("#chips");
     box.replaceChildren();
-    const mk = (label, val) => {
+    const cheapest = new Map();
+    for (const r of state.rows) { const c = cheapest.get(r.wk.dep); if (c == null || r.total < c) cheapest.set(r.wk.dep, r.total); }
+    const mk = (label, val, price) => {
       const b = el("button", "chip" + (state.wkFilter === val ? " on" : ""), label);
       b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", state.wkFilter === val ? "true" : "false");
+      if (price != null) b.appendChild(el("small", "", `from ${money(price)}`));
       b.onclick = () => { state.wkFilter = val; state.limit = 60; buildChips(); render(); };
       box.appendChild(b);
     };
+    box.classList.toggle("hidden", !!state.ideas);
+    if (state.ideas) return;
     mk("All weekends", null);
-    for (const w of state.weekends) mk(`${fmtDay(w.depD)} – ${fmtDay(w.retD)}`, w.dep);
+    for (const w of state.weekends) mk(`${fmtDay(w.depD)} – ${fmtDay(w.retD)}`, w.dep, cheapest.get(w.dep));
+  }
+
+  function stat(label, value, sub) {
+    const d = el("div", "stat");
+    d.append(el("div", "stat-label", label), el("div", "stat-value", value));
+    if (sub) d.appendChild(el("div", "stat-sub", sub));
+    return d;
+  }
+
+  function buildSummary() {
+    const box = $("#summary");
+    box.replaceChildren();
+    if (!state.rows.length) { box.classList.add("hidden"); return; }
+    const best = state.rows.reduce((m, r) => (r.total < m.total ? r : m));
+    const bc = cityLabel(best.dest);
+    const both = state.rows.filter((r) => r.his && r.hers);
+    const fair = both.length ? both.reduce((m, r) => (r.gap < m.gap || (r.gap === m.gap && r.total < m.total) ? r : m)) : null;
+    const places = new Set(state.rows.map((r) => r.dest)).size;
+    box.append(
+      stat(state.ideas ? "Cheapest idea" : "Best deal", money(best.total), `${bc.flag} ${bc.name} · ${fmtDay(best.wk.depD)}`.trim()),
+      fair ? stat("Fairest split", `${money(fair.his.price)} / ${money(fair.hers.price)}`, `${cityLabel(fair.dest).name} · ${fmtDay(fair.wk.depD)}`) : stat("Fairest split", "—", "No shared trips found"),
+      stat("Options", String(places), `places across ${state.weekends.length} weekend${state.weekends.length === 1 ? "" : "s"}`)
+    );
+    box.classList.remove("hidden");
   }
 
   function cityLabel(code) {
@@ -258,40 +347,80 @@
     return "https://www.google.com/travel/flights?q=" + encodeURIComponent(q);
   }
 
-  function legBlock(title, leg, r, note) {
-    const box = el("div", "leg");
-    box.appendChild(el("div", "leg-title", title));
+  function legBlock(title, side, leg, r, note) {
+    const box = el("div", "leg" + (side === "hers" ? " her" : ""));
+    const head = el("div", "leg-head");
+    head.appendChild(el("div", "leg-title", title));
+    box.appendChild(head);
     if (!leg) { box.appendChild(el("div", "muted", note)); return box; }
-    box.appendChild(el("div", "leg-price", money(leg.price)));
+    head.appendChild(el("div", "leg-price", money(leg.price)));
     box.appendChild(el("div", "leg-route", `${leg.origin} ⇄ ${leg.destAirport}`));
     const stops = leg.stops == null ? "" : leg.stops === 0 ? "Nonstop" : `${leg.stops} stop${leg.stops > 1 ? "s" : ""}`;
     const meta = [leg.airline, stops].filter(Boolean).join(" · ");
     if (meta) box.appendChild(el("div", "leg-meta", meta));
-    const a = el("a", "gf", "Check Google Flights ↗");
-    a.href = gfLink(leg.origin, leg.destAirport, r.dep, r.ret);
+    const dur = [fmtDur(leg.durTo) && `out ${fmtDur(leg.durTo)}`, fmtDur(leg.durBack) && `back ${fmtDur(leg.durBack)}`].filter(Boolean).join(" · ");
+    if (dur) box.appendChild(el("div", "leg-meta", dur));
+    const shifted = leg.dep !== r.dep || leg.ret !== r.ret;
+    box.appendChild(el("div", "leg-meta" + (shifted ? " shifted" : ""), `${fmtDay(parseDay(leg.dep))} – ${fmtDay(parseDay(leg.ret))}`));
+    const links = el("div", "links");
+    const a = el("a", "gf", "Google Flights ↗");
+    a.href = r.idea ? gfLink(leg.origin, leg.destAirport, r.dep, r.ret) : gfLink(leg.origin, leg.destAirport, leg.dep, leg.ret);
+    if (r.idea) a.textContent = "Check your weekend ↗";
     a.target = "_blank"; a.rel = "noopener";
-    box.appendChild(a);
+    links.appendChild(a);
+    if (leg.link) {
+      const b = el("a", "gf", "This fare ↗");
+      b.href = "https://www.aviasales.com" + leg.link;
+      b.title = "Opens the exact fare found (Aviasales)";
+      b.target = "_blank"; b.rel = "noopener";
+      links.appendChild(b);
+    }
+    box.appendChild(links);
     return box;
   }
 
-  function card(r) {
+  function card(r, i) {
     const c = cityLabel(r.dest);
-    const card = el("article", "card");
-    const head = el("div", "card-head");
-    const left = el("div");
-    left.appendChild(el("div", "dest", `${c.flag} ${c.name} (${r.dest})`.trim()));
-    left.appendChild(el("div", "when", `${fmtDay(parseDay(r.dep))} – ${fmtDay(parseDay(r.ret))}`));
-    const right = el("div", "total", money(r.total));
-    right.appendChild(el("small", "", "combined"));
-    head.append(left, right);
+    const pass = el("article", "pass");
+    pass.style.animationDelay = `${Math.min(i, 12) * 25}ms`;
+
+    const main = el("div", "pass-main");
+    const row = el("div", "dest-row");
+    row.appendChild(el("span", "dest", `${c.flag} ${c.name}`.trim()));
+    row.appendChild(el("span", "dest-code", r.dest));
+    if (!r.his || !r.hers) row.appendChild(el("span", "tag", r.his ? "Visiting her" : "Visiting you"));
+    if (r.idea) row.appendChild(el("span", "tag idea", "Price idea"));
+    main.appendChild(row);
+    main.appendChild(el("div", "when", r.idea
+      ? `Fares seen on other dates · nearest weekend ${fmtDay(r.wk.depD)} – ${fmtDay(r.wk.retD)}`
+      : `Weekend of ${fmtDay(r.wk.depD)} – ${fmtDay(r.wk.retD)}`));
+
     const legs = el("div", "legs");
     legs.append(
-      legBlock("You", r.his, r, "She's visiting you, so only her fare counts"),
-      legBlock("Her", r.hers, r, "You're visiting her, so only your fare counts")
+      legBlock("You", "his", r.his, r, "She's visiting you, so only her fare counts"),
+      legBlock("Her", "hers", r.hers, r, "You're visiting her, so only your fare counts")
     );
-    card.append(head, legs);
-    if (r.his && r.hers) card.appendChild(el("div", "gap", `Fare gap: ${money(r.gap)}`));
-    return card;
+    main.appendChild(legs);
+
+    if (r.his && r.hers) {
+      const pct = Math.round((r.his.price / r.total) * 100);
+      const bar = el("div", "split");
+      const y = el("i", "s-you"); y.style.width = pct + "%";
+      const h = el("i", "s-her"); h.style.width = (100 - pct) + "%";
+      bar.append(y, h);
+      bar.title = `You pay ${pct}%, she pays ${100 - pct}%`;
+      const lab = el("div", "split-label");
+      lab.append(el("span", "", `You ${pct}%`), el("span", "", r.gap ? `${money(r.gap)} apart` : "Even split"), el("span", "", `Her ${100 - pct}%`));
+      main.append(bar, lab);
+    }
+
+    const stub = el("div", "pass-stub");
+    stub.appendChild(el("div", "rank", `#${i + 1}`));
+    stub.appendChild(el("div", "total", money(r.total)));
+    stub.appendChild(el("div", "total-sub", r.idea ? "together, other dates" : "together, round trip"));
+
+    pass.append(main, stub);
+    return pass;
   }
 
   function render() {
@@ -303,7 +432,8 @@
     if (q) {
       rows = rows.filter((r) => {
         const c = cityLabel(r.dest);
-        return `${c.name} ${r.dest} ${c.cc}`.toLowerCase().includes(q);
+        const airports = [r.his && r.his.destAirport, r.hers && r.hers.destAirport].join(" ");
+        return `${c.name} ${r.dest} ${c.cc} ${airports}`.toLowerCase().includes(q);
       });
     }
     if ($("#view").value === "best") {
@@ -321,13 +451,56 @@
 
     const out = $("#results");
     out.replaceChildren();
-    rows.slice(0, state.limit).forEach((r) => out.appendChild(card(r)));
+    if (!rows.length && state.rows.length) {
+      const e = el("div", "empty");
+      e.append(el("b", "", "Nothing matches those filters"), document.createTextNode("Try a higher max total, another weekend, or clear the search box."));
+      out.appendChild(e);
+      return;
+    }
+    rows.slice(0, state.limit).forEach((r, i) => out.appendChild(card(r, i)));
     if (rows.length > state.limit) {
       const more = el("button", "ghost more", `Show more (${rows.length - state.limit} left)`);
       more.type = "button";
       more.onclick = () => { state.limit += 60; render(); };
       out.appendChild(more);
     }
+  }
+
+  // ---------- settings & local server ----------
+  function saveSettings() {
+    const v = {};
+    for (const id of FORM_IDS) { const e = $(id); v[id] = e.type === "checkbox" ? e.checked : e.value; }
+    v.his = $$(".his").filter((x) => x.checked).map((x) => x.value);
+    v.hers = $$(".hers").filter((x) => x.checked).map((x) => x.value);
+    lsSet(SETTINGS_KEY, v);
+  }
+  function loadSettings() {
+    const v = lsGet(SETTINGS_KEY);
+    if (!v) return;
+    for (const id of FORM_IDS) {
+      const e = $(id);
+      if (!e || v[id] == null) continue;
+      if (e.type === "checkbox") e.checked = !!v[id];
+      else if ([...(e.options || [])].some((o) => o.value === String(v[id])) || !e.options) e.value = v[id];
+    }
+    if (v.his) $$(".his").forEach((x) => { x.checked = v.his.includes(x.value); });
+    if (v.hers) $$(".hers").forEach((x) => { x.checked = v.hers.includes(x.value); });
+    // Don't land on a month that's already over.
+    const now = new Date();
+    if (+$("#year").value === now.getFullYear() && +$("#month").value < now.getMonth()) $("#month").value = now.getMonth();
+  }
+
+  // When the page is served by server.py, use its built-in proxy: nothing hosted needed.
+  async function detectLocalServer() {
+    if (location.protocol === "file:") {
+      setStatus("Opened as a file, so the flight API can't be reached. In this folder run: python3 server.py — it opens http://localhost:8787 for you.", "error");
+      return;
+    }
+    try {
+      const r = await fetch("api/health", { cache: "no-store" });
+      if (r.ok && (await r.json()).ok) state.proxy = "api";
+    } catch { /* not the local server: keep PROXY_URL */ }
+    $("#mode").textContent = state.proxy === "api" ? "Running locally" : state.proxy ? "Using hosted proxy" : "Direct API";
   }
 
   // ---------- init ----------
@@ -338,6 +511,8 @@
     for (let y = now.getFullYear(); y <= now.getFullYear() + 2; y++) ySel.appendChild(new Option(y, y));
     mSel.value = now.getMonth();
     ySel.value = now.getFullYear();
+    loadSettings();
+    detectLocalServer();
     $("#form").addEventListener("submit", search);
     ["#sort", "#view"].forEach((s) => $(s).addEventListener("change", render));
     ["#budget", "#q"].forEach((s) => $(s).addEventListener("input", () => { state.limit = 60; render(); }));
