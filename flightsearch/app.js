@@ -19,6 +19,16 @@
   const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const parseDay = (s) => new Date(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
   const dayDiff = (a, b) => Math.round((parseDay(a) - parseDay(b)) / 864e5);
+  // Nights both of you are at the destination: [later arrival, earlier departure).
+  const together = (a, b) => {
+    const start = a.dep > b.dep ? a.dep : b.dep, end = a.ret < b.ret ? a.ret : b.ret;
+    return { start, end, nights: dayDiff(end, start) };
+  };
+  // At least one of those nights is a Friday or Saturday night.
+  const hasWeekendNight = (t) => {
+    for (let d = parseDay(t.start), n = 0; n < t.nights; n++, d.setDate(d.getDate() + 1)) if (d.getDay() === 5 || d.getDay() === 6) return true;
+    return false;
+  };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const money = (n) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: CFG.CURRENCY.toUpperCase(), maximumFractionDigits: 0 }).format(n);
@@ -209,8 +219,11 @@
     state.weekends = wks;
     state.wkFilter = null;
     state.rows = combine(pools, wks, $("#homes").checked, flex);
+    // Add same-weekend trips on other dates for places the exact search didn't already cover.
+    const exactDests = new Set(state.rows.map((r) => r.dest));
+    const extra = ideas(pools, wks, $("#homes").checked).filter((r) => !exactDests.has(r.dest));
     state.ideas = !state.rows.length;
-    if (state.ideas) state.rows = ideas(pools, wks, $("#homes").checked);
+    state.rows = state.rows.concat(extra);
     state.limit = 60;
     $("#filters").classList.toggle("hidden", !state.rows.length);
     buildSummary();
@@ -219,8 +232,9 @@
 
     const notes = [`Found ${pools.his.size} fares from your airports and ${pools.hers.size} from hers.`];
     if (errors.length) notes.push(`${errors.length} of ${total} lookups failed and were skipped.`);
-    if (state.ideas && state.rows.length) notes.push("No saved fares line up with your exact weekends (the free fare data is thin for specific dates). Below are the cheapest places you both have fares to on other dates in those months, as price ideas. The Google Flights links open your weekend so you can check it live.");
-    else if (!state.rows.length) notes.push("No destinations had saved fares for both of you. Try a nearer month, ±2 days, or turn off Nonstop only.");
+    if (state.ideas && state.rows.length) notes.push("No saved fares line up with the exact weekends you picked (the free fare data is thin for specific dates). Below are trips on other dates in those months where you'd both be at the same place for a weekend.");
+    else if (extra.length) notes.push(`Also showing ${extra.length} place${extra.length === 1 ? "" : "s"} where you'd both be there on a different weekend ("Other dates"). Choose "Exact weekends only" under Show to hide them.`);
+    else if (!state.rows.length) notes.push("No place had fares that put you both there the same weekend. Try a nearer month, more months, ±2 days, or turn off Nonstop only.");
     notes.push("Prices are cached fares from recent searches (estimates, round trip, per person). Use the Google Flights links to confirm.");
     setStatus(notes.join(" "), "");
   }
@@ -235,13 +249,17 @@
         byDest[side].get(leg.dest).push(leg);
       }
     }
-    const pick = (legs, w) => {
+    // every fare within the flexibility window of weekend w, cheapest first
+    const within = (legs, w) => (legs || [])
+      .map((l) => ({ ...l, off: Math.abs(dayDiff(l.dep, w.dep)) + Math.abs(dayDiff(l.ret, w.ret)) }))
+      .filter((l) => Math.abs(dayDiff(l.dep, w.dep)) <= flex && Math.abs(dayDiff(l.ret, w.ret)) <= flex)
+      .sort((x, y) => x.price - y.price || x.off - y.off);
+    // cheapest pair where you're both there at least one night
+    const pair = (as, bs) => {
       let best = null;
-      for (const l of legs || []) {
-        const dd = Math.abs(dayDiff(l.dep, w.dep)), rd = Math.abs(dayDiff(l.ret, w.ret));
-        if (dd > flex || rd > flex) continue;
-        // cheapest wins; on a tie prefer the dates closest to the weekend you asked for
-        if (!best || l.price < best.price || (l.price === best.price && dd + rd < best.off)) best = { ...l, off: dd + rd };
+      for (const x of as) for (const y of bs) {
+        if (best && x.price + y.price >= best[0].price + best[1].price) break;
+        if (together(x, y).nights >= 1) best = [x, y];
       }
       return best;
     };
@@ -252,8 +270,10 @@
       const toHer = TORONTO.has(dest), toHim = HIS_HOME.has(dest);
       if ((toHer || toHim) && !homes) continue;
       for (const wk of wks) {
-        const a = toHim ? null : pick(byDest.his.get(dest), wk);
-        const b = toHer ? null : pick(byDest.hers.get(dest), wk);
+        let a = null, b = null;
+        if (toHer) a = within(byDest.his.get(dest), wk)[0] || null;
+        else if (toHim) b = within(byDest.hers.get(dest), wk)[0] || null;
+        else { const p = pair(within(byDest.his.get(dest), wk), within(byDest.hers.get(dest), wk)); if (p) [a, b] = p; }
         if (toHer ? !a : toHim ? !b : !(a && b)) continue;
         const pa = a ? a.price : 0, pb = b ? b.price : 0;
         rows.push({ dest, wk, dep: wk.dep, ret: wk.ret, his: a, hers: b, total: pa + pb, gap: a && b ? Math.abs(pa - pb) : 0 });
@@ -262,34 +282,40 @@
     return rows;
   }
 
-  // Fallback when no weekend lines up: the cheapest fare each of you has to the same place anywhere in the
-  // searched months. Shown as "price ideas" tied to the nearest requested weekend, so you can check that weekend live.
+  // Fallback when nothing lines up with the exact weekends you picked: fares on other dates in the same months
+  // where you're both at the same place for at least two nights including a Friday or Saturday night.
   function ideas(pools, wks, homes) {
-    // cheapest fare per side, per destination, per month (so the two of you are at least in the same month)
-    const cheapest = { his: new Map(), hers: new Map() };
+    const MAX_TRIP = 7; // keep it weekend-ish
+    const byDest = { his: new Map(), hers: new Map() };
     for (const side of ["his", "hers"]) {
       for (const leg of pools[side].values()) {
-        const k = `${leg.dest}|${leg.dep.slice(0, 7)}`;
-        const c = cheapest[side].get(k);
-        if (!c || leg.price < c.price) cheapest[side].set(k, leg);
+        const len = dayDiff(leg.ret, leg.dep);
+        if (len < 1 || len > MAX_TRIP) continue;
+        if (!byDest[side].has(leg.dest)) byDest[side].set(leg.dest, []);
+        byDest[side].get(leg.dest).push(leg);
       }
     }
     const nearest = (day) => wks.reduce((m, w) => (Math.abs(dayDiff(day, w.dep)) < Math.abs(dayDiff(day, m.dep)) ? w : m));
-    const best = new Map();
-    for (const k of new Set([...cheapest.his.keys(), ...cheapest.hers.keys()])) {
-      const dest = k.split("|")[0];
-      const toHer = TORONTO.has(dest), toHim = HIS_HOME.has(dest);
-      if ((toHer || toHim) && !homes) continue;
-      const a = toHim ? null : cheapest.his.get(k) || null;
-      const b = toHer ? null : cheapest.hers.get(k) || null;
-      if (toHer ? !a : toHim ? !b : !(a && b)) continue;
-      const wk = nearest((a || b).dep);
-      const pa = a ? a.price : 0, pb = b ? b.price : 0;
-      const row = { dest, wk, dep: wk.dep, ret: wk.ret, his: a, hers: b, total: pa + pb, gap: a && b ? Math.abs(pa - pb) : 0, idea: true };
-      const cur = best.get(dest);
-      if (!cur || row.total < cur.total) best.set(dest, row); // one idea per place
+    const rows = [];
+    for (const dest of byDest.his.keys()) {
+      if (TORONTO.has(dest) || HIS_HOME.has(dest)) continue; // visits are covered by the normal search
+      const hs = byDest.hers.get(dest);
+      if (!hs) continue;
+      let best = null;
+      for (const a of byDest.his.get(dest)) {
+        for (const b of hs) {
+          if (best && a.price + b.price >= best.total) continue;
+          const t = together(a, b);
+          if (t.nights < 2 || !hasWeekendNight(t)) continue;
+          best = { a, b, t, total: a.price + b.price };
+        }
+      }
+      if (!best) continue;
+      const { a, b, t } = best;
+      const wk = nearest(t.start);
+      rows.push({ dest, wk, dep: t.start, ret: t.end, nights: t.nights, his: a, hers: b, total: best.total, gap: Math.abs(a.price - b.price), idea: true });
     }
-    return [...best.values()];
+    return rows;
   }
 
   // ---------- rendering ----------
@@ -297,7 +323,7 @@
     const box = $("#chips");
     box.replaceChildren();
     const cheapest = new Map();
-    for (const r of state.rows) { const c = cheapest.get(r.wk.dep); if (c == null || r.total < c) cheapest.set(r.wk.dep, r.total); }
+    for (const r of state.rows) { if (r.idea) continue; const c = cheapest.get(r.wk.dep); if (c == null || r.total < c) cheapest.set(r.wk.dep, r.total); }
     const mk = (label, val, price) => {
       const b = el("button", "chip" + (state.wkFilter === val ? " on" : ""), label);
       b.type = "button";
@@ -330,9 +356,9 @@
     const fair = both.length ? both.reduce((m, r) => (r.gap < m.gap || (r.gap === m.gap && r.total < m.total) ? r : m)) : null;
     const places = new Set(state.rows.map((r) => r.dest)).size;
     box.append(
-      stat(state.ideas ? "Cheapest idea" : "Best deal", money(best.total), `${bc.flag} ${bc.name} · ${fmtDay(best.wk.depD)}`.trim()),
-      fair ? stat("Fairest split", `${money(fair.his.price)} / ${money(fair.hers.price)}`, `${cityLabel(fair.dest).name} · ${fmtDay(fair.wk.depD)}`) : stat("Fairest split", "—", "No shared trips found"),
-      stat("Options", String(places), `places across ${state.weekends.length} weekend${state.weekends.length === 1 ? "" : "s"}`)
+      stat("Best deal", money(best.total), `${bc.flag} ${bc.name} · ${fmtDay(parseDay(best.dep))}`.trim()),
+      fair ? stat("Fairest split", `${money(fair.his.price)} / ${money(fair.hers.price)}`, `${cityLabel(fair.dest).name} · ${fmtDay(parseDay(fair.dep))}`) : stat("Fairest split", "—", "No shared trips found"),
+      stat("Options", String(places), state.ideas ? "places on other weekends" : `places across ${state.weekends.length} weekend${state.weekends.length === 1 ? "" : "s"}`)
     );
     box.classList.remove("hidden");
   }
@@ -360,12 +386,11 @@
     if (meta) box.appendChild(el("div", "leg-meta", meta));
     const dur = [fmtDur(leg.durTo) && `out ${fmtDur(leg.durTo)}`, fmtDur(leg.durBack) && `back ${fmtDur(leg.durBack)}`].filter(Boolean).join(" · ");
     if (dur) box.appendChild(el("div", "leg-meta", dur));
-    const shifted = leg.dep !== r.dep || leg.ret !== r.ret;
+    const shifted = !r.idea && (leg.dep !== r.wk.dep || leg.ret !== r.wk.ret);
     box.appendChild(el("div", "leg-meta" + (shifted ? " shifted" : ""), `${fmtDay(parseDay(leg.dep))} – ${fmtDay(parseDay(leg.ret))}`));
     const links = el("div", "links");
     const a = el("a", "gf", "Google Flights ↗");
-    a.href = r.idea ? gfLink(leg.origin, leg.destAirport, r.dep, r.ret) : gfLink(leg.origin, leg.destAirport, leg.dep, leg.ret);
-    if (r.idea) a.textContent = "Check your weekend ↗";
+    a.href = gfLink(leg.origin, leg.destAirport, leg.dep, leg.ret);
     a.target = "_blank"; a.rel = "noopener";
     links.appendChild(a);
     if (leg.link) {
@@ -389,10 +414,10 @@
     row.appendChild(el("span", "dest", `${c.flag} ${c.name}`.trim()));
     row.appendChild(el("span", "dest-code", r.dest));
     if (!r.his || !r.hers) row.appendChild(el("span", "tag", r.his ? "Visiting her" : "Visiting you"));
-    if (r.idea) row.appendChild(el("span", "tag idea", "Price idea"));
+    if (r.idea) row.appendChild(el("span", "tag idea", "Other dates"));
     main.appendChild(row);
     main.appendChild(el("div", "when", r.idea
-      ? `Fares seen on other dates · nearest weekend ${fmtDay(r.wk.depD)} – ${fmtDay(r.wk.retD)}`
+      ? `You're both there ${fmtDay(parseDay(r.dep))} – ${fmtDay(parseDay(r.ret))} · ${r.nights} nights together`
       : `Weekend of ${fmtDay(r.wk.depD)} – ${fmtDay(r.wk.retD)}`));
 
     const legs = el("div", "legs");
@@ -417,7 +442,7 @@
     const stub = el("div", "pass-stub");
     stub.appendChild(el("div", "rank", `#${i + 1}`));
     stub.appendChild(el("div", "total", money(r.total)));
-    stub.appendChild(el("div", "total-sub", r.idea ? "together, other dates" : "together, round trip"));
+    stub.appendChild(el("div", "total-sub", "together, round trip"));
 
     pass.append(main, stub);
     return pass;
@@ -427,7 +452,9 @@
     const sort = $("#sort").value;
     const budget = parseFloat($("#budget").value);
     const q = $("#q").value.trim().toLowerCase();
-    let rows = state.rows.filter((r) => !state.wkFilter || r.wk.dep === state.wkFilter);
+    // a weekend chip shows only trips on that exact weekend
+    let rows = state.rows.filter((r) => !state.wkFilter || (r.wk.dep === state.wkFilter && !r.idea));
+    if ($("#view").value === "exact") rows = rows.filter((r) => !r.idea);
     if (budget > 0) rows = rows.filter((r) => r.total <= budget);
     if (q) {
       rows = rows.filter((r) => {
