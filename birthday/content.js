@@ -264,7 +264,7 @@ Also, apologies for getting her number behind your back (and for you finding out
 
 I just wanted to write a little about the strength and composure I've seen in you through the obstacles in your life, like family stuff, health stuff, and most recently the job stuff. I know you were in a rough spot when it first happened, and the emotions behind it aren't linear. But I want you to know I'm so impressed with how diligent you are in applying, how much you try, and how much effort you put into working toward it. When you get knocked down, you find some way to keep going, and I'm so proud of you.
 
-Even without having everything figured out on your end, you never let it stop you from being happy for others and being there for people when they need you, and that's such a valuable trait. And it's not just your own hardships. You pick me up too whenever I'm down about work or was stressed about exam prep. I'm right here by your side through this and any other obstacles that come our way.
+Even without having everything figured out on your end, you never let it stop you from being happy for others and being there for people when they need you, and that's such a valuable trait. And it's not just your own hardships. You pick me up too whenever I'm down about work or stressed about exam prep. I'm right here by your side through this and any other obstacles that come our way.
 
 I admire your resilience so much, and with you in my life, I'm positive we can overcome anything that comes our way. I'm so excited to see what life has in store for us.`,
     teaser: "Tomorrow: something I admire about you.",
@@ -300,10 +300,18 @@ So yes, "I found the one I love" <3`,
     // Dec 20th
     day: 16,
     kicker: "Day 16",
-    title: "Coming soon",
-    reason: `Coming soon...`,
-    teaser: "Tomorrow: keep the main thing the main thing",
-    sample: true,
+    title: "Seva & satsang",
+    photo: { src: "media/photos/sevaAndSatsang.jpg", caption: "probably glad the paint came off LOL" },
+    reason: `Satsang is such a cornerstone of both of our lives, and it's honestly so nice knowing we're in the same boat when it comes to it. We do similar seva, and I really appreciate how we're able to help each other out when we're going through the rough points in it. Having someone who just gets it without me having to explain everything does mean a lot.
+
+One thing that I'll always remember is that before we met up for the first time, you took it upon yourself to go do site seva. Just the fact that you wanted to do that, for an entire week, shows how big of a role seva and satsang play in your life. And I honestly admire how well you handle all of your seva too. You juggle so many different hats and somehow stay so cool, calm and collected through all of it, and I really give you props for that. It's something I genuinely do respect about you and hope to learn from.
+
+It also makes me so happy knowing that the morals and values we were raised with are present in both of us and in both of our families. Both our families being so involved in mandir is something I really love about our connection too. I know we both still have a lot to work on, but I'm so excited to keep growing together, not just in life but in our satsang too.
+
+And ofc I'm so excited to do arti with your dad one day and keep him company LOL, no matter how slow he sings. Don't worry, I won't leave him all alone and hopefully get some brownie points in that department hehe.
+
+I see satsang flowing through so many of my friends' relationships and family, and I'm so excited to get to experience that with you. I love that we were able to find each other, even if Prit thinks we got the "premium version" of FERA since we were both RCTLs LOL.`,
+    teaser: "Tomorrow: keep the main thing the main thing.",
   },
   {
     // Dec 21st
@@ -311,6 +319,7 @@ So yes, "I found the one I love" <3`,
     kicker: "Day 17",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: ready... set... go!",
     sample: true,
   },
   {
