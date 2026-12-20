@@ -75,7 +75,11 @@
   const pct = Math.round((passed / exams.length) * 100);
   $("#fcas-summary").textContent = S.fcas
     ? `All ${exams.length} exams done. Fellow of the Casualty Actuarial Society. 🎉`
-    : `${passed} of ${exams.length} exams passed (${pct}%). ${exams.find((e) => e.status === "awaiting") ? "Waiting on a result, with one more to go after that." : ""}`;
+    : `${passed} of ${exams.length} exams passed (${pct}%). ${(() => {
+        const left = exams.filter((e) => e.status !== "passed");
+        if (left.some((e) => e.status === "awaiting")) return "Waiting on a result.";
+        return left.length === 1 ? `One to go: ${left[0].name}.` : "";
+      })()}`;
   // width of fill = center of last passed stop
   function setFill() {
     const n = exams.length;

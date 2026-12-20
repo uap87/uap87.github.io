@@ -101,7 +101,7 @@ window.SITE = {
     { name: "Exam 5",      status: "passed",   date: "Oct 2022" },
     { name: "Exam 6",      status: "passed",   date: "May 2024", milestone: "ACAS" },
     { name: "Exam 7",      status: "passed",   date: "Apr 2026" },
-    { name: "Exam 8",      status: "awaiting", date: "Oct 2026" },
+    { name: "Exam 8",      status: "passed",   date: "Oct 2026" },
     { name: "Exam 9",      status: "upcoming", date: "TBD",      milestone: "FCAS" }
   ],
   fcas: false,
