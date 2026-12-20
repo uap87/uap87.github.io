@@ -51,6 +51,25 @@
     }
   }
 
+  // The map data draws some countries together with far-away overseas territories
+  // (France includes French Guiana in South America). Split those pieces off into
+  // their own unvisited shapes so only the mainland lights up.
+  const OVERSEAS = [
+    { of: "250", id: "254", name: "French Guiana", test: ([lon, lat]) => lon < -30 && lat < 15 }
+  ];
+  function splitOverseas(feats) {
+    const out = [];
+    for (const f of feats) {
+      const rule = OVERSEAS.find((r) => r.of === String(f.id));
+      if (!rule || f.geometry.type !== "MultiPolygon") { out.push(f); continue; }
+      const home = [], away = [];
+      for (const poly of f.geometry.coordinates) (rule.test(poly[0][0]) ? away : home).push(poly);
+      out.push({ ...f, geometry: { type: "MultiPolygon", coordinates: home } });
+      if (away.length) out.push({ type: "Feature", id: rule.id, properties: { name: rule.name }, geometry: { type: "MultiPolygon", coordinates: away } });
+    }
+    return out;
+  }
+
   // animate flight paths + pins (also replayed each time the section scrolls back in)
   function playArcs() {
     const d3 = window.d3, root = d3.select(svg);
@@ -73,8 +92,8 @@
     hideTip();
 
     if (view === "world") {
-      const feats = topojson.feature(data.world, data.world.objects.countries).features
-        .filter((f) => f.properties.name !== "Antarctica");
+      const feats = splitOverseas(topojson.feature(data.world, data.world.objects.countries).features
+        .filter((f) => f.properties.name !== "Antarctica"));
       const proj = d3.geoNaturalEarth1().fitExtent([[10, 10], [W - 10, H - 10]], { type: "FeatureCollection", features: feats });
       const path = d3.geoPath(proj);
       root.append("g").selectAll("path").data(feats).join("path")
