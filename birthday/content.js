@@ -317,10 +317,16 @@ I see satsang flowing through so many of my friends' relationships and family, a
     // Dec 21st
     day: 17,
     kicker: "Day 17",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "Your competitiveness",
+    photo: { src: "media/photos/competitiveness.jpg", caption: "" },
+    reason: `Another thing I love about you is how competitive you can be. From the very first time we met up, you were in it to win it at the Spy Museum in NYC, and I loved competing with you off the rip. It kept things exciting and lighthearted, and it made me realize things would never get boring with you, because no matter what we're doing, you're gonna give it your all.
+
+And it's not even just physical games. It's board games at the cafe we went to, or game night with your friends. I love how competitive you and your friends get, it makes those nights so much more fun. I'm glad I was able to gain some brownie points with them with how I played hehe and I'm very excited for more game nights in the future. Even the GamePigeon games we play, where you wipe the floor with me in every single word-based game LOL. The little frustration whenever you lose and the gloating whenever you win is honestly something I enjoy hahah. I'm sorry for beating you so much at Connect 4 though (can't help myself there :) hehe).
+
+I appreciate getting to spend time together and compete with you, because I think a little healthy competition is always a good thing (gotta stay on my toes), and I love that you always give me a run for my money hahah. Here's to many more games (and losses for you) for the rest of our lives.
+
+P.S. It doesn't matter how many times you beat me btw, because we all know I already won by having you in my life <3`,
     teaser: "Tomorrow: ready... set... go!",
-    sample: true,
   },
   {
     // Dec 22nd
@@ -328,6 +334,7 @@ I see satsang flowing through so many of my friends' relationships and family, a
     kicker: "Day 18",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: your happy place",
     sample: true,
   },
   {
