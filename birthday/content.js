@@ -332,10 +332,14 @@ P.S. It doesn't matter how many times you beat me btw, because we all know I alr
     // Dec 22nd
     day: 18,
     kicker: "Day 18",
-    title: "Coming soon",
-    reason: `Coming soon...`,
-    teaser: "Tomorrow: your happy place",
-    sample: true,
+    title: "Your happy place",
+    photo: { src: "media/photos/sleep.jpg", caption: "" },
+    reason: `I love how your happiest place is under your blanket in your bed, all cozied up. It shows that the simplest things in life make you just as happy as the bigger things.
+
+There are days when you're running around ALL day doing a whole bunch, but once you finally get into bed for the night after changing, you get this cute little smile that creeps across your face, and I love it so much. It's honestly one of my favorite things to witness.
+
+Obviously right now we're long distance and I only get to see it over call, but I get so excited to see it in person too, when we're cuddled up and you're just smiling at me. I cannot wait until the distance is over one day and I get to wake up to that amazing smile every single day <3`,
+    teaser: "Tomorrow: best read lying down.",
   },
   {
     // Dec 23rd
@@ -343,6 +347,7 @@ P.S. It doesn't matter how many times you beat me btw, because we all know I alr
     kicker: "Day 19",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: it's the thought that counts",
     sample: true,
   },
   {
