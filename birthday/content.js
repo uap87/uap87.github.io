@@ -345,10 +345,13 @@ Obviously right now we're long distance and I only get to see it over call, but 
     // Dec 23rd
     day: 19,
     kicker: "Day 19",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "How thoughtful you are",
+    reason: `I love how thoughtful you are, especially when it comes to noticing the little changes in my emotions and feelings. When something excites me, like when the Sixers do well or something happens at work, you immediately tune in and listen to everything I have to say. And on the other side of things, when something gets me down, like when that one movie reminded me of my Baa and I started tearing up, or when I get overwhelmed, you notice the change in my tone or my face right away and ask me about it, or you're just there to listen and be there for me.
+
+I also appreciate you planning activities for us that I'd like and asking me what I want to do when we meet up. And I know I told you I wanna eat where you wanna eat (which is still true), but I do want to acknowledge that you adjusting to my needs food-wise is so thoughtful too, and I really appreciate it.
+
+Obviously everyone wants to be loved the way they need right away, but it's always a hard ask for someone to just know what you need without you saying it. So I also really appreciate you listening when I tell you I need reassurance or need something from you. Going out of your way to make me feel loved in that way is thoughtful in itself. I hope I can do that for you too, and love you in the way you deserve and more <3`,
     teaser: "Tomorrow: it's the thought that counts",
-    sample: true,
   },
   {
     // Dec 24th
@@ -356,6 +359,7 @@ Obviously right now we're long distance and I only get to see it over call, but 
     kicker: "Day 20",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: the hardest to put into words."
     sample: true,
   },
   {
