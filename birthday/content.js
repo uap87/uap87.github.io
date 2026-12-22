@@ -359,7 +359,7 @@ Obviously everyone wants to be loved the way they need right away, but it's alwa
     kicker: "Day 20",
     title: "Coming soon",
     reason: `Coming soon...`,
-    teaser: "Tomorrow: the hardest to put into words."
+    teaser: "Tomorrow: the hardest to put into words.",
     sample: true,
   },
   {
