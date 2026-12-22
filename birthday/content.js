@@ -318,7 +318,7 @@ I see satsang flowing through so many of my friends' relationships and family, a
     day: 17,
     kicker: "Day 17",
     title: "Your competitiveness",
-    photo: { src: "media/photos/competitiveness.jpg", caption: "" },
+    photo: { src: "media/photos/competitiveness.jpg", caption: "teamwork makes the dream work" },
     reason: `Another thing I love about you is how competitive you can be. From the very first time we met up, you were in it to win it at the Spy Museum in NYC, and I loved competing with you off the rip. It kept things exciting and lighthearted, and it made me realize things would never get boring with you, because no matter what we're doing, you're gonna give it your all.
 
 And it's not even just physical games. It's board games at the cafe we went to, or game night with your friends. I love how competitive you and your friends get, it makes those nights so much more fun. I'm glad I was able to gain some brownie points with them with how I played hehe and I'm very excited for more game nights in the future. Even the GamePigeon games we play, where you wipe the floor with me in every single word-based game LOL. The little frustration whenever you lose and the gloating whenever you win is honestly something I enjoy hahah. I'm sorry for beating you so much at Connect 4 though (can't help myself there :) hehe).
@@ -333,7 +333,7 @@ P.S. It doesn't matter how many times you beat me btw, because we all know I alr
     day: 18,
     kicker: "Day 18",
     title: "Your happy place",
-    photo: { src: "media/photos/sleep.jpg", caption: "" },
+    photo: { src: "media/photos/sleep.jpg", caption: "my favorite thing to sleep to and wake up to :)" },
     reason: `I love how your happiest place is under your blanket in your bed, all cozied up. It shows that the simplest things in life make you just as happy as the bigger things.
 
 There are days when you're running around ALL day doing a whole bunch, but once you finally get into bed for the night after changing, you get this cute little smile that creeps across your face, and I love it so much. It's honestly one of my favorite things to witness.
