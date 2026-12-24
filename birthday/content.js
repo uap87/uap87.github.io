@@ -357,10 +357,22 @@ Obviously everyone wants to be loved the way they need right away, but it's alwa
     // Dec 24th
     day: 20,
     kicker: "Day 20",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "How you make me feel",
+    photo: { src: "media/photos/makeMeFeel.jpg", caption: "you deserve all the flowers in the world <3" },
+    reason: `Okay so this is probably not fully encompassing all of my feelings because how do you put into exact words how someone as amazing as you makes me feel haha. But I'm gonna try.
+
+You make me feel comfortable. From that very first trip to New York I felt like I could just be myself around you, and that feeling has never gone away. I don't have to put on a show or be anything other than me, and I didn't realize how rare that was until I found it with you. You love me for who I am and I appreciate that.
+
+You make me feel calm. You know how much I overthink at times and make things way bigger in my head than they need to be, and somehow you're always the one who makes it all feel lighter whenever I bring it up to you. Even just hearing your voice or seeing your smile on call after a long day makes everything disappear.
+
+You make me feel seen. You notice when something's off before I even say it, you remember the little things from all of my yapping sessions LOL, and you love me through the stuff I'm insecure about instead of making me feel bad for it. I appreciate you for noticing me even when I might not have the courage to say things or am hard on myself.
+
+You make me feel happy. Like genuinely happy. A bad day can literally disappear the second I see you smiling or giggling on FaceTime, and the days leading up to seeing you in person are some of my favorite days because I know what's waiting for me on the other side of that flight.
+
+And honestly, overall, you make me feel like the best version of myself. I like who I am when I'm around you. You push me, you believe in me, and you make me want to be better, not because you expect it but because you deserve it :).
+
+So yeah, I still don't think I did it justice describing how you make me feel, but I hope you know that every single day, you make me feel so loved. And I hope I can make you feel the same <3.`,
     teaser: "Tomorrow: the hardest to put into words.",
-    sample: true,
   },
   {
     // Dec 25th
@@ -368,6 +380,7 @@ Obviously everyone wants to be loved the way they need right away, but it's alwa
     kicker: "Day 21",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: HO HO HO...",
     sample: true,
   },
   {
