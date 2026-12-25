@@ -378,10 +378,16 @@ So yeah, I still don't think I did it justice describing how you make me feel, b
     // Dec 25th
     day: 21,
     kicker: "Day 21",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "Merry Christmas!",
+    photo: { src: "media/photos/christmas.jpg", caption: "our first christmas :)" },
+    reason: `Merry Christmas Suli!! This year is technically our first Christmas as a couple, even though we're on opposite sides of the world :(. One thing I love is how much we both love Christmas time and the holidays. Obviously there's loads to celebrate this time of year, like Christmas ofc, Hanukkah, Kwanzaa... oh yea, and ofc your birthday!! Officially 6 days away, and I can't believe you've already gotten through so many of your letters.
+
+I want to dedicate this letter to all the future Christmases we'll get to spend together hehe. I truly loved going to the Christmas market, seeing the tree lighting, and having hot chocolate with you on our first trip. I even loved ice skating (I only fell once LOL) and doing all the other winter activities with you on my second trip to Toronto.
+
+I know we've had a couple convos about where we'd spend future Christmases, and I'm sure we'll come to an agreement, but what matters most is that we're together and get to spend it with either family ◡̈. I love spending the holidays cozied up watching Christmas movies with hot chocolate while it's snowing outside, and I'm so excited to make those memories with you.
+
+But for now, I hope the heat in India isn't bumming you out too much, and I hope you're getting excited to celebrate your birthday in just 6 days!!! I love youu <3`,
     teaser: "Tomorrow: HO HO HO...",
-    sample: true,
   },
   {
     // Dec 26th
@@ -389,6 +395,7 @@ So yeah, I still don't think I did it justice describing how you make me feel, b
     kicker: "Day 22",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: page 22 of 26.",
     sample: true,
   },
   {
