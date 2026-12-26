@@ -36,6 +36,7 @@ My personal site. Plain HTML, CSS and JavaScript, with nothing to install or bui
 | `assets/js/places.js` | Lookup table of countries and states |
 | `assets/js/site.js` | Typing effect, scroll animations |
 | `assets/js/map.js`, `passport.js` | Travel map and passport stamps |
+| `assets/js/risk.js` | The "Price this risk" game (deals are at the top) |
 | `assets/js/field.js` | Particle background and themes |
 | `assets/js/secrets.js`, `terminal.js` | Hidden features and the terminal |
 | `assets/css/site.css` | How it looks |

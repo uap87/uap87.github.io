@@ -76,6 +76,7 @@ window.SITE = {
     { type: "about",   title: "About",        menu: "about",   show: true },
     { type: "resume",  title: "Resume",       menu: "resume",  show: true },
     { type: "fcas",    title: "Road to FCAS", menu: "fcas",    show: true },
+    { type: "risk",    title: "Price this risk", menu: "risk", show: true },
     { type: "travel",  title: "Travel log",   menu: "travel",  show: true },
     { type: "contact", title: "Say hi",       menu: "contact", show: true }
   ],
@@ -210,6 +211,12 @@ window.SITE = {
   /* ---------- 7. CONTACT ---------- */
   contact: {
     text: "Want to talk actuarial tech or travel plans, or argue about pizza? My inbox is open."
+  },
+
+
+  // The intro to the "Price this risk" game. The deals are at the top of risk.js.
+  riskGame: {
+    intro: "I started my career pricing deals a bit like these, minus the pizza ovens. Now you try. You're the reinsurer: name a price, then see if you survive 1,000 years. Too low and you go broke. Too high and the client walks."
   },
 
 

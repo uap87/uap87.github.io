@@ -118,6 +118,8 @@
         `<li class="${esc(c.status)}"><span class="mark">${label[c.status] || "○"}</span> ${esc(c.name)} <span class="dt">${esc(c.date)}</span></li>`).join("")}</ul></div>` : ""}`;
     },
 
+    risk: () => `<p class="sub">${rich((S.riskGame || {}).intro)}</p><div id="risk-game"></div>`,
+
     travel: () => `
       <div class="travel-head">
         <div class="stats mono" id="travel-stats"></div>

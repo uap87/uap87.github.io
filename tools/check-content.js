@@ -50,7 +50,7 @@
     if (!Array.isArray(x.points)) say("Resume entry " + quote(x.title) + " needs a points list, even an empty one: points: []");
   });
 
-  var types = ["about", "resume", "fcas", "travel", "contact", "text", "cards"], single = types.slice(0, 5), ids = {};
+  var types = ["about", "resume", "fcas", "risk", "travel", "contact", "text", "cards"], single = types.slice(0, 6), ids = {};
   S.sections.forEach(function (s) {
     var id = s.id || s.type;
     if (types.indexOf(s.type) < 0) say("Section " + quote(s.title) + " has the type " + quote(s.type) + ". Use one of: " + types.join(", ") + ".");
