@@ -6,7 +6,7 @@
   const body = document.getElementById("term-body");
   const form = document.getElementById("term-form");
   const input = document.getElementById("term-input");
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const { esc, fill, rich, countries, sections } = window.Site;
   const history = [];
   let hi = 0, lastFocus = null, greeted = false;
 
@@ -18,12 +18,10 @@
     body.scrollTop = body.scrollHeight;
   }
 
-  const FILES = {
-    "about.txt": () => `Actuary by training, developer by habit.\nI build reinsurance pricing software in C# at Guy Carpenter,\nand backend actuarial tools that AI agents can call through MCP.\nNYU Math + CS. ACAS, MAAA. One exam away from FCAS.`,
-    "pizza.txt": () => `🍕 pizza rankings (peer-reviewed, sample size: large)\n  1. L'Antica Pizzeria da Michele, Naples, Italy   ★★★★★\n  2. ...everything else is fighting for 2nd\n\n<span class="dim">tip: type "pizza" anywhere on the page.</span>`,
-    "secrets.txt": () => window.Secrets.report(),
-    ".plan": () => `[x] ACAS\n[x] Exam 7\n[x] Exam 8\n[ ] Exam 9\n[ ] FCAS\n[ ] 20 countries\n[ ] skydive #2\n[ ] all 50 states`
-  };
+  // text files come from data.js; secrets.txt is live
+  const FILES = { "secrets.txt": () => window.Secrets.report() };
+  for (const [name, lines] of Object.entries(S.terminalFiles || {})) FILES[name] = () => lines.map(rich).join("\n");
+  const NO_FCAS = !window.Site.hasSection("fcas"), NO_TRAVEL = !window.Site.hasSection("travel");
 
   const COMMANDS = {
     help: () => `available commands:\n` + [
@@ -39,15 +37,15 @@
       ["theme <name>", window.Field.themes.join(" | ")],
       ["secrets [reset]", "easter-egg progress"],
       ["clear / exit", "tidy up"]
-    ].map(([c, d]) => `  <span class="acc">${c.padEnd(20)}</span>${d}`).join("\n") +
+    ].filter(([c]) => !(NO_FCAS && c === "exams") && !(NO_TRAVEL && c.startsWith("travel"))).map(([c, d]) => `  <span class="acc">${c.padEnd(20)}</span>${d}`).join("\n") +
       `\n\n<span class="dim">…and a few commands that aren't listed. 😉</span>`,
 
-    whoami: () => `guest. but the site belongs to <span class="acc">${esc(S.name)}, ${esc(S.creds)}</span>\n${esc(S.role)}. Actuary × coder × traveler.`,
-    about: () => FILES["about.txt"](),
+    whoami: () => `guest. but the site belongs to <span class="acc">${esc(fill("{name}, {credentials}"))}</span>\n${esc(S.role)}. Actuary × coder × traveler.`,
+    about: () => (FILES["about.txt"] ? FILES["about.txt"]() : rich(S.about.intro)),
 
     resume: () => S.experience.map((x) =>
       `<span class="acc">${esc(x.when)}</span>  ${esc(x.title)} @ ${esc(x.org)}\n` +
-      x.points.slice(0, 2).map((p) => `    • ${esc(p)}`).join("\n")
+      x.points.slice(0, 2).map((p) => `    • ${rich(p)}`).join("\n")
     ).join("\n\n") + (S.resumePdf ? `\n\n<a href="${esc(S.resumePdf)}" download>download PDF ↓</a>` : `\n\n<span class="dim">full details: scroll to the resume section, or type "goto resume"</span>`),
 
     skills: () => Object.entries(S.skills).map(([k, v]) => `<span class="acc">${esc(k)}:</span> ${v.map(esc).join(", ")}`).join("\n"),
@@ -57,24 +55,25 @@
       const passed = S.exams.filter((e) => e.status === "passed").length;
       const bar = "█".repeat(passed) + "░".repeat(S.exams.length - passed);
       return S.exams.map((e) => `  ${icon[e.status]} ${e.name.padEnd(10)} ${e.date.padEnd(10)} ${e.milestone ? `<span class="acc">→ ${e.milestone}</span>` : ""}`).join("\n") +
-        `\n\n  [${bar}] ${passed}/${S.exams.length}` + (S.fcas ? "  FCAS ✓ 🎉" : "  FCAS loading…");
+        `\n\n  [${bar}] ${passed}/${S.exams.length}` + (window.Site.hasCredential("FCAS") ? "  FCAS ✓ 🎉" : "  FCAS loading…");
     },
 
     travel: (arg) => {
       const v = arg === "usa" || arg === "us" || arg === "states" ? "usa" : "world";
       if (window.TravelMap) window.TravelMap.show(v);
       if (v === "usa") return `${S.states.length}/50 states:\n` + [...S.states].sort().map((n) => `  ${n}`).join("\n");
-      return `${S.countries.length} countries (${((S.countries.length / 195) * 100).toFixed(1)}% of the world):\n` +
-        [...S.countries].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `  ${c.name}`).join("\n") +
+      return `${countries.length} countries (${((countries.length / 195) * 100).toFixed(1)}% of the world):\n` +
+        [...countries].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `  ${c.name}`).join("\n") +
         `\n\n<span class="dim">try "travel usa" too.</span>`;
     },
 
-    contact: () => `  email     <a href="mailto:${S.links.email}">${S.links.email}</a>\n  linkedin  <a href="${S.links.linkedin}" target="_blank" rel="noopener">${S.links.linkedin.replace("https://www.", "")}</a>\n  github    <a href="${S.links.github}" target="_blank" rel="noopener">${S.links.github.replace("https://", "")}</a>\n  instagram <a href="${S.links.instagram}" target="_blank" rel="noopener">${S.links.instagram.replace("https://www.", "")}</a>`,
+    contact: () => [["email", "mailto:" + S.email, S.email], ...S.links.map((l) => [l.label.toLowerCase(), l.url, l.url.replace(/^https?:\/\/(www\.)?/, "")])]
+      .map(([n, url, text]) => `  ${esc(n.padEnd(10))}<a href="${esc(url)}"${url.startsWith("http") ? ` target="_blank" rel="noopener"` : ""}>${esc(text)}</a>`).join("\n"),
     socials: () => COMMANDS.contact(),
 
     ls: (arg) => arg === "-a" || arg === "-la"
-      ? `.  ..  .plan  about.txt  pizza.txt  secrets.txt`
-      : `about.txt  pizza.txt  secrets.txt`,
+      ? [".", "..", ...Object.keys(FILES).sort()].map(esc).join("  ")
+      : Object.keys(FILES).filter((f) => !f.startsWith(".")).sort().map(esc).join("  "),
     cat: (arg) => {
       if (!arg) return `usage: cat <file>`;
       if (FILES[arg]) return FILES[arg]();
@@ -87,8 +86,8 @@
     },
 
     goto: (arg) => {
-      const el = arg && document.getElementById(arg);
-      if (!el) return `goto: try one of about | resume | fcas | travel | contact`;
+      const el = arg && sections.some((s) => s.id === arg) && document.getElementById(arg);
+      if (!el) return `goto: try one of ${sections.map((s) => esc(s.id)).join(" | ")}`;
       close(); el.scrollIntoView({ behavior: "smooth" }); return "";
     },
 
@@ -123,6 +122,11 @@
     hello: () => `hey 👋 thanks for stopping by.`,
     hi: () => COMMANDS.hello()
   };
+
+  // commands follow what's switched on in data.js
+  for (const k of ["pizza", "skydive", "passport"]) if (!window.Site.secretOn(k)) delete COMMANDS[k];
+  if (NO_FCAS) delete COMMANDS.exams;
+  if (NO_TRAVEL) delete COMMANDS.travel;
 
   function run(raw) {
     const line = raw.trim();

@@ -1,11 +1,33 @@
-/* ------------------------------------------------------------------
-   SITE CONTENT — edit this file to update the site.
-   Everything (resume, exams, travel map, terminal) reads from here.
-------------------------------------------------------------------- */
+/* ==================================================================
+   YOUR WEBSITE'S CONTENT: this is the only file you need to edit.
+
+   Rules of thumb
+   - Text goes inside "double quotes", with a comma after each item.
+   - For a link inside a sentence, write [the words](https://the-link.com)
+   - These fill themselves in, anywhere in your text:
+       {countries}   how many countries are listed below
+       {states}      how many states are listed below
+       {examsPassed} {examsTotal}   counted from the exam list
+       {fcasStatus}  "one exam away from FCAS", "now an FCAS", ...
+       {name} {credentials}
+   - When you're done:  sh tools/prepare.sh   (finds mistakes, see README)
+================================================================== */
 window.SITE = {
+
+  /* ---------- 1. THE BASICS (top of the page) ---------- */
   name: "Udit Patel",
-  creds: "ACAS, MAAA",
+  greeting: "hello, world. i'm",
   role: "Product Actuary @ Guy Carpenter",
+
+  // The badges under your name. The FCAS flag on the exam track also turns
+  // on by itself once FCAS is listed here. When that day comes, add:
+  //   { short: "FCAS", full: "Fellow of the Casualty Actuarial Society" },
+  credentials: [
+    { short: "ACAS", full: "Associate of the Casualty Actuarial Society" },
+    { short: "MAAA", full: "Member of the American Academy of Actuaries" }
+  ],
+
+  // The line that types itself out.
   tagline: [
     "pricing risk",
     "writing C#",
@@ -14,20 +36,71 @@ window.SITE = {
     "eating pizza (research purposes)"
   ],
 
-  // Optional: path to a photo, e.g. "images/me.jpg". Leave "" to hide the slot.
-  photo: "",
+  email: "pateludit87@gmail.com",
 
-  // Optional: path to a public resume PDF, e.g. "assets/Udit_Patel_Resume.pdf".
-  // Leave "" to hide the download button. (Strip phone/address before publishing!)
-  resumePdf: "",
+  // Icons available: linkedin, github, instagram, link (for anything else).
+  // The email icon is added for you.
+  links: [
+    { label: "LinkedIn",  icon: "linkedin",  url: "https://www.linkedin.com/in/pateludit87/" },
+    { label: "GitHub",    icon: "github",    url: "https://github.com/uap87" },
+    { label: "Instagram", icon: "instagram", url: "https://www.instagram.com/pateludit87/" }
+  ],
 
-  links: {
-    linkedin: "https://www.linkedin.com/in/pateludit87/",
-    github: "https://github.com/uap87",
-    instagram: "https://www.instagram.com/pateludit87/",
-    email: "pateludit87@gmail.com"
+  // Leave "" to hide. The photo shows in About, the PDF adds a download button.
+  // (Take your phone number and address off the PDF first!)
+  photo: "",       // e.g. "images/me.jpg"
+  resumePdf: "",   // e.g. "assets/Udit_Patel_Resume.pdf"
+
+  // Browser tab, Google results, and the preview when someone shares your link.
+  page: {
+    title: "{name}, {credentials} · Actuary & Coder",
+    description: "Udit Patel: product actuary who writes code, builds pricing tools, and collects passport stamps.",
+    shareText: "Actuary who writes code. Coder who prices risk. Traveler in between."
   },
 
+
+  /* ---------- 2. SECTIONS (order, titles, on/off) ----------
+     - Reorder: move a line up or down. Numbers and the menu follow along.
+     - Hide: change show to false.
+     - Add your own: copy one of these in, above or below any line.
+
+       A plain text section:
+         { type: "text", id: "now", title: "Now", menu: "now", show: true,
+           paragraphs: ["Studying for Exam 9."], bullets: [{ icon: "📚", text: "Reading ..." }] },
+
+       A section of cards, e.g. projects:
+         { type: "cards", id: "projects", title: "Projects", menu: "projects", show: true,
+           cards: [{ title: "My tool", text: "What it does.", url: "https://...", tags: ["C#"] }] },
+  ------------------------------------------------------------- */
+  sections: [
+    { type: "about",   title: "About",        menu: "about",   show: true },
+    { type: "resume",  title: "Resume",       menu: "resume",  show: true },
+    { type: "fcas",    title: "Road to FCAS", menu: "fcas",    show: true },
+    { type: "travel",  title: "Travel log",   menu: "travel",  show: true },
+    { type: "contact", title: "Say hi",       menu: "contact", show: true }
+  ],
+
+
+  /* ---------- 3. ABOUT ---------- */
+  about: {
+    intro: "I'm an actuary who ended up on the software side of the house.",
+    paragraphs: [
+      "I started out pricing reinsurance programs at [Guy Carpenter](https://www.guycarp.com). Now I build the engine underneath. I write C# for a global reinsurance pricing platform, hunt for faster algorithms, and lately build backend actuarial tools that AI agents can call through MCP.",
+      "I studied math and computer science at [NYU](https://www.nyu.edu), earned my ACAS, and I'm {fcasStatus}.",
+      "Outside work, I lead youth programs with [BAPS](https://www.baps.org), travel as much as I can, and cheer far too loudly for the Eagles."
+    ],
+    facts: [
+      { icon: "✈️", text: "{countries} countries, {states} states, and counting" },
+      { icon: "🍕", text: "Best pizza ever: [da Michele](https://www.damichele.net/), Naples" },
+      { icon: "🪂", text: "Jumped out of a plane over Las Vegas, want to do it again" },
+      { icon: "🦅", text: "[#FlyEaglesFly](https://www.philadelphiaeagles.com)" },
+      { icon: "🕸️", text: "Favorite heroes: Spider-Man & the Flash" },
+      { icon: "🏃", text: "Former varsity track athlete" }
+    ]
+  },
+
+
+  /* ---------- 4. RESUME (newest first) ---------- */
   experience: [
     {
       when: "May 2024 — Present",
@@ -89,9 +162,10 @@ window.SITE = {
     "Also speak": ["HTML / CSS", "R", "MATLAB", "PHP", "Assembly"]
   },
 
-  // status: "passed" | "sitting" | "awaiting" | "upcoming"
-  // When a result is out, change that exam's status to "passed".
-  // After Exam 9, also set fcas: true below. The site does the rest.
+
+  /* ---------- 5. EXAMS ----------
+     status: "passed", "sitting" (test day is coming), "awaiting" (waiting
+     for the result) or "upcoming". Counts and wording update themselves. */
   exams: [
     { name: "Exam P",      status: "passed",   date: "May 2019" },
     { name: "Exam FM",     status: "passed",   date: "Aug 2019" },
@@ -104,58 +178,77 @@ window.SITE = {
     { name: "Exam 8",      status: "passed",   date: "Oct 2026" },
     { name: "Exam 9",      status: "upcoming", date: "TBD",      milestone: "FCAS" }
   ],
-  fcas: false,
 
-  home: { name: "Philadelphia", lon: -75.17, lat: 39.95 },
 
-  // id = ISO 3166 numeric code (world map), cc = 2-letter code (flag on passport stamps)
+  /* ---------- 6. TRAVEL ----------
+     Just add the name. The map, flight path, flag, stamps and every count
+     follow. Tiny countries (like Singapore) get a pin but no colored shape. */
+  home: { name: "Philadelphia", country: "United States", lon: -75.17, lat: 39.95 },
+
   countries: [
-    { id: "840", cc: "US", name: "United States", lon: -98, lat: 39 },
-    { id: "826", cc: "GB", name: "United Kingdom", lon: -0.13, lat: 51.5 },
-    { id: "250", cc: "FR", name: "France", lon: 2.35, lat: 48.86 },
-    { id: "380", cc: "IT", name: "Italy", lon: 14.27, lat: 40.85 },
-    { id: "724", cc: "ES", name: "Spain", lon: -3.7, lat: 40.42 },
-    { id: "528", cc: "NL", name: "Netherlands", lon: 4.9, lat: 52.37 },
-    { id: "040", cc: "AT", name: "Austria", lon: 16.37, lat: 48.21 },
-    { id: "356", cc: "IN", name: "India", lon: 72.58, lat: 23.02 },
-    { id: "360", cc: "ID", name: "Indonesia", lon: 115.2, lat: -8.4 },
-    { id: "756", cc: "CH", name: "Switzerland", lon: 7.45, lat: 46.95 },
-    { id: "124", cc: "CA", name: "Canada", lon: -79.38, lat: 43.65 },
-    { id: "352", cc: "IS", name: "Iceland", lon: -21.9, lat: 64.15 },
-    { id: "710", cc: "ZA", name: "South Africa", lon: 18.42, lat: -33.92 },
-    { id: "764", cc: "TH", name: "Thailand", lon: 100.5, lat: 13.75 },
-    { id: "056", cc: "BE", name: "Belgium", lon: 4.35, lat: 50.85 }
+    "United States", "United Kingdom", "France", "Italy", "Spain",
+    "Netherlands", "Austria", "India", "Indonesia", "Switzerland",
+    "Canada", "Iceland", "South Africa", "Thailand", "Belgium"
   ],
 
   states: [
-    "Alabama",
-    "Arizona",
-    "California",
-    "Colorado",
-    "Delaware",
-    "Florida",
-    "Georgia",
-    "Hawaii",
-    "Illinois",
-    "Indiana",
-    "Maryland",
-    "Massachusetts",
-    "Michigan",
-    "Minnesota",
-    "Nevada",
-    "New Hampshire",
-    "New Jersey",
-    "New York",
-    "North Carolina",
-    "Pennsylvania",
-    "South Carolina",
-    "Tennessee",
-    "Texas",
-    "Utah",
-    "Vermont",
-    "Virginia",
-    "Washington",
-    "West Virginia",
-    "Wisconsin"
-  ]
+    "Alabama", "Arizona", "California", "Colorado", "Delaware", "Florida",
+    "Georgia", "Hawaii", "Illinois", "Indiana", "Maryland", "Massachusetts",
+    "Michigan", "Minnesota", "Nevada", "New Hampshire", "New Jersey", "New York",
+    "North Carolina", "Pennsylvania", "South Carolina", "Tennessee", "Texas", "Utah",
+    "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin"
+  ],
+
+
+  /* ---------- 7. CONTACT ---------- */
+  contact: {
+    text: "Want to talk actuarial tech or travel plans, or argue about pizza? My inbox is open."
+  },
+
+
+  /* ---------- 8. COLORS & BACKGROUND ---------- */
+  look: {
+    background: "#07090c",
+    accent: "#5eead4",         // buttons, links, highlights
+    accent2: "#f5b041",        // flight paths, "pending" labels
+    particleColor: "#ffffff",
+    particleSpeed: 1,          // 0.5 = calmer, 2 = faster
+    particleAmount: 1          // 0.5 = half as many, 2 = twice as many
+  },
+
+
+  /* ---------- 9. HIDDEN FEATURES ---------- */
+  // Change any of these to false to switch it off. The counter adjusts.
+  secrets: {
+    pizza: true,
+    skydive: true,
+    eagles: true,
+    spidey: true,      // Spider-Man theme
+    thwip: true,       // web-shooters (needs spidey)
+    flash: true,
+    passport: true,
+    console: true      // the message in the browser's developer tools
+  },
+
+  // Files people can open in the terminal with "cat". One "line" per row; add
+  // your own the same way. A name starting with a dot only shows in "ls -a".
+  terminalFiles: {
+    "about.txt": [
+      "Actuary by training, developer by habit.",
+      "I build reinsurance pricing software in C# at Guy Carpenter,",
+      "and backend actuarial tools that AI agents can call through MCP.",
+      "NYU Math + CS. {credentials}. I'm {fcasStatus}."
+    ],
+    "pizza.txt": [
+      "🍕 pizza rankings (peer-reviewed, sample size: large)",
+      "  1. L'Antica Pizzeria da Michele, Naples, Italy   ★★★★★",
+      "  2. ...everything else is fighting for 2nd"
+    ],
+    ".plan": [
+      "{examChecklist}",
+      "[ ] 20 countries",
+      "[ ] skydive #2",
+      "[ ] all 50 states"
+    ]
+  }
 };

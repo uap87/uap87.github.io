@@ -129,14 +129,14 @@ main, .topbar, .footer { position: relative; z-index: 1; }
 }
 .panel.in { opacity: 1; transform: none; }
 /* staggered children: replay every time a panel scrolls in */
-.panel .section-title, .panel .timeline > li, .panel .stop, .panel .facts li, .panel .place-list li, .panel .about-text > p, .panel .skills > div {
+.panel .section-title, .panel .timeline > li, .panel .stop, .panel .facts li, .panel .card, .panel .place-list li, .panel .about-text > p, .panel .skills > div {
   opacity: 0; transform: translateY(14px);
   transition: opacity .5s ease, transform .5s ease;
   transition-delay: calc(var(--i, 0) * 60ms + 120ms);
 }
 .panel .section-title { transform: translateX(-18px); transition-delay: 60ms; }
 .panel .stop { transform: scale(.6); }
-.panel.in .section-title, .panel.in .timeline > li, .panel.in .stop, .panel.in .facts li, .panel.in .place-list li, .panel.in .about-text > p, .panel.in .skills > div {
+.panel.in .section-title, .panel.in .timeline > li, .panel.in .stop, .panel.in .facts li, .panel.in .card, .panel.in .place-list li, .panel.in .about-text > p, .panel.in .skills > div {
   opacity: 1; transform: none;
 }
 .panel .place-list li { transition-delay: calc(var(--i, 0) * 25ms + 200ms); }
@@ -237,7 +237,17 @@ p { color: #c4c9d0; }
 .place-list li:hover, .place-list li.hot { border-color: var(--accent); color: var(--text); }
 .place-list li small { color: var(--muted); margin-left: 6px; }
 
-.contact { text-align: center; }
+.contact-section { text-align: center; }
+
+/* Cards (e.g. projects) */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; background: rgba(255, 255, 255, 0.02); }
+.card h3 { margin: 0 0 6px; font: 700 18px var(--display); }
+.card p { margin: 0 0 10px; font-size: 15.5px; }
+
+/* Mistakes found in data.js (only ever shown on your own computer) */
+.problems { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: 460px; max-height: 60vh; overflow: auto; padding: 14px 18px; font-size: 13px; background: #2a1113; border: 1px solid #e5484d; border-radius: 10px; }
+.problems ul { margin: 8px 0 0; padding-left: 18px; }
 
 /* Footer */
 .footer {
@@ -339,5 +349,5 @@ body.thud main { transform: translateY(2px); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .panel, .panel .section-title, .panel .timeline > li, .panel .stop, .panel .facts li, .panel .place-list li, .panel .about-text > p, .panel .skills > div { opacity: 1; transform: none; }
+  .panel, .panel .section-title, .panel .timeline > li, .panel .stop, .panel .facts li, .panel .card, .panel .place-list li, .panel .about-text > p, .panel .skills > div { opacity: 1; transform: none; }
 }

@@ -11,6 +11,9 @@
     passport: { name: "Passport stamps", hint: "type the travel document, or stamp the country count" },
     console:  { name: "DevTools whisperer", hint: "for the ones who inspect element" }
   };
+  // switched off in data.js? then it isn't listed, counted or triggered
+  const isOn = (k) => window.Site.secretOn(k) && (k !== "thwip" || window.Site.secretOn("spidey"));
+  for (const k of Object.keys(ALL)) if (k !== "terminal" && !isOn(k)) delete ALL[k];
   const KEY = "uap87.secrets";
   let found = new Set();
   try { found = new Set(JSON.parse(localStorage.getItem(KEY) || "[]").filter((k) => ALL[k])); } catch (e) {}
@@ -79,6 +82,8 @@
     spiderman: () => WORDS.spidey(),
     passport: () => window.Passport && window.Passport.stamp()
   };
+  const SAME_AS = { flyeaglesfly: "eagles", spiderman: "spidey" };
+  for (const w of Object.keys(WORDS)) if (!isOn(SAME_AS[w] || w)) delete WORDS[w];
   let buf = "";
 
   function toggleTheme(t) { window.Field.setTheme(window.Field.theme === t ? "default" : t); }
@@ -122,24 +127,27 @@
       window.addEventListener("devicemotion", onMotion); motionOn = true; return true;
     }).catch(() => false);
   }
-  if (isTouch && window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission !== "function") enableShake(); // Android: no prompt needed
+  const canShake = isTouch && isOn("skydive");
+  if (canShake && window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission !== "function") enableShake(); // Android: no prompt needed
   const shakeBtn = document.getElementById("shake-btn");
-  if (shakeBtn && isTouch) {
+  if (shakeBtn && canShake) {
     shakeBtn.hidden = false;
     shakeBtn.addEventListener("click", () => enableShake().then((ok) =>
       toast(ok ? "📱 now shake your phone…" : "motion access is off. type <b>skydive</b> in the terminal instead.")));
   }
 
   /* For the curious who open DevTools */
-  const css = "color:#5eead4;font:600 14px monospace";
-  console.log("%c\n  ┌─────────────────────────────────┐\n  │  oh hey, you opened DevTools 👋  │\n  └─────────────────────────────────┘", css);
-  console.log("%cCurious? So am I. Run  udit.hello()  to say hi.", "color:#8b939e;font:13px monospace");
-  window.udit = {
-    hello() {
-      unlock("console");
-      return "Hi! 👋 Secret unlocked. The terminal knows a few more tricks. Press ~ on the page.";
-    }
-  };
+  if (isOn("console")) {
+    const css = "color:#5eead4;font:600 14px monospace";
+    console.log("%c\n  ┌─────────────────────────────────┐\n  │  oh hey, you opened DevTools 👋  │\n  └─────────────────────────────────┘", css);
+    console.log("%cCurious? So am I. Run  udit.hello()  to say hi.", "color:#8b939e;font:13px monospace");
+    window.udit = {
+      hello() {
+        unlock("console");
+        return "Hi! 👋 Secret unlocked. The terminal knows a few more tricks. Press ~ on the page.";
+      }
+    };
+  }
 
   renderPill();
   window.Secrets = { unlock, report, reset, toast, words: Object.keys(WORDS), get count() { return found.size; } };

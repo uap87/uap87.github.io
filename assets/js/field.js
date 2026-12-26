@@ -5,8 +5,13 @@
   const ctx = canvas.getContext("2d");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const look = window.SITE.look || {};
+  const hex = /^#[0-9a-f]{6}$/i.test(look.particleColor || "") ? look.particleColor : "#ffffff";
+  const rgb = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(",");
+  const amount = look.particleAmount ?? 1;
+
   const THEMES = {
-    default: { colors: ["#ffffff"], line: "255,255,255", speed: 1 },
+    default: { colors: [hex], line: rgb, speed: look.particleSpeed ?? 1 },
     eagles:  { colors: ["#69be28", "#a5acaf", "#ffffff"], line: "105,190,40", speed: 1 },
     spidey:  { colors: ["#e23636", "#4a7bd8", "#ffffff"], line: "226,54,54", speed: 1, web: true },
     flash:   { colors: ["#ffd400", "#ff9f1c", "#e23636"], line: "255,212,0", speed: 4.5 },
@@ -32,7 +37,7 @@
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    base = Math.round(Math.min(90, Math.max(28, (W * H) / 18000)));
+    base = Math.round(Math.min(90, Math.max(28, (W * H) / 18000)) * Math.min(3, Math.max(0, amount)));
     dots = dots.filter((d) => d.extra || d.die);
     let kept = 0;
     while (kept < base) { dots.push(makeDot()); kept++; }
@@ -194,7 +199,7 @@
   // click empty space: add a few particles (they fade out on their own after a while)
   document.addEventListener("click", (e) => {
     if (isUI(e.target)) return;
-    if (themeName === "spidey" && !reduced) {
+    if (themeName === "spidey" && !reduced && window.Site.secretOn("thwip")) {
       // web-shooters: strands to the nearest dots
       const targets = dots.filter((d) => !d.die)
         .map((d) => [d, Math.hypot(d.x - e.clientX, d.y - e.clientY)])

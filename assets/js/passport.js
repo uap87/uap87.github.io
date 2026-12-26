@@ -2,7 +2,7 @@
    Triggers: type "passport" anywhere, the `passport` terminal command,
    or click/tap the country count in the travel section. */
 (function () {
-  const S = window.SITE;
+  const countries = window.Site.countries;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const INKS = ["var(--accent)", "var(--accent-2)", "#e23636", "#4a7bd8", "#b07cff"];
   let layer = null, timers = [];
@@ -34,7 +34,7 @@
     document.addEventListener("keydown", onKey);
 
     // spread stamps over a loose grid so they don't pile up in one spot
-    const list = [...S.countries].sort(() => Math.random() - 0.5);
+    const list = [...countries].sort(() => Math.random() - 0.5);
     const cols = Math.ceil(Math.sqrt(list.length * (innerWidth / innerHeight)));
     const rows = Math.ceil(list.length / cols);
     list.forEach((c, i) => {
@@ -61,7 +61,7 @@
       if (!layer) return;
       const tag = document.createElement("div");
       tag.className = "stamps-caption mono";
-      tag.textContent = `${S.countries.length} countries and counting · click anywhere to close`;
+      tag.textContent = `${countries.length} countries and counting · click anywhere to close`;
       layer.appendChild(tag);
     }, total + 200));
     timers.push(setTimeout(dismiss, total + 6000));
@@ -70,7 +70,7 @@
 
   // click / tap / Enter on the country count
   const stat = document.getElementById("travel-stats");
-  if (stat) {
+  if (stat && window.Site.secretOn("passport")) {
     stat.addEventListener("click", (e) => { if (e.target.closest(".stat-countries")) stamp(); });
     stat.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".stat-countries")) { e.preventDefault(); stamp(); } });
   }

@@ -1,7 +1,9 @@
 /* Travel map: world view (countries + flight arcs from home) and USA view (states).
    d3 + topojson + map data are lazy-loaded from jsDelivr when the section scrolls into view. */
 (function () {
+  if (!document.getElementById("map")) return; // travel section is hidden
   const S = window.SITE;
+  const countries = window.Site.countries;
   const CDN = {
     d3: "https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js",
     topo: "https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js",
@@ -12,7 +14,7 @@
   const tip = document.getElementById("tooltip");
   const list = document.getElementById("place-list");
   const loading = document.getElementById("map-loading");
-  const visitedIds = new Map(S.countries.map((c) => [c.id, c]));
+  const visitedIds = new Map(countries.filter((c) => c.id).map((c) => [c.id, c]));
   const stateNames = [...S.states].sort();
   const visitedStates = new Set(S.states);
 
@@ -26,7 +28,7 @@
   }
 
   function stats() {
-    const c = S.countries.length, st = stateNames.length;
+    const c = countries.length, st = stateNames.length;
     document.getElementById("travel-stats").innerHTML =
       `<span class="stat-countries" tabindex="0" role="button" aria-label="${c} countries"><b>${c}</b>countries</span><span><b>${st}</b>/ 50 states</span>` +
       `<span title="countries visited ÷ 195"><b>${((c / 195) * 100).toFixed(1)}%</b>world exposure</span>`;
@@ -44,7 +46,7 @@
 
   function renderList() {
     if (view === "world") {
-      const sorted = [...S.countries].sort((a, b) => a.name.localeCompare(b.name));
+      const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
       list.innerHTML = sorted.map((c, i) => `<li style="--i:${i}" data-key="${c.id}">${c.name}</li>`).join("");
     } else {
       list.innerHTML = stateNames.map((n, i) => `<li style="--i:${i}" data-key="${n}">${n}</li>`).join("");
@@ -110,7 +112,7 @@
       // flight arcs from home
       const home = [S.home.lon, S.home.lat];
       const arcs = root.append("g");
-      S.countries.filter((c) => c.id !== "840").forEach((c, i) => {
+      countries.filter((c) => c.name !== S.home.country && c.lon != null).forEach((c, i) => {
         // curved arc drawn in screen space (avoids wrapping across the map edge)
         const [x0, y0] = proj(home), [x1, y1] = proj([c.lon, c.lat]);
         const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, dist = Math.hypot(x1 - x0, y1 - y0);
@@ -184,6 +186,6 @@
       if (!started) return this.init();
       if (view === "world" && data.world) playArcs(); // replay only the flight paths; the map stays drawn
     },
-    show(v) { document.getElementById("travel").scrollIntoView(); this.init().then(() => setView(v)); }
+    show(v) { svg.closest("section").scrollIntoView(); this.init().then(() => setView(v)); }
   };
 })();
