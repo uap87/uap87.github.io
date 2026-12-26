@@ -393,10 +393,15 @@ But for now, I hope the heat in India isn't bumming you out too much, and I hope
     // Dec 26th
     day: 22,
     kicker: "Day 22",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "Your love of reading",
+    reason: `I absolutely admire how much you love reading. I remember when you first told me the crazy number of books you've read, and I'm still astonished every time you say "oh I've read that one" to like every single book haha.
+
+I used to love reading when I was younger, and I know I've lost touch with it because of the sheer amount of other stuff I'm studying, but I hope to get back into it and be able to share that part of your life with you. Or at the very least, get to witness your love of books firsthand. I believe loving someone isn't just about being able to see the world through their eyes, it's about wanting to, and that's exactly what I want to do with you.
+
+I remember how excited you got in the bookstores we went to in NYC and Toronto, writing down the names of the books that caught your eye and telling me all about the ones you'd already read. I know I'll never catch up to you, but I can for sure try :). Plus I'm definitely gonna need to read a lot more if I ever want a chance at beating you in any of those word games haha.
+
+P.S. I know we're only in the first chapter of our relationship and our lives together, but every day I'm excited to turn the page and see what's in store for us next hehe <3`,
     teaser: "Tomorrow: page 22 of 26.",
-    sample: true,
   },
   {
     // Dec 27th
@@ -404,6 +409,7 @@ But for now, I hope the heat in India isn't bumming you out too much, and I hope
     kicker: "Day 23",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: spoilers for the future.",
     sample: true,
   },
   {
