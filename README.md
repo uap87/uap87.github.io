@@ -17,6 +17,7 @@ My personal site. Plain HTML, CSS and JavaScript, with nothing to install or bui
 | --- | --- |
 | Add a country or state | Add its name to `countries` or `states`. The map and every count follow. |
 | Record an exam result | Change that exam's `status` to `"passed"`. |
+| Add a VEE, DISC or other course | Add it to `exams` with `course: true`. |
 | Celebrate FCAS | Mark Exam 9 as passed, then add FCAS to `credentials`. |
 | Add a job | Copy an entry in `experience`, put it at the top. |
 | Reorder sections | Move lines up or down in `sections`. |

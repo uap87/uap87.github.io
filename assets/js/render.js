@@ -21,26 +21,27 @@
   });
 
   const creds = S.credentials.map((c) => c.short);
-  const passed = S.exams.filter((e) => e.status === "passed").length;
-  const left = S.exams.length - passed;
+  const exams = S.exams.filter((e) => !e.course), courses = S.exams.filter((e) => e.course);
+  const passed = exams.filter((e) => e.status === "passed").length;
+  const left = exams.length - passed;
   const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
   const fcasStatus = creds.includes("FCAS") ? "now an FCAS"
     : left === 0 ? "done with every exam on the road to FCAS"
     : `${WORDS[left] || left} exam${left === 1 ? "" : "s"} away from FCAS`;
   // achieved milestones first, then the last few exams, then what's next
   const box = (done, t) => `[${done ? "x" : " "}] ${t}`;
-  const milestones = S.exams.filter((e) => e.milestone).map((e) => e.milestone);
-  const lastDone = S.exams.map((e) => !!e.milestone && creds.includes(e.milestone)).lastIndexOf(true);
+  const milestones = exams.filter((e) => e.milestone).map((e) => e.milestone);
+  const lastDone = exams.map((e) => !!e.milestone && creds.includes(e.milestone)).lastIndexOf(true);
   const examChecklist = [
     ...milestones.filter((m) => creds.includes(m)).map((m) => box(true, m)),
-    ...S.exams.slice(lastDone + 1).map((e) => box(e.status === "passed", e.name)),
+    ...exams.slice(lastDone + 1).map((e) => box(e.status === "passed", e.name)),
     ...milestones.filter((m) => !creds.includes(m)).map((m) => box(false, m))
   ].join("\n");
 
   const VALUES = {
     name: S.name, credentials: creds.join(", "), fcasStatus, examChecklist,
     countries: countries.length, states: S.states.length,
-    examsPassed: passed, examsTotal: S.exams.length
+    examsPassed: passed, examsTotal: exams.length
   };
 
   /* ---- text helpers ---- */
@@ -57,7 +58,7 @@
   const mail = `mailto:${S.email}?subject=Hello`;
 
   window.Site = {
-    countries, exams: S.exams, passed, sections, esc, fill, rich, mail,
+    countries, exams, courses, passed, sections, esc, fill, rich, mail,
     hasCredential: (c) => creds.includes(c),
     secretOn: (k) => !S.secrets || S.secrets[k] !== false,
     hasSection: (type) => sections.some((s) => s.type === type)
@@ -98,21 +99,23 @@
 
     fcas: () => {
       const label = { passed: "✓", awaiting: "?", sitting: "…", upcoming: "" };
-      const total = S.exams.length, rest = S.exams.filter((e) => e.status !== "passed");
+      const total = exams.length, rest = exams.filter((e) => e.status !== "passed");
       const next = rest.some((e) => e.status === "awaiting") ? "Waiting on a result."
         : rest.length === 1 ? `One to go: ${rest[0].name}.` : rest.length === 0 ? "That's all of them!" : "";
       const summary = creds.includes("FCAS") ? `All ${total} exams done. Fellow of the Casualty Actuarial Society. 🎉`
         : `${passed} of ${total} exams passed (${Math.round((passed / total) * 100)}%). ${next}`;
       return `
       <p class="sub" id="fcas-summary">${esc(summary)}</p>
-      <div class="track" id="track" style="--n:${total}"><div class="fill"></div>${S.exams.map((e) => {
+      <div class="track" id="track" style="--n:${total}"><div class="fill"></div>${exams.map((e) => {
         const done = creds.includes(e.milestone);
         return `<div class="stop ${esc(e.status)}" title="${esc(`${e.name}: ${e.status}, ${e.date}`)}">
           ${e.milestone ? `<span class="flag ${done ? "" : "pending"}">${esc(e.milestone)}${done ? " ✓" : ""}</span>` : ""}
           <div class="dot">${label[e.status] ?? ""}</div><div class="ex">${esc(e.name)}</div><div class="dt">${esc(e.date)}</div>
           ${e.status === "awaiting" ? `<div class="dt pend">result pending</div>` : ""}
         </div>`;
-      }).join("")}</div>`;
+      }).join("")}</div>
+      ${courses.length ? `<div class="courses"><h3>Courses &amp; other requirements</h3><ul>${courses.map((c) =>
+        `<li class="${esc(c.status)}"><span class="mark">${label[c.status] || "○"}</span> ${esc(c.name)} <span class="dt">${esc(c.date)}</span></li>`).join("")}</ul></div>` : ""}`;
     },
 
     travel: () => `

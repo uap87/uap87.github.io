@@ -6,7 +6,7 @@
   const body = document.getElementById("term-body");
   const form = document.getElementById("term-form");
   const input = document.getElementById("term-input");
-  const { esc, fill, rich, countries, sections } = window.Site;
+  const { esc, fill, rich, countries, sections, exams, courses } = window.Site;
   const history = [];
   let hi = 0, lastFocus = null, greeted = false;
 
@@ -52,10 +52,11 @@
 
     exams: () => {
       const icon = { passed: `<span class="acc">✓</span>`, awaiting: `<span class="warn">?</span>`, sitting: `<span class="warn">…</span>`, upcoming: " " };
-      const passed = S.exams.filter((e) => e.status === "passed").length;
-      const bar = "█".repeat(passed) + "░".repeat(S.exams.length - passed);
-      return S.exams.map((e) => `  ${icon[e.status]} ${e.name.padEnd(10)} ${e.date.padEnd(10)} ${e.milestone ? `<span class="acc">→ ${e.milestone}</span>` : ""}`).join("\n") +
-        `\n\n  [${bar}] ${passed}/${S.exams.length}` + (window.Site.hasCredential("FCAS") ? "  FCAS ✓ 🎉" : "  FCAS loading…");
+      const passed = exams.filter((e) => e.status === "passed").length;
+      const bar = "█".repeat(passed) + "░".repeat(exams.length - passed);
+      return exams.map((e) => `  ${icon[e.status]} ${e.name.padEnd(10)} ${e.date.padEnd(10)} ${e.milestone ? `<span class="acc">→ ${e.milestone}</span>` : ""}`).join("\n") +
+        `\n\n  [${bar}] ${passed}/${exams.length}` + (window.Site.hasCredential("FCAS") ? "  FCAS ✓ 🎉" : "  FCAS loading…") +
+        (courses.length ? `\n\ncourses & other requirements:\n` + courses.map((c) => `  ${icon[c.status]} ${esc(c.name.padEnd(26))} ${esc(c.date)}`).join("\n") : "");
     },
 
     travel: (arg) => {

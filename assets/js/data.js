@@ -31,7 +31,7 @@ window.SITE = {
   tagline: [
     "pricing risk",
     "writing C#",
-    "building actuarial tools for AI agents",
+    "connecting actuarial tools to AI",
     "chasing passport stamps",
     "eating pizza (research purposes)"
   ],
@@ -85,15 +85,15 @@ window.SITE = {
   about: {
     intro: "I'm an actuary who ended up on the software side of the house.",
     paragraphs: [
-      "I started out pricing reinsurance programs at [Guy Carpenter](https://www.guycarp.com). Now I build the engine underneath. I write C# for a global reinsurance pricing platform, hunt for faster algorithms, and lately build backend actuarial tools that AI agents can call through MCP.",
+      "I started out pricing reinsurance programs at [Guy Carpenter](https://www.guycarp.com). Now I help build the software that does the pricing. I write C# for our global pricing platform, look for ways to make the models run faster, and connect our actuarial tools to an AI assistant so people can use them just by asking.",
       "I studied math and computer science at [NYU](https://www.nyu.edu), earned my ACAS, and I'm {fcasStatus}.",
-      "Outside work, I lead youth programs with [BAPS](https://www.baps.org), travel as much as I can, and cheer far too loudly for the Eagles."
+      "Outside work, I help lead regional youth events with [BAPS](https://www.baps.org), travel as much as I can, and cheer far too loudly for Philly sports."
     ],
     facts: [
       { icon: "✈️", text: "{countries} countries, {states} states, and counting" },
-      { icon: "🍕", text: "Best pizza ever: [da Michele](https://www.damichele.net/), Naples" },
-      { icon: "🪂", text: "Jumped out of a plane over Las Vegas, want to do it again" },
-      { icon: "🦅", text: "[#FlyEaglesFly](https://www.philadelphiaeagles.com)" },
+      { icon: "🍕", text: "Best pizza ever: [L'antica Pizzeria da Michele](https://www.damichele.net/), Naples" },
+      { icon: "🪂", text: "Skydived over Las Vegas, Miami and Switzerland. Jump #4 is pending." },
+      { icon: "🦅", text: "Philly sports, always. [#FlyEaglesFly](https://www.philadelphiaeagles.com)" },
       { icon: "🕸️", text: "Favorite heroes: Spider-Man & the Flash" },
       { icon: "🏃", text: "Former varsity track athlete" }
     ]
@@ -108,10 +108,10 @@ window.SITE = {
       url: "https://www.guycarp.com",
       title: "Product Actuary, AVP",
       where: "Remote",
-      tags: ["C#", "FluentValidation", "MCP", "Pricing systems"],
+      tags: ["C#", "FluentValidation", "AI tools", "Pricing systems"],
       points: [
         "Build and debug a global reinsurance pricing tool in C#, with FluentValidation guarding data integrity.",
-        "Architect backend actuarial code that plugs into the Model Context Protocol (MCP), so AI agents in a proprietary chatbot can run real actuarial tools.",
+        "Connect actuarial tools to an in-house AI chatbot, so it can run real calculations for users.",
         "Research actuarial methods and algorithms to cut model run-times.",
         "Translate between developers and actuaries: pricing needs in, feature specs out.",
         "Lead national and global training so regional teams adopt the standard modeling tools."
@@ -165,18 +165,25 @@ window.SITE = {
 
   /* ---------- 5. EXAMS ----------
      status: "passed", "sitting" (test day is coming), "awaiting" (waiting
-     for the result) or "upcoming". Counts and wording update themselves. */
+     for the result) or "upcoming". Counts and wording update themselves.
+     course: true puts a non-exam requirement (VEE, DISC...) in the small
+     row under the track, and leaves it out of the exam count. */
   exams: [
-    { name: "Exam P",      status: "passed",   date: "May 2019" },
-    { name: "Exam FM",     status: "passed",   date: "Aug 2019" },
-    { name: "Exam IFM",    status: "passed",   date: "Nov 2020" },
-    { name: "MAS-I",       status: "passed",   date: "May 2021" },
-    { name: "MAS-II",      status: "passed",   date: "May 2022" },
-    { name: "Exam 5",      status: "passed",   date: "Oct 2022" },
-    { name: "Exam 6",      status: "passed",   date: "May 2024", milestone: "ACAS" },
-    { name: "Exam 7",      status: "passed",   date: "Apr 2026" },
-    { name: "Exam 8",      status: "passed",   date: "Oct 2026" },
-    { name: "Exam 9",      status: "upcoming", date: "TBD",      milestone: "FCAS" }
+    { name: "Exam P",                       status: "passed",   date: "May 2019" },
+    { name: "Exam FM",                      status: "passed",   date: "Aug 2019" },
+    { name: "Exam IFM",                     status: "passed",   date: "Oct 2020" },
+    { name: "MAS-I",                        status: "passed",   date: "May 2021" },
+    { name: "VEE-Economics",                status: "passed",   date: "May 2021",   course: true },
+    { name: "MAS-II",                       status: "passed",   date: "May 2022" },
+    { name: "Exam 5",                       status: "passed",   date: "Oct 2022" },
+    { name: "VEE-Finance",                  status: "passed",   date: "Nov 2022",   course: true },
+    { name: "Course on Professionalism",    status: "passed",   date: "Aug 2023",   course: true },
+    { name: "DISC RM",                      status: "passed",   date: "Sep 2023",   course: true },
+    { name: "DISC IA",                      status: "passed",   date: "Dec 2023",   course: true },
+    { name: "Exam 6",                       status: "passed",   date: "Apr 2024",   milestone: "ACAS" },
+    { name: "Exam 7",                       status: "passed",   date: "Apr 2026" },
+    { name: "Exam 8",                       status: "passed",   date: "Oct 2026" },
+    { name: "Exam 9",                       status: "upcoming", date: "Apr 2027",   milestone: "FCAS" }
   ],
 
 
@@ -236,7 +243,7 @@ window.SITE = {
     "about.txt": [
       "Actuary by training, developer by habit.",
       "I build reinsurance pricing software in C# at Guy Carpenter,",
-      "and backend actuarial tools that AI agents can call through MCP.",
+      "and connect actuarial tools to an AI assistant.",
       "NYU Math + CS. {credentials}. I'm {fcasStatus}."
     ],
     "pizza.txt": [
@@ -247,7 +254,7 @@ window.SITE = {
     ".plan": [
       "{examChecklist}",
       "[ ] 20 countries",
-      "[ ] skydive #2",
+      "[ ] skydive #4",
       "[ ] all 50 states"
     ]
   }

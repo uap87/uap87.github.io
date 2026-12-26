@@ -38,7 +38,7 @@
   /* FCAS track: fill the line up to the last passed exam */
   const track = $("#track");
   function setFill() {
-    const n = S.exams.length;
+    const n = Site.exams.length;
     const target = Site.hasCredential("FCAS") ? 100 : Math.max(0, ((Site.passed - 0.5) / n) * 100);
     track.querySelector(".fill").style.width = target + "%";
   }
