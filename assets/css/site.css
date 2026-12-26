@@ -320,10 +320,6 @@ body.thud main { transform: translateY(2px); }
   .stamps-caption { white-space: normal; width: max-content; max-width: calc(100% - 32px); text-align: center; border-radius: 12px; }
 }
 
-/* Fun-mode effects */
-body.shake main { animation: shake .5s; }
-@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
-
 @media (max-width: 720px) {
   .topbar nav a:not(.active) { display: none; }
   .topbar nav a.active { display: inline; }

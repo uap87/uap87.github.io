@@ -107,14 +107,8 @@
     skydive: () => { window.Field.skydive(); window.Secrets.unlock("skydive"); return "3… 2… 1… 🪂"; },
 
     sudo: (arg, raw) => {
-      if (raw.trim() === "sudo hire-me" || raw.trim() === "sudo hire me") {
-        window.Secrets.unlock("hireme");
-        return `[sudo] password for recruiter: ********\n<span class="acc">access granted.</span>\n\n` +
-          `  ✓ quantitative rigor ........ loaded\n  ✓ production C# ............. loaded\n  ✓ explains math to humans ... loaded\n  ✓ pizza opinions ............ strong\n\n` +
-          `next step → ${COMMANDS.contact().split("\n")[0].trim()}`;
-      }
       if (/rm\s+-rf/.test(raw)) return `nice try. 🙂 this site is backed by git.`;
-      return `guest is not in the sudoers file. This incident will be reported. 😉\n<span class="dim">(hint: there's exactly one thing guest can sudo)</span>`;
+      return `guest is not in the sudoers file. This incident will be reported. 😉`;
     },
     rm: () => `rm: permission denied. (I worked hard on this.)`,
     exit: () => { close(); return ""; },

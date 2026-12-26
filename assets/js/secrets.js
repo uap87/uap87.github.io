@@ -2,8 +2,6 @@
 (function () {
   const ALL = {
     terminal: { name: "Opened the terminal", hint: "a key above Tab" },
-    hireme:   { name: "sudo hire-me", hint: "ask the terminal nicely, with privileges" },
-    konami:   { name: "Konami code", hint: "↑↑↓↓←→←→BA" },
     pizza:    { name: "Pizza rain", hint: "type my favorite food anywhere" },
     skydive:  { name: "Skydive", hint: "type what I did over Las Vegas (or shake your phone)" },
     eagles:   { name: "Fly Eagles Fly", hint: "type my team's name" },
@@ -71,7 +69,7 @@
 
   pill.addEventListener("click", () => window.Terminal && window.Terminal.open("secrets"));
 
-  /* Typed words + Konami (ignored while typing in an input) */
+  /* Typed words (ignored while typing in an input) */
   const WORDS = {
     pizza: () => { window.Field.rain(["🍕"], 45); unlock("pizza"); },
     skydive: () => { window.Field.skydive(); unlock("skydive"); },
@@ -81,24 +79,13 @@
     spiderman: () => WORDS.spidey(),
     passport: () => window.Passport && window.Passport.stamp()
   };
-  const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
-  let buf = "", seq = [];
+  let buf = "";
 
   function toggleTheme(t) { window.Field.setTheme(window.Field.theme === t ? "default" : t); }
 
   document.addEventListener("keydown", (e) => {
     const typing = e.target.closest && e.target.closest("input, textarea, [contenteditable]");
     const k = e.key.toLowerCase();
-
-    seq = seq.concat(k).slice(-KONAMI.length);
-    if (seq.join() === KONAMI.join()) {
-      seq = [];
-      toggleTheme("party");
-      window.Field.rain(["✨", "🎉", "⭐"], 40);
-      document.body.classList.add("shake"); setTimeout(() => document.body.classList.remove("shake"), 600);
-      unlock("konami");
-      return;
-    }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
 
     if (k === "`" || k === "~") {
