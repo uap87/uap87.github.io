@@ -408,12 +408,12 @@ P.S. I know we're only in the first chapter of our relationship and our lives to
     day: 23,
     kicker: "Day 23",
     title: "What I'm excited for",
-    photo: { src: "media/photos/mirrorPic.jpg", caption: "if I ever found the Mirror of Erised, this is what it would show me" },
+    photo: { src: "media/photos/mirrorPic.jpg", caption: "if I ever found the Mirror of Erised, this is what it would show me <3" },
     reason: `Okay so I know I talk about the future a lot (sorry not sorry LOL) but there's just so much I'm excited for with you.
 
 The little things: grabbing wayyy more Iced Capps together. Making breakfast together, sleeping in, and having more full lazy days where we don't do anything at all. Cuddling up and watching movies, and having a proper Harry Potter marathon where I'm not working through half of it haha. More game nights and hangouts with your friends. And honestly just seeing what our normal evenings and weekends look like when they're ours.
 
-The big things: exploring different cities, countries, and pretty much the whole world with you (and yes for sure your dream destination of Hawaii). Trips with my friends where you're right there with us, like when we go to Portland! Going to weddings together (and yes, that includes dancing together hehe). Continuing to try new foods and working through that part of me with you by my side, because I know I can do it with you. Celebrating with you when that job offer finally comes in, and you celebrating with me when I'm finally done with these exams.
+The big things: exploring different cities, countries, and pretty much the whole world with you (including your dream destination of Hawaii :)). Trips with my friends where you're right there with us, like when we go to Portland! Going to weddings together (and yes, that includes dancing together hehe). Continuing to try new foods and working through that part of me with you by my side, because I know I can do it with you. Celebrating with you when that job offer finally comes in, and you celebrating with me when I'm finally done with these exams.
 
 The family things: spending more time with Juhi and Abhi, and with Shreya and Vishal. Seeing what it's like to help your mom in the kitchen, and doing arti with your dad (no matter the pace haha). Having you decorate the Christmas tree with my family one day, and declutter the house with my parents LOL. Just seeing what the fun times and everyday life are like with each other's families, and ideally getting to see both of our families become one big family one day :).
 
