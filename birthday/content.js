@@ -426,10 +426,22 @@ I love you <3`,
     // Dec 28th
     day: 24,
     kicker: "Day 24",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "You make me braver",
+    photo: { src: "media/photos/braver.jpg", caption: "so brave of us to be in the dangerous reef at ripley's!" },
+    reason: `One thing I don't think I've told you enough is that I love that you make me braver. Not in a big dramatic way, but in all the little ways that actually matter.
+
+Like with my exams. I've ofc been through a bunch of them before I met you, but it's different having you in my corner now. On the days I'm not feeling as prepared or as confident, you're the one reminding me that I can do it, and somehow I end up a lot less scared of failing than I used to be.
+
+Or with food. You push me to step out of my comfort zone in a way no one else really has, and for the first time I actually feel like I can do it, because I'd be doing it with you.
+
+You also push me to take the steps in my life that I keep putting off. Like writing the letter to Bapa about moving out. I know I haven't done it yet, but you keep encouraging me to, and I know I'm working on it. Same with my hair loss stuff. I know I'm still delaying it a bit LOL, but you keep nudging me in the right direction, and I appreciate that so much.
+
+I read a quote once that said "focus on not just finding the perfect partner, but becoming the perfect partner," and you make me want to do exactly that. I want to be a better person, for myself but also for you. We both have things we're working on, but I love that we can have so much fun together and still encourage each other to grow.
+
+And honestly, that's what makes me so confident about us. Life is for sure gonna throw a ton of curveballs our way, but working together as a team makes me feel like we can face anything head on. As long as we keep supporting each other when we need it and pushing each other out of our comfort zones, I know we'll get through it and grow together.
+
+I'm so grateful to have you, not just as my partner, but as someone who cheers me on in my wins and picks me up in my losses. Thank you for making me braver <3`,
     teaser: "Tomorrow: what you make me want to do.",
-    sample: true,
   },
   {
     // Dec 29th
@@ -437,6 +449,7 @@ I love you <3`,
     kicker: "Day 25",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: pinky promise.",
     sample: true,
   },
   {
