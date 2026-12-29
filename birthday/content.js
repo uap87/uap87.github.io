@@ -42,7 +42,7 @@ const CONFIG = {
   // null  -> opens at that hour on HER device's clock, wherever she is.
   //          (Canada until the 15th, then India: it just follows her.)
   // "Asia/Kolkata" (or any IANA name) -> opens at one fixed moment for everyone.
-  timezone: "",
+  timezone: "Asia/Kolkata",
 
   // Optional secret so you can preview future dates on the LIVE site:
   //   https://you.github.io/birthdaypage/?date=2026-12-20&key=THIS_VALUE
