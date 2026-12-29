@@ -42,7 +42,7 @@ const CONFIG = {
   // null  -> opens at that hour on HER device's clock, wherever she is.
   //          (Canada until the 15th, then India: it just follows her.)
   // "Asia/Kolkata" (or any IANA name) -> opens at one fixed moment for everyone.
-  timezone: "America/New_York",
+  timezone: "",
 
   // Optional secret so you can preview future dates on the LIVE site:
   //   https://you.github.io/birthdaypage/?date=2026-12-20&key=THIS_VALUE
@@ -472,10 +472,20 @@ These are just a few, and I'll keep adding to the list for the rest of our lives
     // Dec 30th
     day: 26,
     kicker: "Day 26",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "The last day of 25",
+    photo: { src: "media/photos/suli.jpg", caption: "my favorite person <3" },
+    reason: `Well... this is itt. The 26th note, and the last one until your birthday tomorrow! It's also your last day of being 25!! Now you'll officially be able to say you're in your mid-to-late 20s like the rest of us :) sorryyy
+
+But in all seriousness, 25 was a pretty big year for you, even though I was only part of half of it. You had some really hard moments this year: losing your job, supporting your cousin through her struggles, and even supporting your sister when she officially told your mom about Abhi.
+
+But it also came with some amazing moments, like getting to go to India and do darshan of Bapa, and even celebrating Shruti's and Zeel's weddings! And even though losing your job was hard, it gave you the time to go do site seva, make the most of the time Maharaj and Swami gave you, and rest and spend more time with your friends and family. Some moments were probably more surprising too (like someone sliding back into your life after two years hehe). But through all the ups and downs, you stayed you and you kept going. You kept showing up for the people you love, and you kept finding things to smile about even when things weren't easy. I'm so proud of you, and you should be too :)
+
+Selfishly though, this year will go down in history for me, because it's the year I got to find you again and grow closer to you. Out of everything that happened to me this year, you're my favorite part by far, not just because of who you are, but because of what you mean to me. You stood by me at my lowest moments and my highest, no matter what was going on in your own life. You made the time to meet up with me, you said yes to being my girlfriend, and you gave me a reason to visit Canada more (and even try Iced Capps hehe).
+
+For 26, I hope you get everything you've been working so hard for and more. I hope you get to celebrate all the wins you deserve, and I hope we get to close the distance a little more and keep growing through life together. I hope I get to be by your side through it all, because after all, it's your world and we're all just living in it <3. I hope you laugh a lot (at my jokes), smile even more (at my silliness), travel a lot (with me :)), sleep in a lot (can't forget your happy place), and ofc keep being exactly who you are.
+
+So enjoy your last day of being 25! Tomorrow's a big day. I love you so much <3`,
     teaser: "Tomorrow: last day of 25",
-    sample: true,
   },
 ];
 
@@ -485,6 +495,7 @@ const FINALE = {
   kicker: "The last note",
   title: "Coming soon",
   reason: `Coming soon...`,
+  teaser: "Tomorrow: the big day!",
   sample: true,
 };
 
