@@ -447,10 +447,26 @@ I'm so grateful to have you, not just as my partner, but as someone who cheers m
     // Dec 29th
     day: 25,
     kicker: "Day 25",
-    title: "Coming soon",
-    reason: `Coming soon...`,
+    title: "My promises to you",
+    photo: { src: "media/photos/promise.jpg", caption: "promise to get more photo booth pics in the future too hehe" },
+    reason: `Okay so we're almost at the end of the countdown, and I wanted to write down a few promises to you. Nothing crazy, just some promises I know I can keep and want to do for you and with you, on our best days, our worst days, and everything in between.
+
+I promise to always make time for you. Even when life gets busy with work and exams and whatever else life throws at us, I'll find a way to call, text, and ofc visit.
+
+I promise to keep being "so extra" with you. More candles, more random surprises, more little things just because I want to see you happy and laughing LOL.
+
+I promise to keep stepping out of my comfort zone, with food and everything else, and to keep working on myself, not just for me but for us.
+
+I promise to listen. Whether it's something exciting or something that's weighing on you, I want to hear about all of it, and I'll never make you feel like you have to go through anything alone.
+
+I promise to be your biggest cheerleader. For your job search, for your seva, for every goal you set, I'll be right there celebrating every win with you and picking you up on the hard days.
+
+I promise to always show up for your family in the future the same way you'll show up for mine. I've loved getting to know Juhi, even though it's only been a couple of times (and ofc I'm still waiting on her full approval one day :)), and I can't wait to eventually meet your parents and show them how much you mean to me too.
+
+And I promise that even when we disagree or things get hard, I'll always choose you. Every single day, again and again.
+
+These are just a few, and I'll keep adding to the list for the rest of our lives. Pinky promise, I love you <3`,
     teaser: "Tomorrow: pinky promise.",
-    sample: true,
   },
   {
     // Dec 30th
@@ -458,6 +474,7 @@ I'm so grateful to have you, not just as my partner, but as someone who cheers m
     kicker: "Day 26",
     title: "Coming soon",
     reason: `Coming soon...`,
+    teaser: "Tomorrow: last day of 25",
     sample: true,
   },
 ];
