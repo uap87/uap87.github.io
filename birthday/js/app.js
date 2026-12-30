@@ -692,7 +692,21 @@
         try { localStorage.setItem(LOCK_KEY + it.n, '1'); } catch (e2) {}
         input.blur();
         const w = box.closest('.f-win');
+        const paper = box.closest('.paper');
+        const content = box.parentElement;
         box.replaceWith(buildContent(it));
+        // the note was sized for the short lock screen: grow it to fit the letter (same rule as openNote)
+        if (paper && content) {
+          const fromH = paper.offsetHeight;
+          const toH = Math.min(content.offsetHeight + 44 + 12, Math.max(fromH, window.innerHeight * 0.94));
+          if (toH > fromH) {
+            paper.style.height = toH + 'px';
+            if (!reduceMotion && paper.animate) {
+              paper.animate([{ height: fromH + 'px' }, { height: toH + 'px' }],
+                { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' });
+            }
+          }
+        }
         if (w) w.scrollTop = 0;
         launchConfetti();
       });
