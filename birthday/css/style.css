@@ -845,3 +845,30 @@ body.modal-open { overflow: hidden; }
 }
 .ps-pill.show { opacity: 1; transform: none; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .ps-pill { transition: none; } }
+
+/* password lock on the last note */
+.lock-form { display: flex; gap: 10px; margin: 18px 0 6px; flex-wrap: wrap; }
+.lock-input {
+  flex: 1 1 160px; min-width: 0;
+  padding: 12px 14px;
+  font: inherit; font-size: 1.4rem;
+  color: var(--ink); background: #fff;
+  border: 2px solid rgba(63, 134, 201, .35); border-radius: 12px;
+  outline: none;
+}
+.lock-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(63, 134, 201, .15); }
+.lock-btn {
+  padding: 12px 20px;
+  font: inherit; font-size: 1.4rem;
+  color: #fff; background: var(--accent);
+  border: 0; border-radius: 12px; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(63, 134, 201, .3);
+}
+.lock-err { min-height: 1.4em; margin: 4px 0 0; font-size: 1.3rem; color: #c94f5d; }
+.lock-form.shake { animation: lockShake .4s ease; }
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+@media (prefers-reduced-motion: reduce) { .lock-form.shake { animation: none; } }

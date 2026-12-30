@@ -651,8 +651,61 @@
       return polaroid(vid, spec.label);
     }
 
+    // ---- password lock: a note with `lock: { password, title, message }` shows a lock screen first
+    const LOCK_KEY = 'advent-unlocked-';
+    function isUnlocked(it) {
+      try { return localStorage.getItem(LOCK_KEY + it.n) === '1'; } catch (e) { return false; }
+    }
+    function lockScreen(it) {
+      const c = it.content, L = c.lock;
+      const box = h('div', 'lock');
+      box.append(h('p', 'v-kicker', c.kicker || 'The last note'));
+      box.append(h('h2', 'v-title', L.title || 'Not yet!'));
+      if (L.message) {
+        const t = h('div', 'v-text');
+        t.append(h('p', '', L.message));
+        box.append(t);
+      }
+      const form = h('form', 'lock-form');
+      form.setAttribute('autocomplete', 'off');
+      const input = h('input', 'lock-input');
+      input.type = 'password';
+      input.placeholder = L.placeholder || 'password';
+      input.setAttribute('aria-label', 'Password');
+      input.autocapitalize = 'off';
+      input.spellcheck = false;
+      const btn = h('button', 'lock-btn', 'Unlock');
+      btn.type = 'submit';
+      const err = h('p', 'lock-err', '');
+      err.setAttribute('aria-live', 'polite');
+      form.append(input, btn);
+      box.append(form, err);
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok = input.value.trim().toLowerCase() === String(L.password).trim().toLowerCase();
+        if (!ok) {
+          err.textContent = L.wrong || 'Nope! Nice try though :P';
+          form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake');
+          input.select();
+          return;
+        }
+        try { localStorage.setItem(LOCK_KEY + it.n, '1'); } catch (e2) {}
+        input.blur();
+        const w = box.closest('.f-win');
+        box.replaceWith(buildContent(it));
+        if (w) w.scrollTop = 0;
+        launchConfetti();
+      });
+      return box;
+    }
+
     function buildContent(it) {
       const c = it.content;
+      if (c && c.lock && c.lock.password && !isUnlocked(it)) {
+        const f = document.createDocumentFragment();
+        f.append(lockScreen(it));
+        return f;
+      }
       const frag = document.createDocumentFragment();
       const kicker = (c && c.kicker) || (it.kind === 'finale' ? 'The last note' : 'Note ' + it.n);
       frag.append(h('p', 'v-kicker', kicker));

@@ -490,19 +490,14 @@ So enjoy your last day of being 25! Tomorrow's a big day. I love you so much <3`
 ];
 
 /* The birthday tile. It opens on CONFIG.birthday.*/
-// Placeholder shown at midnight, until you're on call with her.
-var FINALE = {
-  kicker: "The last note, for now",
-  title: "Not yet!",
-  reason: `Happy Birthday Suli!! I know it's past midnight, but you're not allowed to see the letter yet until you're on call with me like you promised (sorry not sorry <3)`,
-  teaser: "Tomorrow: the big day!",
-};
-
-// ===== THE REAL LETTER =====
-// To show it: delete the "/*" line right below this one AND the "*/" line right after the letter.
-// Then change ?v=53 to ?v=54 in index.html (4 places) and push.
-/*
-var FINALE = {
+const FINALE = {
+  // Password lock: she sees "Not yet!" until she types the password (case doesn't matter).
+  lock: {
+    password: "udidit",
+    title: "Not yet!",
+    message: `Happy Birthday Suli!! I know it's past midnight, but you're not allowed to see the letter yet until you're on call with me like you promised (sorry not sorry <3)`,
+    placeholder: "password (ask me on call hehe)",
+  },
   kicker: "The last note, for now",
   title: "Happy 26th birthday!",
   photo: { src: "media/photos/birthday.jpg", caption: "the night I asked you to be mine - thank god you said yes haha <3" },
@@ -525,4 +520,3 @@ Until I get to see you again, I'll be counting down the days, just like you coun
   hint: "One more surprise... I wrote you something before I could even say those three words out loud. It's been closer to you than you think... check the pocket of your small Coach purse :)",
   teaser: "Tomorrow: the big day!",
 };
-*/
