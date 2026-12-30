@@ -22,7 +22,7 @@ const err = (m) => errors.push(m);
 const warn = (m) => warnings.push(m);
 
 const FIELDS = new Set(['day', 'kicker', 'title', 'reason', 'photo', 'video', 'poster',
-  'audio', 'link', 'song', 'signoff', 'teaser', 'sample']);
+  'audio', 'link', 'song', 'signoff', 'teaser', 'sample', 'hint', 'acrostic']);
 const MB = 1024 * 1024;
 
 function days(a, b) {

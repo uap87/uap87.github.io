@@ -673,7 +673,16 @@
       if (c.audio) frag.append(mediaAudio(c.audio));
       if (c.reason) {
         const text = h('div', 'v-text');
-        String(c.reason).trim().split(/\n\s*\n/).forEach((para) => text.append(h('p', '', para.trim())));
+        String(c.reason).trim().split(/\n\s*\n/).forEach((para) => {
+          const t = para.trim();
+          const p = h('p', '');
+          if (it.kind === 'finale' && c.acrostic && t) {
+            p.append(h('span', 'ac', t[0]), document.createTextNode(t.slice(1)));
+          } else {
+            p.textContent = t;
+          }
+          text.append(p);
+        });
         frag.append(text);
       }
       if (c.link && isHttp(c.link.url)) {
@@ -681,7 +690,7 @@
         a.href = c.link.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         frag.append(a);
       }
-      if (it.kind === 'finale') frag.append(wishCake());
+      if (it.kind === 'finale') frag.append(wishCake(c.hint));
       if (c.signoff) frag.append(h('p', 'signoff', c.signoff));
       return frag;
     }
@@ -713,7 +722,7 @@
     }
 
     // the birthday cake in the last note: tap the candles to blow them out
-    function wishCake() {
+    function wishCake(secretText) {
       const wrap = h('div', 'wish');
       const cake = h('button', 'wish-cake');
       cake.type = 'button';
@@ -726,8 +735,97 @@
         cake.setAttribute('aria-label', 'Candles blown out');
         hint.textContent = 'Wish made. Happy ' + ordinal(CONFIG.turning || 26) + ' birthday!';
         launchConfetti();
+        // light up the first letter of every paragraph, all at once
+        const letters = [...document.querySelectorAll('#stage .ac')];
+        setTimeout(() => letters.forEach((el) => el.classList.add('lit')), 500);
+        if (letters.length) {
+          setTimeout(() => { look.hidden = false; requestAnimationFrame(() => look.classList.add('show')); }, 1300);
+        }
+        // no lit letters to point at: the P.S. just follows the candles
+        if (secret && !letters.length) setTimeout(() => { blown = true; tryReveal(); }, 700);
       });
-      wrap.append(cake, hint);
+      // nudge her to go back and read the lit-up letters
+      const look = h('button', 'wish-look');
+      look.type = 'button';
+      look.hidden = true;
+      look.innerHTML = '<span class="wish-look-arrow" aria-hidden="true">&uarr;</span>' +
+        '<span>Psst... tap here, then read the big blue letters</span>';
+      look.addEventListener('click', () => {
+        // tapping the button is what unlocks the P.S.: it waits for her at the bottom
+        // the button always does one thing (take her up to the letters), so after the first tap it just says 'again'
+        look.innerHTML = '<span class="wish-look-arrow" aria-hidden="true">&uarr;</span>' +
+          '<span>Read the big blue letters again</span>';
+        if (secret && !shown && !blown) {
+          // unlock once she has been scrolled up to the letters, so it can't pop before she leaves;
+          // the floating pill then points her back down to the P.S.
+          setTimeout(() => { blown = true; makePill(); tryReveal(); }, 1500);
+        }
+        const letters = [...document.querySelectorAll('#stage .ac')];
+        const w = wrap.closest('.f-win');
+        if (w && letters[0]) {
+          const top = letters[0].getBoundingClientRect().top - w.getBoundingClientRect().top + w.scrollTop - 90;
+          w.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+        letters.forEach((el) => el.classList.remove('pulse'));
+        setTimeout(() => letters.forEach((el) => { void el.offsetWidth; el.classList.add('pulse'); }), 700);
+      });
+      wrap.append(cake, hint, look);
+
+      // the hidden hint: only appears after the candles are out and she has scrolled to the very bottom
+      let secret = null, blown = false, shown = false;
+      function atBottom() {
+        const w = wrap.closest('.f-win');
+        if (!w) return true;
+        return w.scrollTop + w.clientHeight >= w.scrollHeight - 48;
+      }
+      // the blue button sits right above the P.S., so seeing all of it counts as being there
+      function lookInView() {
+        const w = wrap.closest('.f-win');
+        if (!w || look.hidden) return false;
+        return look.getBoundingClientRect().bottom <= w.getBoundingClientRect().bottom - 10;
+      }
+      // a floating reminder pointing down to the P.S.: once unlocked, it shows whenever she is
+      // above the blue button and hides when the button / P.S. are on screen (before and after the reveal)
+      let pill = null;
+      function makePill() {
+        const w = wrap.closest('.f-win');
+        if (!w || pill) return;
+        pill = h('button', 'ps-pill');
+        pill.type = 'button';
+        pill.innerHTML = '<span class="wish-look-arrow down" aria-hidden="true">&darr;</span> one more surprise at the bottom';
+        pill.addEventListener('click', () => w.scrollTo({ top: w.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' }));
+        w.append(pill);
+        requestAnimationFrame(updatePill);
+      }
+      function updatePill() {
+        if (!pill) return;
+        const near = atBottom() || lookInView();
+        pill.classList.toggle('show', !near);
+        pill.tabIndex = near ? -1 : 0;
+        pill.setAttribute('aria-hidden', near ? 'true' : 'false');
+      }
+      function onScroll() { tryReveal(); updatePill(); }
+      function tryReveal() {
+        if (shown || !blown || !(atBottom() || lookInView())) return;
+        shown = true;
+        secret.hidden = false;
+        requestAnimationFrame(() => {
+          secret.classList.add('show');
+          const w = wrap.closest('.f-win');
+          if (w) w.scrollTo({ top: w.scrollHeight, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      }
+      if (secretText) {
+        secret = h('div', 'secret');
+        secret.hidden = true;
+        secret.append(h('p', 'secret-kicker', 'P.S.'), h('p', 'secret-text', secretText));
+        wrap.append(secret);
+        // watch for her reaching the bottom (the note scrolls inside the paper)
+        setTimeout(() => {
+          const w = wrap.closest('.f-win');
+          if (w) w.addEventListener('scroll', onScroll, { passive: true });
+        }, 0);
+      }
       return wrap;
     }
 

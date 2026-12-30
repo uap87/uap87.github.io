@@ -489,15 +489,43 @@ So enjoy your last day of being 25! Tomorrow's a big day. I love you so much <3`
   },
 ];
 
-
 /* The birthday tile. It opens on CONFIG.birthday.*/
-const FINALE = {
-  kicker: "The last note",
-  title: "Coming soon",
-  reason: `Coming soon...`,
+// Placeholder shown at midnight, until you're on call with her.
+var FINALE = {
+  kicker: "The last note, for now",
+  title: "Not yet!",
+  reason: `Happy Birthday Suli!! I know it's past midnight, but you're not allowed to see the letter yet until you're on call with me like you promised (sorry not sorry <3)`,
   teaser: "Tomorrow: the big day!",
-  sample: true,
 };
+
+// ===== THE REAL LETTER =====
+// To show it: delete the "/*" line right below this one AND the "*/" line right after the letter.
+// Then change ?v=53 to ?v=54 in index.html (4 places) and push.
+/*
+var FINALE = {
+  kicker: "The last note, for now",
+  title: "Happy 26th birthday!",
+  photo: { src: "media/photos/birthday.jpg", caption: "the night I asked you to be mine - thank god you said yes haha <3" },
+  acrostic: true,
+  reason: `It's finally your birthday!! Happy 26th Birthday, Suli!! 26 notes for 26 days and now we're at the very last one. I honestly can't believe we made it here (and I'm so glad you didn't manage to sneak into any of them early, even after changing the date on your phone LOL nice try tho).
+
+Looking back at everything I've written this month, I realized every single note was really just a different way of saying the same thing. Your smile, your sass and the countless eye rolls, your resilience, your thoughtfulness, your competitiveness, your love of books. How you support me, how you accept ALL of me, how you make me braver, and how you make me feel so comfortable and calm and seen. 26 reasons to tell you how much you mean to me and what I love about you, and trust me, I could've kept going hehe.
+
+Only a few months ago I was nervously driving to Jersey, overthinking how I was even gonna say hi to you and whether I should get out of the car and hug you haha. Since then there's been candlelit FaceTimes, Iced Capps, ice skating, game nights, seven-hour calls and a couple flights and rental car upgrades :). And somewhere in all of that, you went from the girl I couldn't stop talking to, to my favorite person to wake up to and the last person I talk to before bed.
+
+Very few people get to find someone who feels like home, and I still can't believe I get to have that with you. Long distance, flights, time zones (while in India) and all, being with you just feels easy, even with all the hard parts. It just feels right.
+
+Even though I can't be there with you today (which honestly sucks :( ), I hope you feel how loved you are. By your family, by Juhi, by your friends, and ofc by me, all the way from the other side of the world. I'm counting down the days until I can celebrate with you properly, in person, right next to you.
+
+You deserve your best year yet. I hope 26 is full of wins, crazy adventures, lazy mornings, and sooo much laughter (mostly at my jokes hehe). And whatever this year brings, the good days and the hard ones, I'll be right there in your corner through all of it.
+
+Our story is only on its first chapter, but it's already my favorite one. I can't wait to keep turning the pages with you, year after year and birthday after birthday.
+
+Until I get to see you again, I'll be counting down the days, just like you counted down these notes and were sooo eager to get to the next one LOL. I love you so much, Suli <3 Now make a wish and blow out your candles :)`,
+  hint: "One more surprise... I wrote you something before I could even say those three words out loud. It's been closer to you than you think... check the pocket of your small Coach purse :)",
+  teaser: "Tomorrow: the big day!",
+};
+*/
 
 // /* The birthday tile. It opens on CONFIG.birthday.*/
 // const FINALE = {
