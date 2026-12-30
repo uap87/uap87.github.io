@@ -526,14 +526,3 @@ Until I get to see you again, I'll be counting down the days, just like you coun
   teaser: "Tomorrow: the big day!",
 };
 */
-
-// /* The birthday tile. It opens on CONFIG.birthday.*/
-// const FINALE = {
-//   kicker: "The last tile",
-//   title: "Happy birthday",
-//   teaser: "",
-//   photo: { src: "media/photos/sample-1.svg", caption: "Your favorite photo of the two of you." },
-//   reason: ``,
-//   signoff: "",
-//   sample: true,
-// };
